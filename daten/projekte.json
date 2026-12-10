@@ -1,0 +1,38 @@
+[
+  {
+    "slug":"anlagenlayouts","titel":"Anlagenlayouts","fach":"Anlagenvisualisierung","karte":"werk-isometrie","kurz":"Produktionslinien im Zusammenhang der Halle.",
+    "intro":"Ein Grundriss zeigt, was nebeneinanderliegt. In der Isometrie wird sichtbar, was übereinanderführt. Die Serie wechselt zwischen beiden Ansichten und rückt anschließend bis an einzelne Arbeitsplätze heran.",
+    "bilder":[
+      ["werk-isometrie","Eine Halle in der Isometrie","Über einem beschrifteten Hallenplan stehen blaue Anlagenmodule, gelbe Bühnen und Reihen aufgerichteter Wandelemente."],
+      ["werk-draufsicht","Die gleiche Anlage von oben","Senkrechte Draufsicht auf die Produktionsflächen. Hallenachsen, Transportwege und Arbeitsstationen lassen sich im Plan verfolgen."],
+      ["linie-isometrie","Eine zweite Linie im Hallenraster","Eine lang gestreckte Fertigungslinie aus blauen und gelben Baugruppen läuft diagonal durch ein Raster grauer Hallenstützen."],
+      ["fertigung-stationen","Näher an den Arbeitsplatz","An einer blauen Portalmaschine und auf gelb umwehrten Bühnen geben menschliche Figuren einen Maßstab für die Arbeitsplätze."]
+    ]
+  },
+  {
+    "slug":"transportfahrzeuge","titel":"Transportfahrzeuge","fach":"Produktkonzept","karte":"transport-varianten","kurz":"Form, Verkleidung und Einsatz eines flachen Transportfahrzeugs.",
+    "intro":"Wie wenig Höhe verträgt eine Silhouette, bevor sie im Bild verschwindet? Die Studien zeigen das flache Fahrzeug als offenes Chassis, als Reihe von Formvarianten und beladen mit stehenden Wandelementen.",
+    "bilder":[
+      ["transport-varianten","Silhouetten im Streiflicht","Mehrere flache Fahrzeugvarianten stehen gestaffelt im warmen Gegenlicht. Gelbe und blaue Flächen zeichnen die lange Seitenlinie nach."],
+      ["transport-chassis","Blick auf das Chassis","Draufsicht auf die dunkle, unverkleidete Fahrzeugstruktur. Eine Figur auf der Rasterfläche verdeutlicht die Abmessungen."],
+      ["transport-szene","Mit Wandelementen beladen","Ein niedriges Transportfahrzeug trägt mehrere aufrechte Betonelemente durch eine abstrahierte Landschaft."],
+      ["transport-plakat","Seitenansicht als Plakatentwurf","Eine flache Seitenansicht vor tief stehender Sonne teilt sich die Plakatfläche mit der Wortmarke EBAWE PROGRESS GROUP."]
+    ]
+  },
+  {
+    "slug":"maschinenstudien","titel":"Maschinenstudien","fach":"Mechanik im Detail","karte":"maschine-explosion","kurz":"Greifer, Baugruppen und die Wahl des Bildausschnitts.",
+    "intro":"In der Gesamtansicht verschwindet der Kontakt zwischen Werkzeug und Material leicht. Die Bildtafeln bleiben an dieser Stelle. Mehrere Blickwinkel, freigestellte Bauteile und Lichtstudien zeigen, wie sich eine Bewegung im Standbild lesen lässt.",
+    "bilder":[
+      ["maschine-explosion","Baugruppen auseinandergezogen","Eine Bildtafel auf Schwarz kombiniert blaue Maschinenbauteile, eine Explosionsansicht und typografische Layouts."],
+      ["roboter-greifer","Wo der Greifer auf den Stab trifft","Sechs Ansichten zeigen einen Roboterarm mit Greifer am gerippten Bewehrungsstahl, darunter eine farbig markierte Detailansicht."],
+      ["maschine-studien","Licht und Bewegung am Maschinenmodell","Monochrome Ansichten einer Maschine reichen von der Draufsicht bis zur Nahaufnahme einer gelochten Scheibe."]
+    ]
+  },
+  {
+    "slug":"angebotsgestaltung","titel":"Digitale Angebotsgestaltung","fach":"Interface-Entwurf","karte":"angebot-interface","kurz":"Ein Anlagenmodell wird zum Einstieg in einen Angebotskatalog.",
+    "intro":"Für einen Angebotskatalog muss eine komplexe Anlage schon auf dem ersten Bildschirm verständlich werden. Der Entwurf lässt links Platz für die Überschrift. Rechts führt die Diagonale der Produktionslinie ins Bild, darunter beginnt die Angebotsübersicht.",
+    "bilder":[
+      ["angebot-interface","Entwurf einer Angebotsübersicht","Ein Website-Entwurf der PROGRESS GROUP kombiniert die Überschrift „Produktion. im Detail.“ mit einer isometrischen Anlage und dem Einstieg in die Pauschalangebote."]
+    ]
+  }
+]

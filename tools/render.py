@@ -8,6 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 projects = json.loads((ROOT / "daten/projekte.json").read_text())
 esc = lambda t: escape(str(t), quote=True)
 
+def icon(shape):
+    paths = {'open': 'M5 15 15 5 M6 5h9v9', 'back': 'M16 10H4m6-6-6 6 6 6', 'zoom': 'M10 3v14M3 10h14'}
+    return f'<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="{paths[shape]}"/></svg>'
+
 def dimensions(name):
     data = (ROOT / f"assets/arbeiten/{name}.webp").read_bytes()
     codec = data[12:16]
@@ -46,7 +50,7 @@ def card(i,p):
     alt=next(x[2] for x in p['bilder'] if x[0]==p['karte'])
     n=len(p['bilder'])
     return f'''<article class="card"><a href="projekte/{p['slug']}/">
-<div class="thumb {p['slug']}">{photo('',p['karte'],alt,'(max-width: 700px) 91vw, 45vw')}<span class="opencue" aria-hidden="true">↗</span></div>
+<div class="thumb {p['slug']}">{photo('',p['karte'],alt,'(max-width: 700px) 91vw, 45vw')}<span class="opencue" aria-hidden="true">{icon('open')}</span></div>
 <div class="card-label meta"><span>{esc(p['fach'])}</span><span>{n:02d} {'Ansichten' if n!=1 else 'Ansicht'}</span></div>
 <h3>{esc(p['titel'])}</h3><p>{esc(p['kurz'])}</p></a></article>'''
 
@@ -58,7 +62,7 @@ def home():
 <p class="intro">Ich mache sichtbar, wie Technik funktioniert. Manchmal braucht es dafür einen Hallenplan, manchmal nur den Blick auf einen Greifer.</p>
 <div class="hero-actions"><a class="solid" href="#industrial">Industrial Design</a><a class="under" href="#privat">Private Projekte</a></div></div>
 <a class="hero-figure" href="projekte/transportfahrzeuge/" aria-label="Bildserie Transportfahrzeuge öffnen"><figure><div class="hero-img">{photo('','transport-varianten',heroalt,'(max-width: 820px) 100vw, 61vw',True)}</div>
-<figcaption><span class="meta"><span class="tick"></span> Aus der Serie</span><span>Transportfahrzeuge <span aria-hidden="true">↗</span></span></figcaption></figure></a></div></section>
+<figcaption><span class="meta"><span class="tick"></span> Aus der Serie</span><span>Transportfahrzeuge <span aria-hidden="true">{icon('open')}</span></span></figcaption></figure></a></div></section>
 <div id="werke"></div><section class="wrap work" id="industrial" aria-labelledby="industrial-title"><p class="meta brow"><span class="glyph"></span> Berufliche Arbeiten</p>
 <div class="section-intro"><h2 id="industrial-title">Industrial Design<span>.</span></h2><p>Anlagenlayouts, Fahrzeugkonzepte und Maschinenstudien aus meiner Arbeit bei EBAWE Anlagentechnik und der PROGRESS GROUP.</p></div>
 <div class="cards">{cards}</div></section>
@@ -75,13 +79,13 @@ def case(i,p):
     figs=[]
     for j,(im,caption,alt) in enumerate(p['bilder']):
         a=f'assets/arbeiten/{im}.webp'
-        figs.append(f'''<figure class="project-fig"><a class="art-link" data-lightbox data-group="{p['slug']}" data-caption="{esc(caption)}" data-alt="{esc(alt)}" href="{prefix}{a}" aria-label="{esc(caption)} vergrößern">{photo(prefix,im,alt,'(max-width: 800px) 94vw, 80vw',j==0)}<span class="enlarge" aria-hidden="true">＋</span></a>
+        figs.append(f'''<figure class="project-fig"><a class="art-link" data-lightbox data-group="{p['slug']}" data-caption="{esc(caption)}" data-alt="{esc(alt)}" href="{prefix}{a}" aria-label="{esc(caption)} vergrößern">{photo(prefix,im,alt,'(max-width: 800px) 94vw, 80vw',j==0)}<span class="enlarge" aria-hidden="true">{icon('zoom')}</span></a>
 <figcaption><span class="meta">{j+1:02d} / {len(p['bilder']):02d}</span> {esc(caption)}</figcaption></figure>''')
     nextp=projects[(i+1)%len(projects)]
-    body=f'''<div class="wrap casehead"><a class="back" href="../../#industrial">← Alle beruflichen Arbeiten</a><p class="meta brow"><span class="glyph"></span> Industrial Design <span>/</span> {esc(p['fach'])}</p>
+    body=f'''<div class="wrap casehead"><a class="back" href="../../#industrial">{icon('back')} Alle beruflichen Arbeiten</a><p class="meta brow"><span class="glyph"></span> Industrial Design <span>/</span> {esc(p['fach'])}</p>
 <h1>{esc(p['titel'])}<span>.</span></h1><p class="deck">{esc(p['intro'])}</p><p class="credit">Beruflicher Kontext · EBAWE Anlagentechnik / PROGRESS GROUP</p></div>
 <section class="wrap gallery" aria-label="Bildserie {esc(p['titel'])}">{''.join(figs)}</section>
-<div class="wrap next"><p class="meta">Nächste Bildserie</p><a href="../{nextp['slug']}/">{esc(nextp['titel'])} ↗</a></div>'''
+<div class="wrap next"><p class="meta">Nächste Bildserie</p><a href="../{nextp['slug']}/">{esc(nextp['titel'])} {icon('open')}</a></div>'''
     dest=ROOT/'projekte'/p['slug'];dest.mkdir(parents=True,exist_ok=True)
     (dest/'index.html').write_text(doc(p['titel']+' · Alexander Radke',p['kurz'],body,prefix,preview=p['karte']))
 

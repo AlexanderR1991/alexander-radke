@@ -34,45 +34,47 @@ def header(prefix,home):
     base = prefix if not home else ''
     return f'''<a class="skip" href="#inhalt">Zum Inhalt</a>
 <header><div class="wrap top"><a class="brand" href="{base or '#anfang'}" aria-label="Alexander Radke, Startseite"><img src="{prefix}assets/zeichen.svg" width="38" height="32" alt=""><span>Alexander Radke</span></a>
-<nav aria-label="Hauptnavigation"><a href="{base}#industrial">Industrial Design</a><a href="{base}#privat">Private Projekte</a><a href="{base}#haltung">Zur Person</a></nav></div></header>'''
+<nav aria-label="Hauptnavigation"><a href="{base}#industrial">Industrievisualisierung</a><a href="{base}#privat">Private Projekte</a><a href="{base}#haltung">Zur Person</a></nav></div></header>'''
 
 def doc(title,desc,body,prefix='',home=False,preview='transport-varianten'):
     meta=f'https://alexanderr1991.github.io/alexander-radke/assets/arbeiten/{preview}.webp'
     gallery='' if home else f'<link rel="stylesheet" href="{prefix}galerie.css"><script defer src="{prefix}galerie.js"></script>'
     return f'''<!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161c20">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#181a1b">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="{meta}">
 <link rel="icon" href="{prefix}assets/zeichen.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}stil.css">{gallery}</head>
 <body id="anfang">{header(prefix,home)}<main id="inhalt">{body}</main>
-<footer><div class="wrap foot"><span>Alexander Radke <span class="slash">/</span> Portfolio</span><a href="#anfang">Zum Seitenanfang</a></div></footer></body></html>'''
+<footer><div class="wrap foot"><span>Alexander Radke <span class="slash">/</span> 3D Artist</span><a href="#anfang">Zum Seitenanfang</a></div></footer></body></html>'''
 
 def card(i,p):
-    alt=next(x[2] for x in p['bilder'] if x[0]==p['karte'])
+    cover='transport-chassis' if p['karte']=='transport-varianten' else p['karte']
+    alt=next(x[2] for x in p['bilder'] if x[0]==cover)
     n=len(p['bilder'])
     return f'''<article class="card"><a href="projekte/{p['slug']}/">
-<div class="thumb {p['slug']}">{photo('',p['karte'],alt,'(max-width: 700px) 91vw, 45vw')}<span class="opencue" aria-hidden="true">{icon('open')}</span></div>
+<div class="thumb {p['slug']}">{photo('',cover,alt,'(max-width: 700px) 94vw, 46vw')}<span class="opencue" aria-hidden="true">{icon('open')}</span></div>
 <div class="card-label meta"><span>{esc(p['fach'])}</span><span>{n:02d} {'Ansichten' if n!=1 else 'Ansicht'}</span></div>
 <h3>{esc(p['titel'])}</h3><p>{esc(p['kurz'])}</p></a></article>'''
 
 def home():
-    heroalt=projects[1]['bilder'][0][2]
+    feature=next(p for p in projects if p['slug']=='transportfahrzeuge')
+    heroalt=next(x[2] for x in feature['bilder'] if x[0]=='transport-varianten')
     cards=''.join(card(i,p) for i,p in enumerate(projects))
-    body=f'''<section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy"><p class="meta eyebrow"><span class="stripe"></span> Portfolio</p><h1>Alexander<br>Radke<span class="dot">.</span></h1>
-<p class="intro">Ich mache sichtbar, wie Technik funktioniert. Manchmal braucht es dafür einen Hallenplan, manchmal nur den Blick auf einen Greifer.</p>
-<div class="hero-actions"><a class="solid" href="#industrial">Industrial Design</a><a class="under" href="#privat">Private Projekte</a></div></div>
-<a class="hero-figure" href="projekte/transportfahrzeuge/" aria-label="Bildserie Transportfahrzeuge öffnen"><figure><div class="hero-img">{photo('','transport-varianten',heroalt,'(max-width: 820px) 100vw, 61vw',True)}</div>
-<figcaption><span class="meta"><span class="tick"></span> Aus der Serie</span><span>Transportfahrzeuge <span aria-hidden="true">{icon('open')}</span></span></figcaption></figure></a></div></section>
-<div id="werke"></div><section class="wrap work" id="industrial" aria-labelledby="industrial-title"><p class="meta brow"><span class="glyph"></span> Berufliche Arbeiten</p>
-<div class="section-intro"><h2 id="industrial-title">Industrial Design<span>.</span></h2><p>Anlagenlayouts, Fahrzeugkonzepte und Maschinenstudien aus meiner Arbeit bei EBAWE Anlagentechnik und der PROGRESS GROUP.</p></div>
+    body=f'''<section class="hero" aria-labelledby="name">
+<div class="wrap"><div class="keyvisual">
+<div class="identity"><p class="meta">Portfolio <span>/</span> 3D Artist</p><h1 id="name">Alexander Radke</h1></div>
+{photo('','transport-varianten',heroalt,'(min-width: 1550px) 1440px, 94vw',True)}</div>
+<div class="film-credit"><p><span class="meta">3D-Visualisierung</span><span class="shot-title">Silhouetten im Streiflicht</span></p><a href="projekte/{feature['slug']}/">Zur Bildserie {icon('open')}</a></div>
+<div class="intro-line"><p>Ich setze industrielle Anwendungen in 3D in Szene. Gelegentlich halte ich eine Idee in einer Konzeptzeichnung fest.</p><div class="jump"><a href="#industrial">Berufliche Arbeiten</a><a href="#privat">Private Projekte</a></div></div></div></section>
+<div id="werke"></div><section class="wrap work" id="industrial" aria-labelledby="industrial-title"><p class="meta brow">Berufliche Arbeiten</p>
+<div class="section-intro"><h2 id="industrial-title">Industrie<wbr>visualisierung</h2><p>Eine Werkhalle von oben, ein Transportfahrzeug im Gegenlicht, ein Greifer aus nächster Nähe. Bildserien aus meiner Arbeit bei EBAWE Anlagentechnik und der PROGRESS GROUP.</p></div>
 <div class="cards">{cards}</div></section>
-<section class="private" id="privat" aria-labelledby="priv-title"><div class="wrap private-grid"><div><p class="meta eyebrow"><span class="stripe"></span> Freie Arbeiten</p><h2 id="priv-title">Private Projekte<span>.</span></h2>
-<p>Hier bekommen meine eigenen Entwürfe und Experimente ihren Platz. Die erste Auswahl folgt.</p></div>
-<div class="blank-sheet"><span class="register corner-a" aria-hidden="true"></span><span class="register corner-b" aria-hidden="true"></span><span class="register corner-c" aria-hidden="true"></span><span class="register corner-d" aria-hidden="true"></span><div class="sheet-symbol" aria-hidden="true"></div><span class="meta">Platz für die erste Arbeit</span></div></div></section>
-<section class="wrap bio" id="haltung" aria-labelledby="bio-title"><div class="bio-label"><span class="glyph"></span><h2 id="bio-title" class="meta">Zur Person</h2></div>
-<div><p class="motto">Strebe nach Vollkommenheit.</p><p class="bio-copy">Mich interessiert, was eine andere Ansicht verrät. Von oben sehe ich die Wege durch eine Halle. Gehe ich näher heran, sehe ich, wie ein Greifer einen Stab fasst. Die Wahl des Blickwinkels gehört für mich genauso zum Entwurf wie die Konstruktion selbst.</p>
+<section class="private" id="privat" aria-labelledby="priv-title"><div class="wrap private-grid"><div><p class="meta brow">Freie Arbeiten</p><h2 id="priv-title">Private Projekte</h2>
+<p>Hier zeige ich demnächst eine erste Auswahl eigener Arbeiten.</p></div>
+<div class="blank-sheet" aria-hidden="true"><div class="sheet-symbol"></div></div></div></section>
+<section class="wrap bio" id="haltung" aria-labelledby="bio-title"><div><p class="meta brow">Zur Person</p><h2 id="bio-title">Alexander Radke</h2></div>
+<div><p class="bio-copy">Als 3D Artist entscheide ich, wie eine industrielle Anwendung im Bild erscheint. Bei einem Greifer gehe ich so nah heran, dass der Kontakt mit dem Stahl zu sehen ist. Bei einem Fahrzeug lasse ich das Licht über die Seitenfläche laufen, bis die Kontur hervortritt.</p>
 <a class="bio-link" href="https://github.com/AlexanderR1991/Vera">Auch von mir <span aria-hidden="true">/</span> Vera auf GitHub</a></div></section>'''
-    (ROOT/'index.html').write_text(doc('Alexander Radke · Industrial Design und private Projekte','Portfolio von Alexander Radke mit Anlagenvisualisierungen, Transportfahrzeugen, Maschinenstudien und freien Arbeiten.',body,home=True))
+    (ROOT/'index.html').write_text(doc('Alexander Radke · 3D Artist','Portfolio von Alexander Radke. Industrielle 3D-Visualisierung, Bildinszenierung und Konzeptzeichnungen.',body,home=True))
 
 def case(i,p):
     prefix='../../'
@@ -82,12 +84,12 @@ def case(i,p):
         figs.append(f'''<figure class="project-fig"><a class="art-link" data-lightbox data-group="{p['slug']}" data-caption="{esc(caption)}" data-alt="{esc(alt)}" href="{prefix}{a}" aria-label="{esc(caption)} vergrößern">{photo(prefix,im,alt,'(max-width: 800px) 94vw, 80vw',j==0)}<span class="enlarge" aria-hidden="true">{icon('zoom')}</span></a>
 <figcaption><span class="meta">{j+1:02d} / {len(p['bilder']):02d}</span> {esc(caption)}</figcaption></figure>''')
     nextp=projects[(i+1)%len(projects)]
-    body=f'''<div class="wrap casehead"><a class="back" href="../../#industrial">{icon('back')} Alle beruflichen Arbeiten</a><p class="meta brow"><span class="glyph"></span> Industrial Design <span>/</span> {esc(p['fach'])}</p>
-<h1>{esc(p['titel'])}<span>.</span></h1><p class="deck">{esc(p['intro'])}</p><p class="credit">Beruflicher Kontext · EBAWE Anlagentechnik / PROGRESS GROUP</p></div>
+    body=f'''<div class="wrap casehead"><a class="back" href="../../#industrial">{icon('back')} Alle beruflichen Arbeiten</a><p class="meta brow"><span class="glyph"></span> Industrievisualisierung <span>/</span> {esc(p['fach'])}</p>
+<h1>{esc(p['titel'])}</h1><p class="deck">{esc(p['intro'])}</p><dl class="credits"><div><dt>Mein Beitrag</dt><dd>{esc(p['beitrag'])}</dd></div><div><dt>Beruflicher Kontext</dt><dd>EBAWE Anlagentechnik / PROGRESS GROUP</dd></div></dl></div>
 <section class="wrap gallery" aria-label="Bildserie {esc(p['titel'])}">{''.join(figs)}</section>
 <div class="wrap next"><p class="meta">Nächste Bildserie</p><a href="../{nextp['slug']}/">{esc(nextp['titel'])} {icon('open')}</a></div>'''
     dest=ROOT/'projekte'/p['slug'];dest.mkdir(parents=True,exist_ok=True)
-    (dest/'index.html').write_text(doc(p['titel']+' · Alexander Radke',p['kurz'],body,prefix,preview=p['karte']))
+    (dest/'index.html').write_text(doc(p['titel']+' · Alexander Radke, 3D Artist',p['kurz'],body,prefix,preview=p['karte']))
 
 if __name__=='__main__':
     home()

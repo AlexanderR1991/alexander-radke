@@ -1,38 +1,106 @@
 [
   {
-    "slug":"anlagenlayouts","titel":"Anlagenlayouts","fach":"Anlagenvisualisierung","karte":"werk-isometrie","kurz":"Produktionslinien im Zusammenhang der Halle.",
-    "intro":"Ein Grundriss zeigt, was nebeneinanderliegt. In der Isometrie wird sichtbar, was übereinanderführt. Die Serie wechselt zwischen beiden Ansichten und rückt anschließend bis an einzelne Arbeitsplätze heran.",
-    "bilder":[
-      ["werk-isometrie","Eine Halle in der Isometrie","Über einem beschrifteten Hallenplan stehen blaue Anlagenmodule, gelbe Bühnen und Reihen aufgerichteter Wandelemente."],
-      ["werk-draufsicht","Die gleiche Anlage von oben","Senkrechte Draufsicht auf die Produktionsflächen. Hallenachsen, Transportwege und Arbeitsstationen lassen sich im Plan verfolgen."],
-      ["linie-isometrie","Eine zweite Linie im Hallenraster","Eine lang gestreckte Fertigungslinie aus blauen und gelben Baugruppen läuft diagonal durch ein Raster grauer Hallenstützen."],
-      ["fertigung-stationen","Näher an den Arbeitsplatz","An einer blauen Portalmaschine und auf gelb umwehrten Bühnen geben menschliche Figuren einen Maßstab für die Arbeitsplätze."]
-    ]
+    "slug": "anlagenlayouts",
+    "titel": "Fertigungshallen",
+    "fach": "Räumliche Visualisierung",
+    "karte": "werk-isometrie",
+    "kurz": "Eine Fertigungslinie aus der Vogelperspektive und aus der Nähe.",
+    "intro": "In der Draufsicht lassen sich die Wege durch die Halle verfolgen. In der schrägen Ansicht fallen die Höhenunterschiede auf. Für die letzte Einstellung gehe ich bis an die Arbeitsbühne heran. Erst die Figuren am Geländer zeigen, wie groß das Portal tatsächlich ist.",
+    "bilder": [
+      [
+        "werk-isometrie",
+        "Eine Halle in der Isometrie",
+        "Über einem beschrifteten Hallenplan stehen blaue Anlagenmodule, gelbe Bühnen und Reihen aufgerichteter Wandelemente."
+      ],
+      [
+        "werk-draufsicht",
+        "Die gleiche Anlage von oben",
+        "Senkrechte Draufsicht auf die Produktionsflächen. Hallenachsen, Transportwege und Arbeitsstationen lassen sich im Plan verfolgen."
+      ],
+      [
+        "linie-isometrie",
+        "Eine zweite Linie im Hallenraster",
+        "Eine lang gestreckte Fertigungslinie aus blauen und gelben Baugruppen läuft diagonal durch ein Raster grauer Hallenstützen."
+      ],
+      [
+        "fertigung-stationen",
+        "Näher an den Arbeitsplatz",
+        "An einer blauen Portalmaschine und auf gelb umwehrten Bühnen geben menschliche Figuren einen Maßstab für die Arbeitsplätze."
+      ]
+    ],
+    "beitrag": "3D-Visualisierung · Perspektive und Maßstab"
   },
   {
-    "slug":"transportfahrzeuge","titel":"Transportfahrzeuge","fach":"Produktkonzept","karte":"transport-varianten","kurz":"Form, Verkleidung und Einsatz eines flachen Transportfahrzeugs.",
-    "intro":"Wie wenig Höhe verträgt eine Silhouette, bevor sie im Bild verschwindet? Die Studien zeigen das flache Fahrzeug als offenes Chassis, als Reihe von Formvarianten und beladen mit stehenden Wandelementen.",
-    "bilder":[
-      ["transport-varianten","Silhouetten im Streiflicht","Mehrere flache Fahrzeugvarianten stehen gestaffelt im warmen Gegenlicht. Gelbe und blaue Flächen zeichnen die lange Seitenlinie nach."],
-      ["transport-chassis","Blick auf das Chassis","Draufsicht auf die dunkle, unverkleidete Fahrzeugstruktur. Eine Figur auf der Rasterfläche verdeutlicht die Abmessungen."],
-      ["transport-szene","Mit Wandelementen beladen","Ein niedriges Transportfahrzeug trägt mehrere aufrechte Betonelemente durch eine abstrahierte Landschaft."],
-      ["transport-plakat","Seitenansicht als Plakatentwurf","Eine flache Seitenansicht vor tief stehender Sonne teilt sich die Plakatfläche mit der Wortmarke EBAWE PROGRESS GROUP."]
-    ]
+    "slug": "transportfahrzeuge",
+    "titel": "Transportfahrzeuge",
+    "fach": "Fahrzeuginszenierung",
+    "karte": "transport-varianten",
+    "kurz": "Eine flache Silhouette im Streiflicht.",
+    "intro": "Für diese Serie habe ich die Kamera fast auf Höhe der Fahrzeugkante gesetzt. Das flache Licht trennt die dunkle Verkleidung vom Boden. In der Aufsicht wähle ich kühleres Licht, damit sich die Flächen des Chassis voneinander abheben.",
+    "bilder": [
+      [
+        "transport-varianten",
+        "Silhouetten im Streiflicht",
+        "Mehrere flache Fahrzeugvarianten stehen gestaffelt im warmen Gegenlicht. Gelbe und blaue Flächen zeichnen die lange Seitenlinie nach."
+      ],
+      [
+        "transport-chassis",
+        "Blick auf das Chassis",
+        "Draufsicht auf die dunkle, unverkleidete Fahrzeugstruktur. Eine Figur auf der Rasterfläche verdeutlicht die Abmessungen."
+      ],
+      [
+        "transport-szene",
+        "Mit Wandelementen beladen",
+        "Ein niedriges Transportfahrzeug trägt mehrere aufrechte Betonelemente durch eine abstrahierte Landschaft."
+      ],
+      [
+        "transport-plakat",
+        "Seitenansicht als Plakatentwurf",
+        "Eine flache Seitenansicht vor tief stehender Sonne teilt sich die Plakatfläche mit der Wortmarke EBAWE PROGRESS GROUP."
+      ]
+    ],
+    "beitrag": "3D-Inszenierung · Kamera und Licht"
   },
   {
-    "slug":"maschinenstudien","titel":"Maschinenstudien","fach":"Mechanik im Detail","karte":"maschine-explosion","kurz":"Greifer, Baugruppen und die Wahl des Bildausschnitts.",
-    "intro":"In der Gesamtansicht verschwindet der Kontakt zwischen Werkzeug und Material leicht. Die Bildtafeln bleiben an dieser Stelle. Mehrere Blickwinkel, freigestellte Bauteile und Lichtstudien zeigen, wie sich eine Bewegung im Standbild lesen lässt.",
-    "bilder":[
-      ["maschine-explosion","Baugruppen auseinandergezogen","Eine Bildtafel auf Schwarz kombiniert blaue Maschinenbauteile, eine Explosionsansicht und typografische Layouts."],
-      ["roboter-greifer","Wo der Greifer auf den Stab trifft","Sechs Ansichten zeigen einen Roboterarm mit Greifer am gerippten Bewehrungsstahl, darunter eine farbig markierte Detailansicht."],
-      ["maschine-studien","Licht und Bewegung am Maschinenmodell","Monochrome Ansichten einer Maschine reichen von der Draufsicht bis zur Nahaufnahme einer gelochten Scheibe."]
-    ]
+    "slug": "maschinenstudien",
+    "titel": "Maschinenstudien",
+    "fach": "Detailaufnahmen",
+    "karte": "maschine-explosion",
+    "kurz": "Ein Greifer, ein Stahlstab und der Moment der Berührung.",
+    "intro": "Mich interessiert die Stelle, an der der Greifer den gerippten Stahl berührt. Aus der Nähe genügen ein Lichtsaum und ein heller Hintergrund, um beide Formen zu trennen. Die Bildtafeln stellen solche Ausschnitte neben die Gesamtansicht der Maschine.",
+    "bilder": [
+      [
+        "maschine-explosion",
+        "Baugruppen auseinandergezogen",
+        "Eine Bildtafel auf Schwarz kombiniert blaue Maschinenbauteile, eine Explosionsansicht und typografische Layouts."
+      ],
+      [
+        "roboter-greifer",
+        "Wo der Greifer auf den Stab trifft",
+        "Sechs Ansichten zeigen einen Roboterarm mit Greifer am gerippten Bewehrungsstahl, darunter eine farbig markierte Detailansicht."
+      ],
+      [
+        "maschine-studien",
+        "Licht und Bewegung am Maschinenmodell",
+        "Monochrome Ansichten einer Maschine reichen von der Draufsicht bis zur Nahaufnahme einer gelochten Scheibe."
+      ]
+    ],
+    "beitrag": "3D-Detailansichten · Bildausschnitt und Licht"
   },
   {
-    "slug":"angebotsgestaltung","titel":"Digitale Angebotsgestaltung","fach":"Interface-Entwurf","karte":"angebot-interface","kurz":"Ein Anlagenmodell wird zum Einstieg in einen Angebotskatalog.",
-    "intro":"Für einen Angebotskatalog muss eine komplexe Anlage schon auf dem ersten Bildschirm verständlich werden. Der Entwurf lässt links Platz für die Überschrift. Rechts führt die Diagonale der Produktionslinie ins Bild, darunter beginnt die Angebotsübersicht.",
-    "bilder":[
-      ["angebot-interface","Entwurf einer Angebotsübersicht","Ein Website-Entwurf der PROGRESS GROUP kombiniert die Überschrift „Produktion. im Detail.“ mit einer isometrischen Anlage und dem Einstieg in die Pauschalangebote."]
-    ]
+    "slug": "angebotsgestaltung",
+    "titel": "Angebotspräsentation",
+    "fach": "Bild und Layout",
+    "karte": "angebot-interface",
+    "kurz": "Ein Anlagenrendering als Auftakt einer Angebotsseite.",
+    "intro": "Im breiten Bildformat der Angebotsseite teilen sich Schrift und Rendering den Raum. Links beginnt die Überschrift, rechts steigt die Anlage diagonal ins Bild. Die Ansicht zeigt, wie das Motiv in einem Seitenlayout wirkt.",
+    "bilder": [
+      [
+        "angebot-interface",
+        "Entwurf einer Angebotsübersicht",
+        "Ein Website-Entwurf der PROGRESS GROUP kombiniert die Überschrift „Produktion. im Detail.“ mit einer isometrischen Anlage und dem Einstieg in die Pauschalangebote."
+      ]
+    ],
+    "beitrag": "Bildkomposition · Präsentation im Seitenlayout"
   }
 ]

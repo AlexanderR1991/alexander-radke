@@ -40,9 +40,9 @@ const Network = (() => {
       path:'GIZA/plateau.html', action:'Plateau in 3D öffnen'
     },
     {
-      id: 'prometheus', name: 'SINGULARITY', repoName: 'PROMETHEUS', category: 'Linux-Spielplatz', color: '#54dcea',
-      wide: [.384,.129], tall: [.50,.087], size: .82, page:'PROMETHEUS/',
-      path:'PROMETHEUS/de/vera-os/', action:'Linux-Bauplan öffnen',
+      id: 'singularity', name: 'SINGULARITY', repoName: 'Singularity', category: 'Linux-Spielplatz', color: '#54dcea',
+      wide: [.384,.129], tall: [.50,.087], size: .82, page:'Singularity/',
+      path:'Singularity/de/vera-os/', action:'Linux-Bauplan öffnen',
       brief: 'Ein offener Spielplatz für einen gemeinsam entwickelten Linux-Desktop.',
       intro: 'Was passiert, wenn der Rechner nach einem Update nicht mehr startet? Im Browser kannst du mit Beispieldaten die Rückkehr zur vorherigen Version testen und prüfen, wann eine App erneut um Zugriff bitten muss.'
     },
@@ -64,10 +64,10 @@ const Network = (() => {
   }
   const byId = Object.fromEntries(projects.map(p => [p.id, p]));
   const connections = [
-    ['vera','prometheus', {from:null, relation:'family',kind:'Zugehörigkeit',payload:'Linux-Experimente aus Vera'},
+    ['vera','singularity', {from:null, relation:'family',kind:'Zugehörigkeit',payload:'Linux-Experimente aus Vera'},
       'Ein Spielplatz für Linux',
       'SINGULARITY führt die Desktop-Experimente aus Vera im eigenen Linux-Labor fort. Die gestrichelte Linie zeigt, woher der Versuch stammt. Es werden keine Messwerte übertragen.',
-      'PROMETHEUS/blob/main/README.md',[.22,.19],[.24,.23]],
+      'Singularity/blob/main/README.md',[.22,.19],[.24,.23]],
     ['vera','iris', {from:'vera', kind:'Methode', payload:'Quellenprobe für Vera Weltnews'},
       'Was bleibt ohne die erste Quelle?',
       'IRIS nutzt Veras Quellenprobe als Vorbild. Vera Weltnews legt Schlagzeilen nebeneinander und prüft, welche weiteren Titel nach Abzug ähnlicher Formulierungen und gleicher Mediengruppen bleiben.',

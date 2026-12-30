@@ -1,7 +1,7 @@
 {
   "version": 1,
   "owner": "AlexanderR1991",
-  "updatedAt": "2026-12-30T10:49:09.540Z",
+  "updatedAt": "2026-12-30T14:35:28.983Z",
   "repositories": [
     {
       "name": "alexander-radke",
@@ -48,15 +48,15 @@
       "subject": "Kubernetes im zivilen Einsatz prüfen und Länderbetrieb kalkulieren (#45)"
     },
     {
-      "name": "PROMETHEUS",
-      "full_name": "AlexanderR1991/PROMETHEUS",
-      "html_url": "https://github.com/AlexanderR1991/PROMETHEUS",
+      "name": "Singularity",
+      "full_name": "AlexanderR1991/Singularity",
+      "html_url": "https://github.com/AlexanderR1991/Singularity",
       "default_branch": "main",
       "archived": false,
       "description": "An open playground for a Linux desktop, built together. Try ideas, remix them and share what works. A Vera project.",
-      "head": "7d84e673ea5e8ebd155890116546cfd068e6f937",
-      "date": "2026-12-30T10:43:15.000Z",
-      "subject": "Merge pull request #1 from AlexanderR1991/codex/prometheus-playground"
+      "head": "07f11209170283da9eef71a4dc0467c5e4b9946f",
+      "date": "2026-12-30T14:35:03.000Z",
+      "subject": "Merge pull request #7 from AlexanderR1991/codex/singularity-name"
     },
     {
       "name": "TERRA",
@@ -87,12 +87,29 @@
       "default_branch": "main",
       "archived": false,
       "description": "An open-source AI model in development that aims to resolve humanity's conflicts.",
-      "head": "2b0609465968398b3d13414da7a067dc35ab3df8",
-      "date": "2026-12-30T10:45:04.000Z",
-      "subject": "Merge pull request #274 from AlexanderR1991/codex/prometheus-migration"
+      "head": "72ee2bf460ec4a8492628cd4e19be723ffe833bb",
+      "date": "2026-12-30T14:35:12.000Z",
+      "subject": "Merge pull request #277 from AlexanderR1991/codex/singularity-links"
     }
   ],
   "history": [
+    {
+      "at": "2026-12-30T14:35:28.983Z",
+      "changes": [
+        {
+          "name": "Singularity",
+          "kind": "revised",
+          "before": "7d84e673ea5e8ebd155890116546cfd068e6f937",
+          "after": "07f11209170283da9eef71a4dc0467c5e4b9946f"
+        },
+        {
+          "name": "Vera",
+          "kind": "revised",
+          "before": "2b0609465968398b3d13414da7a067dc35ab3df8",
+          "after": "72ee2bf460ec4a8492628cd4e19be723ffe833bb"
+        }
+      ]
+    },
     {
       "at": "2026-12-30T10:49:09.540Z",
       "changes": [
@@ -120,7 +137,7 @@
           "after": "de480bed90d8ab99b1c6febd78f8b2a8f1857743"
         },
         {
-          "name": "PROMETHEUS",
+          "name": "Singularity",
           "kind": "revised",
           "before": "cb2fbd68f24dc57d32385ad4eee6056582300123",
           "after": "7d84e673ea5e8ebd155890116546cfd068e6f937"

@@ -127,7 +127,7 @@ const Sculptures = (() => {
       for(const x of [-1,1])bead(signal(x,0),.96,2);
     }
 
-    function prometheus(){
+    function singularity(){
       // Sweep two diamond sections around a common axis. One tongue peels
       // away early, the other curls back on itself as it narrows to a point.
       const facets=[[.814,0],[.385,.285],[.068,0],[.47,-.235]];
@@ -199,7 +199,7 @@ const Sculptures = (() => {
       }
     }
 
-    const models={giza,venus,iris,november,terra,prometheus};
+    const models={giza,venus,iris,november,terra,singularity};
     if(!Object.hasOwn(models,id))throw RangeError('Unbekannte Skulptur');
     models[id]();
     return {points,lines};

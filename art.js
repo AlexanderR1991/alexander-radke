@@ -172,7 +172,7 @@ const Art = (() => {
         point(cos(u)*r, 47+sin(u)*r*.36,rand()*1.6,rand()*.66);
       }
     }
-    function prometheus() {
+    function singularity() {
       // Front view of the two tapered diamond sections. Brighten the
       // filaments as the nearer tongue passes in front of the taller one.
       const facets=[[.814,0],[.385,.285],[.068,0],[.47,-.235]];
@@ -226,7 +226,7 @@ const Art = (() => {
       orbit(96,83,-.25,.25);
       star(ctx,-69,-59,2.1,tint,.94);
     }
-    ({vera,iris,november,venus,giza,terra,prometheus})[project.id]();
+    ({vera,iris,november,venus,giza,terra,singularity})[project.id]();
     return canvas;
   }
   return {seed,rgba,halo,star,landscape,sculpture};

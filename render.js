@@ -6,7 +6,7 @@ const Universe = (() => {
   // Give the six materials a muted reflection in the resting view.
   // The original project colours return on focus.
   const metal={iris:'#a598d4',november:'#dd8977',venus:'#e4ae72',
-    terra:'#75b6a7',prometheus:'#9abfd0',giza:'#ecd199',vera:'#f1d0a6'};
+    terra:'#75b6a7',singularity:'#9abfd0',giza:'#ecd199',vera:'#f1d0a6'};
   function material(id,active){return active?Network.byId[id].color:metal[id]}
   const {field,contour,count}=VeraWave;
   const ring=Array.from({length:count},(_,i)=>{

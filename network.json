@@ -1,7 +1,7 @@
 {
   "version": 1,
   "owner": "AlexanderR1991",
-  "updatedAt": "2026-12-30T10:49:09.540Z",
+  "updatedAt": "2026-12-30T14:35:28.983Z",
   "guide": "https://github.com/AlexanderR1991/alexander-radke/blob/main/AGENTS.md",
   "history": "https://alexanderr1991.github.io/alexander-radke/inventory.json",
   "methods": "https://alexanderr1991.github.io/alexander-radke/methods.json",
@@ -80,21 +80,21 @@
       ]
     },
     {
-      "name": "PROMETHEUS",
+      "name": "Singularity",
       "displayName": "SINGULARITY",
-      "head": "7d84e673ea5e8ebd155890116546cfd068e6f937",
-      "date": "2026-12-30T10:43:15.000Z",
-      "subject": "Merge pull request #1 from AlexanderR1991/codex/prometheus-playground",
+      "head": "07f11209170283da9eef71a4dc0467c5e4b9946f",
+      "date": "2026-12-30T14:35:03.000Z",
+      "subject": "Merge pull request #7 from AlexanderR1991/codex/singularity-name",
       "archived": false,
-      "repo": "https://github.com/AlexanderR1991/PROMETHEUS",
+      "repo": "https://github.com/AlexanderR1991/Singularity",
       "purpose": "Ein offener Spielplatz für einen gemeinsam entwickelten Linux-Desktop.",
-      "website": "https://alexanderr1991.github.io/PROMETHEUS/",
-      "detail": "https://alexanderr1991.github.io/alexander-radke/#prometheus",
+      "website": "https://alexanderr1991.github.io/Singularity/",
+      "detail": "https://alexanderr1991.github.io/alexander-radke/#singularity",
       "links": [
-        "vera-prometheus"
+        "vera-singularity"
       ],
       "items": [
-        "vera-prometheus-evidence"
+        "vera-singularity-evidence"
       ]
     },
     {
@@ -143,16 +143,16 @@
     },
     {
       "name": "Vera",
-      "head": "2b0609465968398b3d13414da7a067dc35ab3df8",
-      "date": "2026-12-30T10:45:04.000Z",
-      "subject": "Merge pull request #274 from AlexanderR1991/codex/prometheus-migration",
+      "head": "72ee2bf460ec4a8492628cd4e19be723ffe833bb",
+      "date": "2026-12-30T14:35:12.000Z",
+      "subject": "Merge pull request #277 from AlexanderR1991/codex/singularity-links",
       "archived": false,
       "repo": "https://github.com/AlexanderR1991/Vera",
       "purpose": "Lässt Thesen, Belege und Gegenargumente nebeneinander prüfen.",
       "website": "https://alexanderr1991.github.io/Vera/de/",
       "detail": "https://alexanderr1991.github.io/alexander-radke/#vera",
       "links": [
-        "vera-prometheus",
+        "vera-singularity",
         "vera-iris",
         "vera-november",
         "vera-venus",
@@ -161,17 +161,17 @@
       "items": [
         "shared-relief",
         "mulde",
-        "vera-prometheus-evidence",
+        "vera-singularity-evidence",
         "vera-giza-evidence"
       ]
     }
   ],
   "links": [
     {
-      "id": "vera-prometheus",
+      "id": "vera-singularity",
       "projects": [
         "Vera",
-        "PROMETHEUS"
+        "Singularity"
       ],
       "from": null,
       "to": null,
@@ -179,8 +179,8 @@
       "kind": "Zugehörigkeit",
       "payload": "Linux-Experimente aus Vera",
       "description": "SINGULARITY führt die Desktop-Experimente aus Vera im eigenen Linux-Labor fort. Die gestrichelte Linie zeigt, woher der Versuch stammt. Es werden keine Messwerte übertragen.",
-      "evidence": "https://github.com/AlexanderR1991/PROMETHEUS/blob/7d84e673ea5e8ebd155890116546cfd068e6f937/README.md",
-      "url": "https://alexanderr1991.github.io/alexander-radke/#vera-prometheus"
+      "evidence": "https://github.com/AlexanderR1991/Singularity/blob/07f11209170283da9eef71a4dc0467c5e4b9946f/README.md",
+      "url": "https://alexanderr1991.github.io/alexander-radke/#vera-singularity"
     },
     {
       "id": "vera-iris",
@@ -224,7 +224,7 @@
       "kind": "Auswertung",
       "payload": "Radardaten als Grundlage für neun Abbildungen",
       "description": "Vera zeigt neun Illustrationen aus den Daten von VENUS. Für die Ausstellung ist festgehalten, aus welchem Stand der Radarauswertung sie stammen.",
-      "evidence": "https://github.com/AlexanderR1991/Vera/blob/2b0609465968398b3d13414da7a067dc35ab3df8/scripts/venus-figures.md",
+      "evidence": "https://github.com/AlexanderR1991/Vera/blob/72ee2bf460ec4a8492628cd4e19be723ffe833bb/scripts/venus-figures.md",
       "url": "https://alexanderr1991.github.io/alexander-radke/#vera-venus"
     },
     {
@@ -337,7 +337,7 @@
         },
         {
           "label": "Vera · Quellenprobe",
-          "url": "https://github.com/AlexanderR1991/Vera/blob/2b0609465968398b3d13414da7a067dc35ab3df8/docs/quellenprobe.md#L5-L22"
+          "url": "https://github.com/AlexanderR1991/Vera/blob/72ee2bf460ec4a8492628cd4e19be723ffe833bb/docs/quellenprobe.md#L5-L22"
         }
       ]
     },
@@ -364,7 +364,7 @@
         },
         {
           "label": "Vera · Quellenprobe",
-          "url": "https://github.com/AlexanderR1991/Vera/blob/2b0609465968398b3d13414da7a067dc35ab3df8/docs/quellenprobe.md#L5-L22"
+          "url": "https://github.com/AlexanderR1991/Vera/blob/72ee2bf460ec4a8492628cd4e19be723ffe833bb/docs/quellenprobe.md#L5-L22"
         }
       ]
     },
@@ -472,10 +472,10 @@
       ]
     },
     {
-      "id": "vera-prometheus-evidence",
+      "id": "vera-singularity-evidence",
       "projects": [
         "Vera",
-        "PROMETHEUS"
+        "Singularity"
       ],
       "kind": "idea",
       "generated": true,
@@ -487,11 +487,11 @@
       "sources": [
         {
           "label": "Vera · quellenprobe.md",
-          "url": "https://github.com/AlexanderR1991/Vera/blob/2b0609465968398b3d13414da7a067dc35ab3df8/docs/quellenprobe.md"
+          "url": "https://github.com/AlexanderR1991/Vera/blob/72ee2bf460ec4a8492628cd4e19be723ffe833bb/docs/quellenprobe.md"
         },
         {
           "label": "SINGULARITY · README.md",
-          "url": "https://github.com/AlexanderR1991/PROMETHEUS/blob/7d84e673ea5e8ebd155890116546cfd068e6f937/README.md"
+          "url": "https://github.com/AlexanderR1991/Singularity/blob/07f11209170283da9eef71a4dc0467c5e4b9946f/README.md"
         }
       ]
     },
@@ -511,7 +511,7 @@
       "sources": [
         {
           "label": "Vera · quellenprobe.md",
-          "url": "https://github.com/AlexanderR1991/Vera/blob/2b0609465968398b3d13414da7a067dc35ab3df8/docs/quellenprobe.md"
+          "url": "https://github.com/AlexanderR1991/Vera/blob/72ee2bf460ec4a8492628cd4e19be723ffe833bb/docs/quellenprobe.md"
         },
         {
           "label": "GIZA · berichte.json",

@@ -548,7 +548,7 @@
     return pos;
   }
   function drawTrace(){
-    if(!mathEnabled||dragging||dialog.open||selected==='prometheus'||edges[selected]?.relation==='family'){
+    if(!mathEnabled||dragging||dialog.open||selected==='singularity'||edges[selected]?.relation==='family'){
       readingFocus=false;reading.hidden=true;
       return;
     }

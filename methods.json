@@ -29,7 +29,7 @@
   ],
   "questions": [
     {
-      "project": "PROMETHEUS", "type": "evidence", "file": "README.md",
+      "project": "Singularity", "type": "evidence", "file": "README.md",
       "subject": "Desktop-Entscheidungen",
       "question": "Würden wir eine Bedienidee noch wählen, wenn alle voneinander abgeschriebenen Empfehlungen wegfallen?",
       "control": "Zwei Texte aus derselben Vorlage und ein unabhängig beobachteter Nutzertest. Die zwei Texte dürfen den Test nicht überstimmen."

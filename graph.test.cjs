@@ -230,7 +230,7 @@ const {createReader,placement} = require('./status.js');
 
 test('Stable detail links, source direction and specific payload for each relation',()=>{
   const flows = {
-    'vera-prometheus':'Vera ┄ SINGULARITY',
+    'vera-singularity':'Vera ┄ SINGULARITY',
     'vera-iris':'Vera → IRIS', 'vera-november':'Vera ↔ November', 'vera-venus':'VENUS → Vera',
     'vera-giza':'GIZA → Vera', 'iris-giza':'IRIS → GIZA', 'venus-giza':'GIZA → VENUS',
     'venus-terra':'VENUS ↔ TERRA', 'giza-terra':'GIZA ↔ TERRA'

@@ -44,7 +44,7 @@ Eine Pfeilspitze **→** zeigt, woher die Messwerte, die Methode oder die Refere
 | [VENUS](https://github.com/AlexanderR1991/VENUS) | Planetenforschung | Vera, GIZA, TERRA |
 | [GIZA](https://github.com/AlexanderR1991/GIZA) | Archäologie | Vera, IRIS, VENUS, TERRA |
 | [TERRA](https://github.com/AlexanderR1991/TERRA) | Geländeanalyse | GIZA, VENUS |
-| [SINGULARITY](https://github.com/AlexanderR1991/PROMETHEUS) | Linux-Spielplatz | Vera |
+| [SINGULARITY](https://github.com/AlexanderR1991/Singularity) | Linux-Spielplatz | Vera |
 
 ## Singularität
 
@@ -77,13 +77,13 @@ Das Netz öffnet sich in **3D**. Ziehe mit der Maus oder einem Finger, um die si
 | [Vera ↔ November](https://alexanderr1991.github.io/alexander-radke/#vera-november) | Zwei Sichtweisen auf eine Einsatzentscheidung |
 | [VENUS ↔ TERRA](https://alexanderr1991.github.io/alexander-radke/#venus-terra) | Derselbe Ausschnitt eines Höhenmodells in vier Rasterweiten |
 | [GIZA ↔ TERRA](https://alexanderr1991.github.io/alexander-radke/#giza-terra) | Die Cheopspyramide mit veränderter Resthöhe |
-| [Vera ┄ SINGULARITY](https://alexanderr1991.github.io/alexander-radke/#vera-prometheus) | Fortführung der Desktop-Versuche aus Vera im Linux-Labor |
+| [Vera ┄ SINGULARITY](https://alexanderr1991.github.io/alexander-radke/#vera-singularity) | Fortführung der Desktop-Versuche aus Vera im Linux-Labor |
 
 Die gestrichelte Verbindung zeigt die Herkunft der Versuche. Für die anderen acht Verbindungen gibt es eine Rechnung.
 
 ## Woher kommt der Stand?
 
-Die erste Vorschau oder Detailansicht eines Projekts ruft den öffentlichen GitHub-Endpunkt `https://api.github.com/repos/AlexanderR1991/{Repo}/commits/main` auf. Für **SINGULARITY** lautet der Repo-Name auf GitHub weiterhin `PROMETHEUS`. Die Abfrage sendet weder Anmeldedaten noch die Seitenadresse. GitHub erhält dabei die üblichen Verbindungsdaten. Verwendet werden nur die Commit-ID und das Datum des Commits in der Zeitzone Europe/Berlin. Ein Klick in der Detailansicht öffnet genau diesen Stand auf GitHub.
+Die erste Vorschau oder Detailansicht eines Projekts ruft den öffentlichen GitHub-Endpunkt `https://api.github.com/repos/AlexanderR1991/{Repo}/commits/main` auf. Die Abfrage sendet weder Anmeldedaten noch die Seitenadresse. GitHub erhält dabei die üblichen Verbindungsdaten. Verwendet werden nur die Commit-ID und das Datum des Commits in der Zeitzone Europe/Berlin. Ein Klick in der Detailansicht öffnet genau diesen Stand auf GitHub.
 
 Der Browser merkt sich die Antwort bis zum Neuladen, auch wenn sie fehlschlägt. Bei fehlender Verbindung oder ausgeschöpftem GitHub-Kontingent bleibt ein Link zur Historie. Die Geometrie und die Projekttexte bleiben nach dem Laden auch ohne Netzverbindung lesbar.
 

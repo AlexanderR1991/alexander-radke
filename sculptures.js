@@ -154,7 +154,7 @@ const Sculptures = (() => {
       };
     }
 
-    function prometheus(){
+    function singularity(){
       // SINGULARITY: three coaxial laminates. Corners are chamfered and
       // concentric apertures reveal the central travelling pulse.
       const pitch=.62,axis=h=>tilt([0,h,0],pitch);
@@ -266,7 +266,7 @@ const Sculptures = (() => {
       };
     }
 
-    const models={giza,venus,iris,november,terra,prometheus};
+    const models={giza,venus,iris,november,terra,singularity};
     if(!Object.hasOwn(models,id))throw RangeError('Unbekannte Skulptur');
     const animate=models[id]();
     if(animate){

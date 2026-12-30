@@ -170,7 +170,7 @@ const Art = (() => {
         point(cos(u)*r, 47+sin(u)*r*.36,rand()*1.6,rand()*.66);
       }
     }
-    function prometheus() {
+    function singularity() {
       // Three square layers with coaxial apertures, viewed in parallel projection.
       const project=(u,v,h)=>[55*u-45*v,h+17*u+21*v];
       const corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
@@ -220,7 +220,7 @@ const Art = (() => {
       orbit(96,83,-.25,.25);
       star(ctx,-69,-59,2.1,tint,.94);
     }
-    ({vera,iris,november,venus,giza,terra,prometheus})[project.id]();
+    ({vera,iris,november,venus,giza,terra,singularity})[project.id]();
     return canvas;
   }
   return {seed,rgba,halo,star,landscape,sculpture};

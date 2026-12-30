@@ -12,16 +12,22 @@ test('Every indexed public repository is a project or the index itself',()=>{
   assert.equal(Network.connections.filter(e=>e.relation==='family').length,1);
   assert.equal(Network.connections.find(e=>e.relation==='observations').id,'iris-giza');
 });
-test('Singularity uses its project name but keeps the public repository, evidence and existing links',async()=>{
-  const project=Network.byId.prometheus;
+test('Singularity links the Linux site, repository, Vera relationship and pinned evidence',async()=>{
+  const project=Network.byId.singularity;
   assert.equal(project.name,'SINGULARITY');
-  assert.equal(project.repoName,'PROMETHEUS');
-  assert.equal(project.repo,'https://github.com/AlexanderR1991/PROMETHEUS');
-  assert.equal(project.site,'https://alexanderr1991.github.io/PROMETHEUS/');
+  assert.equal(project.repoName,'Singularity');
+  assert.equal(project.repo,'https://github.com/AlexanderR1991/Singularity');
+  assert.equal(project.site,'https://alexanderr1991.github.io/Singularity/');
+  assert.equal(project.url,project.site+'de/vera-os/');
   const data=await json('network');
   const entry=data.repositories.find(p=>p.name===project.repoName);
   assert.equal(entry.displayName,project.name);
-  assert.ok(entry.detail.endsWith('#prometheus'));
+  assert.ok(entry.detail.endsWith('#singularity'));
+  assert.equal(entry.website,project.site);
+  assert.deepEqual(entry.links,['vera-singularity']);
+  const origin=data.links.find(link=>link.id===entry.links[0]);
+  assert.equal(origin.evidence,project.repo+'/blob/'+entry.head+'/README.md');
+  assert.ok(origin.url.endsWith('#vera-singularity'));
   const idea=data.items.find(i=>i.projects.includes(entry.name));
   assert.ok(idea.observation.includes(project.name));
   assert.ok(idea.sources.some(s=>s.label.startsWith(project.name+' · ')&&s.url.startsWith(project.repo+'/blob/'+entry.head+'/')));

@@ -6,7 +6,7 @@ const Universe = (() => {
   // Give the six materials a muted reflection in the resting view.
   // The original project colours return on focus.
   const metal={iris:'#bbb5f4',november:'#ffc0a5',venus:'#f9ce87',
-    terra:'#95ded1',prometheus:'#c1d6e5',giza:'#ffe6b7',vera:'#f1d0a6'};
+    terra:'#95ded1',singularity:'#c1d6e5',giza:'#ffe6b7',vera:'#f1d0a6'};
   function material(id,active){return active?Network.byId[id].color:metal[id]}
   const {field,count,strand}=VeraWave;
   const ring=Array.from({length:count},(_,i)=>{
@@ -106,7 +106,7 @@ const Universe = (() => {
     c.strokeStyle=color;
     for(const line of model.lines){
       const [thread,alpha,width]=line;
-      if(id==='prometheus'&&line===model.lines.at(-1))c.strokeStyle='#ffae67';
+      if(id==='singularity'&&line===model.lines.at(-1))c.strokeStyle='#ffae67';
       c.beginPath();
       let depth=0;
       for(const [x,y,z] of thread){
@@ -130,7 +130,7 @@ const Universe = (() => {
       }
     }
     layer.flush();
-    if(id==='prometheus'){
+    if(id==='singularity'){
       const [x,y,z]=model.points.at(-1);
       P(u*x+v*z,y,u*z-v*x,p);
       Art.star(c,p.x,p.y,s*2.2,'#ff9943',.95);

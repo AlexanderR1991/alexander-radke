@@ -1,0 +1,83 @@
+{
+  "heads": {
+    "VENUS": "be3d7d057b69228a153bea625aa4527670dafd2a",
+    "GIZA": "de480bed90d8ab99b1c6febd78f8b2a8f1857743",
+    "TERRA": "d4664b13128ec53aa19c280144ac277a9d69dae6",
+    "Vera": "60513cea30f5ea051d7be9f224db001f083b2c47",
+    "November": "edbf3f3718ee3156b5aced77fd496dad1b4c9a8c"
+  },
+  "sources": {
+    "water": {
+      "project": "VENUS",
+      "path": "research/water/README.md",
+      "blob": "f7e619ad9f7c317cd5df5d1262398e4096be60c3"
+    },
+    "venus": {
+      "project": "VENUS",
+      "path": "research/earth-blind/results.json",
+      "blob": "dd6bfc818293b6ce25e4e2fa39bccfb50d456d6c"
+    },
+    "giza": {
+      "project": "GIZA",
+      "path": "research/earth-blind/results.json",
+      "blob": "dd6bfc818293b6ce25e4e2fa39bccfb50d456d6c"
+    },
+    "survey": {
+      "project": "GIZA",
+      "path": "research/earth-blind/README.md",
+      "blob": "13ac4af22dfb954bde949b5e9d5e6a2bf456da66"
+    },
+    "model": {
+      "project": "TERRA",
+      "path": "research/gizeh-01.md",
+      "blob": "0e2f9c34e06cfc6bdd7245cb25142e9b7236ba74"
+    },
+    "origin": {
+      "project": "Vera",
+      "path": "docs/quellenprobe.md",
+      "blob": "ad05a0e71080c80335a2b738670d9b1b891a0227"
+    },
+    "flow": {
+      "project": "November",
+      "path": "lage/mulde.js",
+      "blob": "14441963a5508c06f073e00a10462533c66ed211"
+    },
+    "controls": {
+      "project": "November",
+      "path": "lage/mulde.test.mjs",
+      "blob": "79a6ec556a93e50663603de4b0ea4e7332f2ae68"
+    },
+    "terra": {
+      "project": "TERRA",
+      "path": "results/gizeh-01.json",
+      "blob": "9154b2dc4d99700765f045b7b241eda69601f7a3"
+    }
+  },
+  "samples": {
+    "giza": [
+      [100, 30976, 73],
+      [150, 29928, 22],
+      [200, 28900, 19],
+      [250, 27888, 8],
+      [300, 27224, 3],
+      [360, 25920, 5],
+      [450, 24332, 0],
+      [600, 21900, 0],
+      [750, 19312, 0],
+      [900, 17152, 0]
+    ],
+    "terra": [
+      [300, 27224, 3],
+      [360, 25920, 5],
+      [450, 24332, 0],
+      [600, 21900, 0],
+      [750, 19312, 0],
+      [900, 17152, 0]
+    ],
+    "water": [310, 10, 102, 3, 32, 16, 116, 19, 139],
+    "upper": [98.2, 158, 203, 555, 772, 569, 412, 300, 236, 200, 180],
+    "lower": [87.2, 107, 161, 216, 498, 595, 473, 374, 271, 218, 191],
+    "startDay": 21,
+    "weight": 0.25
+  }
+}

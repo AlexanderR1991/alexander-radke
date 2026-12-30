@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "providers": [
+    {
+      "project": "Vera", "method": "Quellenprobe", "type": "evidence",
+      "file": "docs/quellenprobe.md",
+      "procedure": "Entferne die stärkste Quellenfamilie samt aller Kopien. Zähle für jede Aussage die verbliebenen unabhängigen Ursprünge."
+    },
+    {
+      "project": "IRIS", "method": "Sonnenstand", "type": "shadows",
+      "file": "docs/js/space.js",
+      "procedure": "Berechne für Ort und Aufnahmezeit den Schatten eines senkrechten Stabs. Vergleiche Richtung und Länge mit einer unabhängigen Aufnahme."
+    },
+    {
+      "project": "VENUS", "method": "Kantenverlängerung", "type": "relief",
+      "file": "research/giza-edges/README.md",
+      "procedure": "Verlängere jede vermutete Kante über ihre beiden Enden hinaus. Vergleiche das Signal innen und außen mit dem eines durchgehenden Gitters."
+    },
+    {
+      "project": "TERRA", "method": "versetztem Raster", "type": "relief",
+      "file": "research/gizeh-01.md",
+      "procedure": "Verschiebe denselben Prüfkörper in acht Schritten um eine Zellenbreite. Protokolliere, wie oft sich die Klassifizierung ändert."
+    },
+    {
+      "project": "November", "method": "zusammenhängenden Flächen", "type": "basins",
+      "file": "lage/mulde.js",
+      "procedure": "Zähle nur Zellen, die vom Wasser aus über vier Nachbarn erreichbar sind. Wiederhole die Rechnung mit acht Nachbarn."
+    }
+  ],
+  "questions": [
+    {
+      "project": "PROMETHEUS", "type": "evidence", "file": "README.md",
+      "subject": "Desktop-Entscheidungen",
+      "question": "Würden wir eine Bedienidee noch wählen, wenn alle voneinander abgeschriebenen Empfehlungen wegfallen?",
+      "control": "Zwei Texte aus derselben Vorlage und ein unabhängig beobachteter Nutzertest. Die zwei Texte dürfen den Test nicht überstimmen."
+    },
+    {
+      "project": "GIZA", "type": "evidence", "file": "site/berichte.json",
+      "subject": "Forschungsberichte",
+      "question": "Welche Aussagen in zwei Berichten gehen auf dieselbe Vermessung zurück?",
+      "control": "Zwei verschiedene Scans derselben Buchseite als Kontrollpaar einsetzen. Danach einen zweiten unabhängigen Messbericht hinzufügen."
+    },
+    {
+      "project": "TERRA", "type": "relief", "file": "research/gizeh-01.md",
+      "subject": "Quadrate im Höhenmodell",
+      "question": "Verschwinden falsche Quadrate an Rasterkreuzungen, ohne echte Testkörper zu verlieren?",
+      "control": "Vorher verdeckte Testfelder mit Gittern, runden Hügeln und eingesetzten Pyramiden prüfen. Treffer und Fehlalarme getrennt zählen."
+    },
+    {
+      "project": "VENUS", "type": "relief", "file": "research/giza-edges/README.md",
+      "subject": "Radarkanten",
+      "question": "Welche Radarformen hängen am Ursprung des Bildrasters?",
+      "control": "Dieselben Verschiebungen auf einem synthetischen Testquadrat und gleich starkem Rauschen wiederholen."
+    },
+    {
+      "project": "GIZA", "type": "shadows", "file": "site/giza-knowledge.json",
+      "subject": "Fotoprüfung",
+      "question": "Passt der Zeitstempel einer Aufnahme zum Schatten auf dem Plateau?",
+      "control": "Die Zeit testweise um eine Stunde versetzen. Nur bei bekanntem Aufnahmeort, ebener Fläche und vermessener Richtung vergleichen."
+    },
+    {
+      "project": "VENUS", "type": "basins", "file": "research/water/README.md",
+      "subject": "Modellküste",
+      "question": "Wie stark hängt die Uferlänge im Gedankenexperiment von diagonalen Wasserwegen ab?",
+      "control": "Die Kartengrenze um 180° verschieben. Die Naht am Nullmeridian darf das Ergebnis nicht verändern."
+    }
+  ]
+}

@@ -172,6 +172,38 @@ const Art = (() => {
         point(cos(u)*r, 47+sin(u)*r*.36,rand()*1.6,rand()*.66);
       }
     }
+    function prometheus() {
+      // Front view of the two tapered diamond sections. Brighten the
+      // filaments as the nearer tongue passes in front of the taller one.
+      const facets=[[.814,0],[.385,.285],[.068,0],[.47,-.235]];
+      for(const short of [false,true]){
+        function flame(t,r,w){
+          const a=(short?0:PI)-.32+t*(short?3.5:4.99);
+          const k=2.36*t**.42*(1-t);
+          const x=(short?-.388:-.05)*t*t*t+k*(r*cos(a)-w*sin(a));
+          const y=.915-t*(short?1.49:1.885)+k*(.36*w-.26*r);
+          return [106*x,106*y,.72+.65*k*(r*sin(a)+w*cos(a))];
+        }
+        for(let i=0;i<4;i++){
+          const [r,w]=facets[i], [s,v]=facets[(i+1)%4];
+          const face=(t,u)=>flame(t,r+u*(s-r),w+u*(v-w));
+          for(let j=0;j<14;j++){
+            thread(t=>face(t,j/14),112,j?.54:1,j?.14:.74,short?tint:'#39bde8',.29);
+          }
+          for(let j=1;j<=16;j++){
+            thread(t=>face(j/18+.04*t,t),26,.55,.3,tint,.14);
+            thread(t=>face(j/18-.015*t,t),26,.48,.16);
+          }
+        }
+        for(let j=0;j<220;j++){
+          const [x,y]=flame(.1+rand()*.8,...facets[0]);
+          point(x+16*jitter(),y-rand()*19,.68+rand(),.23+.46*rand());
+        }
+        const [x,y]=flame(1,0,0);
+        star(ctx,x,y,short?2.16:2.79,tint,1);
+      }
+      star(ctx,0,97,3.1,tint,1);
+    }
     function terra() {
       ctx.rotate(.27);
       // A synthetic relief field. Not a map of terrain measurements.
@@ -194,7 +226,7 @@ const Art = (() => {
       orbit(96,83,-.25,.25);
       star(ctx,-69,-59,2.1,tint,.94);
     }
-    ({vera,iris,november,venus,giza,terra})[project.id]();
+    ({vera,iris,november,venus,giza,terra,prometheus})[project.id]();
     return canvas;
   }
   return {seed,rgba,halo,star,landscape,sculpture};

@@ -40,7 +40,7 @@
   const action=(id,label)=>'<button data-open="'+id+'">'+label+'</button>';
   const neighborsOf=p=>neighbors(p.id).map(e=>{
     const other=endpoint(e,p.id);
-    const marker=!e.from?'↔':e.from===p.id?'→':'←';
+    const marker=e.relation==='family'?'┄':!e.from?'↔':e.from===p.id?'→':'←';
     return '<button class="related" data-open="'+e.id+'" aria-label="'+route(e).name+' · '+e.payload+'">'+
       dot(other)+marker+' '+other.name+'<span>'+e.payload+'</span>'+icon('arrow')+'</button>';
   }).join('');
@@ -118,7 +118,7 @@
       const summary=text(tip,'div','','neighbours');
       for(const e of neighbors(id)){
         const other=endpoint(e,id);
-        const dir=!e.from?'↔':e.from===id?'→':'←';
+        const dir=e.relation==='family'?'┄':!e.from?'↔':e.from===id?'→':'←';
         const tag=text(summary,'div','','exchange');
         const key=text(tag,'span',dir+' '+other.name);
         key.style.color=other.color;
@@ -157,9 +157,24 @@
     return section;
   }
 
+  let skyStop;
+  async function mountSky(parent){
+    const status=text(parent,'p','GIZA-Ortsregister wird geladen …');
+    try{
+      const data=await import('./exchange/panel.mjs');
+      if(!parent.isConnected)return;
+      const location=await data.targetFromGiza();
+      if(!parent.isConnected||!dialog.open)return;
+      status.remove();
+      skyStop=data.mount(parent,location);
+    }catch{
+      status.textContent='Das Beobachtungsfenster ist gerade nicht verfügbar.';
+    }
+  }
   function show(id) {
     const p=byId[id], e=edges[id];
     if(!p && !e)return;
+    skyStop?.();skyStop=null;
     const newDialog=!dialog.open;
     hideTip();
     dialog.style.setProperty('--accent',p ? p.color : route(e).pair[0].color);
@@ -182,7 +197,19 @@
       model.innerHTML='Auf dem Ring laufen drei Wellen mit 2, 3 und 5 Wellenbergen. Bewege den Zeiger über Vera. Der Impuls breitet sich über 144 Punkte aus. '+ext('https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/src/lib/iris-wave.mjs','Wellenformel');
       details.insertBefore(model,details.querySelector('h3'));
     }
-    if(e) details.insertBefore(experiment(e),versions);
+    if(e?.relation==='observations'){
+      const preview=document.createElement('div');
+      preview.className='observations';
+      details.insertBefore(preview,versions);
+      mountSky(preview);
+    }
+    if(e && Calculations.data[id])details.insertBefore(experiment(e),versions);
+    if(p){
+      const cross=document.createElement('a');
+      cross.className='lab-link';cross.href='labor.html#'+p.id;
+      cross.textContent='Im Labor erkunden →';
+      details.append(cross);
+    }
     dialog.classList.toggle('calculation',Boolean(e));
     if (newDialog)dialog.showModal();
     if (location.hash!=='#'+id) history.pushState(null,'','#'+id);
@@ -202,6 +229,7 @@
     if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)dialog.close();
   };
   dialog.onclose=()=>{
+    skyStop?.();skyStop=null;
     if (location.hash)history.replaceState(null,'',location.pathname+location.search);
     if(byId[selected]||connections.some(e=>e.id===selected))startTrace(selected);
     highlight('');repaint();
@@ -379,7 +407,7 @@
     if(!direction){ctx.moveTo(-2,-5);ctx.lineTo(-7,0);ctx.lineTo(-2,5);}
     ctx.stroke();ctx.restore();
   }
-  const packets=Object.fromEntries(connections.map(e=>[e.id,Calculations.evaluate(e.id).code]));
+  const packets=Object.fromEntries(connections.filter(e=>Calculations.data[e.id]).map(e=>[e.id,Calculations.evaluate(e.id).code]));
   // Carry actual fragments of the local expressions along the tangent of
   // each strand. The individual glyphs have their own smooth arc positions.
   function stream(line,id,a,b,dist,opacity){
@@ -412,6 +440,13 @@
     const a=spine[0], b=spine[3], ca=byId[e.a].color, cb=byId[e.b].color;
     const active=selected===e.id||selected===e.a||selected===e.b;
     const opacity=selected ? active?1.45:.135 : universe?(a.light+b.light)/2:1;
+    if(e.relation==='family'){
+      ctx.save();
+      ctx.strokeStyle=cb;ctx.lineWidth=active?1.7:1.15;
+      ctx.globalAlpha=Math.min(.91,opacity*.72);
+      ctx.setLineDash([3,5]);stroke(spine);ctx.restore();
+      return;
+    }
     const gradient=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
     // Leave a clear center for each of the six sculptures.
     const dist=Math.max(.001,Math.hypot(a.x-b.x,a.y-b.y));
@@ -511,7 +546,7 @@
     return pos;
   }
   function drawTrace(){
-    if(!mathEnabled||dragging||dialog.open){
+    if(!mathEnabled||dragging||dialog.open||selected==='prometheus'||edges[selected]?.relation==='family'){
       readingFocus=false;reading.hidden=true;
       return;
     }

@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "shared-relief",
+      "kind": "result",
+      "title": "Zwei Ablagen, ein Ergebnis",
+      "observation": "GIZA und VENUS speichern dieselbe Ergebnisdatei (dd6bfc81). Bei 6 von 6 Suchbreiten stimmen in GIZA und TERRA die Zahlen der Prüfpunkte und Trefferzellen überein.",
+      "question": "Welche Treffer bleiben, wenn wir die gemeinsame SRTM-Höhenkarte weglassen?",
+      "test": "Die gleichen Fenster auf einem unabhängig vermessenen Höhenmodell prüfen. Treffer nach Ort und Breite vergleichen.",
+      "limit": "Gleiche Zählwerte verraten noch nichts über die Lage der Treffer. Mehrere Kopien zählen als ein Beleg.",
+      "projects": [
+        "GIZA",
+        "VENUS",
+        "TERRA",
+        "Vera"
+      ],
+      "sources": [
+        {
+          "label": "GIZA · Blindtest",
+          "url": "https://github.com/AlexanderR1991/GIZA/blob/de480bed90d8ab99b1c6febd78f8b2a8f1857743/research/earth-blind/results.json"
+        },
+        {
+          "label": "VENUS · Blindtest",
+          "url": "https://github.com/AlexanderR1991/VENUS/blob/be3d7d057b69228a153bea625aa4527670dafd2a/research/earth-blind/results.json"
+        },
+        {
+          "label": "TERRA · Raster",
+          "url": "https://github.com/AlexanderR1991/TERRA/blob/d4664b13128ec53aa19c280144ac277a9d69dae6/results/gizeh-01.json"
+        },
+        {
+          "label": "Herkunft der Höhen",
+          "url": "https://github.com/AlexanderR1991/GIZA/blob/de480bed90d8ab99b1c6febd78f8b2a8f1857743/research/earth-blind/README.md#L19-L27"
+        },
+        {
+          "label": "Vera · Quellenprobe",
+          "url": "https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/docs/quellenprobe.md#L5-L22"
+        }
+      ]
+    },
+    {
+      "id": "mulde",
+      "kind": "result",
+      "title": "Wie viel zählt ein einziger Tag?",
+      "observation": "Zehn Tagespaare an der Mulde im Dezember 2023. Der mittlere absolute Fehler liegt beim Modell bei 43,055 m³/s, beim Fortschreiben bei 91,18 m³/s.",
+      "question": "Bleibt der Vorteil, wenn wir jeweils ein Tagespaar weglassen?",
+      "test": "Ja. Am kleinsten ist der Vorsprung ohne den Vergleich vom 24. zum 25. Dezember. Dann liegen die Fehler bei 44,76 und 69,98 m³/s.",
+      "limit": "Ein Hochwasser mit überlappenden Tagespaaren. Die Mischung aus 75 % oberem und 25 % unterem Durchfluss in einem zweiten Zeitraum testen. Keine Grundlage für Warnungen.",
+      "projects": [
+        "November",
+        "Vera"
+      ],
+      "sources": [
+        {
+          "label": "November · Tagesmittel",
+          "url": "https://github.com/AlexanderR1991/November/blob/edbf3f3718ee3156b5aced77fd496dad1b4c9a8c/lage/mulde.js#L1-L18"
+        },
+        {
+          "label": "Gewichtung",
+          "url": "https://github.com/AlexanderR1991/November/blob/edbf3f3718ee3156b5aced77fd496dad1b4c9a8c/lage/mulde.test.mjs#L8-L14"
+        },
+        {
+          "label": "Vera · Quellenprobe",
+          "url": "https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/docs/quellenprobe.md#L5-L22"
+        }
+      ]
+    },
+    {
+      "id": "coasts",
+      "kind": "idea",
+      "title": "Wo beginnt die Küste?",
+      "observation": "Im Venusmodell mit 310 m globaler Wasserschicht füllen sich auch isolierte Senken. An der Modellküste erreichen 10 von 102 Radarfeldern die Schwelle, im Inland 3 von 32.",
+      "question": "Welche Felder wechseln die Gruppe, wenn nur das größte zusammenhängende Gewässer zählt?",
+      "test": "Den Pegel festhalten und für 389 Felder die Entfernung neu berechnen. Wie in November zuerst vier Nachbarzellen zulassen, dann acht. Die Karte bei 0° und 360° verbinden.",
+      "limit": "Gedankenexperiment auf heutigem Relief. Die Sensitivität der Einteilung sagt nichts über frühere Ozeane aus.",
+      "projects": [
+        "VENUS",
+        "November"
+      ],
+      "sources": [
+        {
+          "label": "VENUS · Senken",
+          "url": "https://github.com/AlexanderR1991/VENUS/blob/be3d7d057b69228a153bea625aa4527670dafd2a/research/water/README.md#L21-L32"
+        },
+        {
+          "label": "Radarfelder",
+          "url": "https://github.com/AlexanderR1991/VENUS/blob/be3d7d057b69228a153bea625aa4527670dafd2a/research/water/README.md#L54-L73"
+        },
+        {
+          "label": "November · Flächen verbinden",
+          "url": "https://github.com/AlexanderR1991/November/blob/edbf3f3718ee3156b5aced77fd496dad1b4c9a8c/lage/mulde.js#L19-L35"
+        }
+      ]
+    },
+    {
+      "id": "levee",
+      "kind": "idea",
+      "title": "Verschwindet der Damm im Raster?",
+      "observation": "TERRA verschiebt ein Testprofil innerhalb einer Rasterzelle. November prüft, ob Wasser im Modell eine Senke durchgehend erreichen kann.",
+      "question": "Kann allein die Lage des Gitters eine geschlossene Barriere öffnen?",
+      "test": "Einen künstlichen Damm in acht Teilschritten unter dem Gitter verschieben. Falsche Durchgänge zählen. Mit einer definierten Lücke und doppelter Auflösung wiederholen.",
+      "limit": "Vorschlag für einen Test mit künstlichem Gelände. Keine Aussage über einen realen Damm.",
+      "projects": [
+        "TERRA",
+        "November"
+      ],
+      "sources": [
+        {
+          "label": "TERRA · Rasterlagen",
+          "url": "https://github.com/AlexanderR1991/TERRA/blob/d4664b13128ec53aa19c280144ac277a9d69dae6/research/gizeh-01.md#L39-L45"
+        },
+        {
+          "label": "November · Schwelle",
+          "url": "https://github.com/AlexanderR1991/November/blob/edbf3f3718ee3156b5aced77fd496dad1b4c9a8c/lage/mulde.test.mjs#L16-L22"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+@font-face{font-family:DM;src:url(fonts/dm-400.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-700.woff) format('woff');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--dim:#a4b2c7;--line:#253044;--cyan:#92d1ff;--fg:#f0f5ff;--gold:#ffbf89}
+body{margin:0 auto;width:min(1080px,91vw);background:radial-gradient(ellipse at 75% -8%,#112445,transparent 58%) fixed,#050910;color:var(--fg);font:16px/1.53 DM,sans-serif}
+header,footer,.top,.legend,#options,.brand,.spot,nav,.sources,.reject{display:flex;align-items:center;gap:14px;justify-content:space-between}
+header{padding:32px 0}
+a,button,select{font:inherit;color:inherit;text-decoration:none}
+button,select,.back{cursor:pointer;background:transparent;border:0;border-radius:26px;font-size:14px}
+button{padding:10px 16px}
+.back,select{padding:9px 16px;border:1px solid #ffffff27;background:#0e1726}
+a:hover,button:hover{color:var(--cyan)}
+.brand{font-size:21px;letter-spacing:-.7px;font-weight:700}
+.top{margin:clamp(28px,6vh,66px) 0 38px;flex-wrap:wrap}
+h1{font-size:clamp(38px,5vw,66px);letter-spacing:-.06em;line-height:1.04;margin:0 0 15px}
+p{margin:0;color:#c0ccde}
+.top p{font-size:clamp(15px,1.52vw,19px)}
+.spot{border-radius:16px;background:linear-gradient(115deg,#1c203c99,#17223066);border:1px solid #adbde12e;padding:15px 20px 15px 12px;gap:13px;font-weight:bold}
+.spot small, .flag,dt{display:block;color:var(--gold);font:12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.spot svg{width:76px;fill:none;stroke:#b4bdfe88;stroke-width:1}
+.spot circle{fill:#b789ff;stroke:none;filter:drop-shadow(0 0 4px #b789ff)}
+.spot circle+circle{fill:var(--gold);filter:drop-shadow(0 0 4px #ffbd77)}
+nav{border:1px solid #ffffff24;background:#0c1320;border-radius:30px;padding:4px;gap:3px}
+nav button{color:var(--dim);padding:7px 19px}
+nav [aria-pressed=true]{background:#293549;color:white}
+.legend{color:var(--dim);font-size:14px;padding:18px 0 16px}
+.legend button{color:var(--cyan);padding:4px 0}
+details{border-block-start:1px solid var(--line);padding:22px 4px}
+summary{display:grid;grid-template-columns:52px 1fr 30px;align-items:center;list-style:none;cursor:pointer;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:26px;text-align:center;color:#a6bad2}
+details[open] summary:after{content:'−'}
+summary:hover .title{color:var(--cyan)}
+.num{font:15px ui-monospace,monospace;color:#8095af;align-self:start;padding:4px 0}
+.title{display:block;font-weight:700;letter-spacing:-.035em;font-size:clamp(20px,2.1vw,27px);line-height:1.25}
+.projects{display:flex;gap:14px;flex-wrap:wrap;row-gap:2px;margin-top:8px;font-size:13px}
+.projects span:before{content:'';display:inline-block;width:6px;height:6px;margin-right:6px;background:var(--dot);border-radius:50%;box-shadow:0 0 8px var(--dot);vertical-align:2px}
+.inner{margin:19px 34px 4px 60px}
+.inner>p{max-width:740px}
+dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;margin:20px 0}
+dt{color:#8fceff;margin-bottom:6px}
+dl div+div dt{color:#72dfc4}
+dd{margin:0}
+.limit{padding-left:12px;border-left:2px solid #555e78;font-size:14px}
+.sources,footer{margin-top:17px;justify-content:flex-start;flex-wrap:wrap;color:var(--cyan);font-size:13px;gap:8px 18px}
+footer{padding:26px 0 50px;border-top:1px solid var(--line);color:var(--dim)}
+.flag{font-size:11px;letter-spacing:.03em;margin-top:9px}
+.repo{padding:19px 3px;border-top:1px solid var(--line);display:grid;grid-template-columns:170px 1fr auto;align-items:start;gap:16px}
+.repo strong{color:var(--dot);letter-spacing:-.02em}
+.repo p{font-size:15px}
+.repo .sources{margin-top:7px}
+.repo code{font-size:12px;color:#a7bddd}
+.repo .rev{font-size:13px;color:var(--dim);max-width:245px}
+[hidden]{display:none!important}
+@media(max-width:720px){
+ header{padding:20px 0}.brand{gap:7px;font-size:17px}.brand img{width:29px}.back{font-size:12px;padding:8px 10px}
+ .spot{width:100%;margin-top:10px;padding-block:10px;justify-content:start}.spot strong{margin-left:auto}
+ .top{margin:20px 0 24px}
+ #options{flex-wrap:wrap;gap:10px}nav button{font-size:13px;padding:7px 11px}select{font-size:13px;max-width:100%;padding:7px 11px}
+ summary{grid-template-columns:24px 1fr 20px}.num{font-size:12px}.inner{margin:16px 0 0 32px}
+ dl{grid-template-columns:1fr;gap:16px}.repo{grid-template-columns:1fr;gap:6px}
+ .repo .rev{max-width:none}.legend{align-items:flex-start;font-size:13px;flex-wrap:wrap}
+}

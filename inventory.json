@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "owner": "AlexanderR1991",
+  "updatedAt": "2026-12-30T10:45:03.941Z",
+  "repositories": [
+    {
+      "name": "alexander-radke",
+      "full_name": "AlexanderR1991/alexander-radke",
+      "html_url": "https://github.com/AlexanderR1991/alexander-radke",
+      "default_branch": "main",
+      "archived": false,
+      "description": "Alexander Radke · Sechs offene Projekte und acht Verbindungen. Ein interaktives Netz aus Mathematik, Forschung und Code.",
+      "head": null,
+      "date": null,
+      "subject": null
+    },
+    {
+      "name": "GIZA",
+      "full_name": "AlexanderR1991/GIZA",
+      "html_url": "https://github.com/AlexanderR1991/GIZA",
+      "default_branch": "main",
+      "archived": false,
+      "description": "Von der Cheopspyramide zum Nildelta. Ein digitaler Zwilling, bei dem jede Messung bis zur Quelle zurückführt. Forschungsprojekt mit Vera.",
+      "head": "de480bed90d8ab99b1c6febd78f8b2a8f1857743",
+      "date": "2026-12-30T10:42:29.000Z",
+      "subject": "GIZA · Trefferzahl in der Berichtssuche richtig beugen (#15)"
+    },
+    {
+      "name": "IRIS",
+      "full_name": "AlexanderR1991/IRIS",
+      "html_url": "https://github.com/AlexanderR1991/IRIS",
+      "default_branch": "main",
+      "archived": false,
+      "description": "IRIS · The Eyes of Vera — an open-source globe for exploring Earth through public observations, places and events.",
+      "head": "2dbe48e77258c53ceea7a55c96162b44d9547767",
+      "date": "2026-12-30T10:14:32.000Z",
+      "subject": "Vom Globus zur Straße · Vera Weltnews mit regionalem Feed und Quellenprobe (#6)"
+    },
+    {
+      "name": "November",
+      "full_name": "AlexanderR1991/November",
+      "html_url": "https://github.com/AlexanderR1991/November",
+      "default_branch": "main",
+      "archived": false,
+      "description": "Hi, ich bin November. Ich bin ein offenes KI-Forschungsprojekt für Rettungskräfte. In fiktiven Übungen zeige ich, wie aus einem Notruf ein Lagebericht wird, wo Zweifel bleiben und wen eine Korrektur erreicht.",
+      "head": "edbf3f3718ee3156b5aced77fd496dad1b4c9a8c",
+      "date": "2026-12-25T23:07:59.000Z",
+      "subject": "Kubernetes im zivilen Einsatz prüfen und Länderbetrieb kalkulieren (#45)"
+    },
+    {
+      "name": "PROMETHEUS",
+      "full_name": "AlexanderR1991/PROMETHEUS",
+      "html_url": "https://github.com/AlexanderR1991/PROMETHEUS",
+      "default_branch": "main",
+      "archived": false,
+      "description": "An open playground for a Linux desktop, built together. Try ideas, remix them and share what works. A Vera project.",
+      "head": "7d84e673ea5e8ebd155890116546cfd068e6f937",
+      "date": "2026-12-30T10:43:15.000Z",
+      "subject": "Merge pull request #1 from AlexanderR1991/codex/prometheus-playground"
+    },
+    {
+      "name": "TERRA",
+      "full_name": "AlexanderR1991/TERRA",
+      "html_url": "https://github.com/AlexanderR1991/TERRA",
+      "default_branch": "main",
+      "archived": false,
+      "description": null,
+      "head": "d4664b13128ec53aa19c280144ac277a9d69dae6",
+      "date": "2026-12-28T21:54:18.000Z",
+      "subject": "Gizeh 01 veröffentlichen und die Suche an 100 Modellstandorten prüfen"
+    },
+    {
+      "name": "VENUS",
+      "full_name": "AlexanderR1991/VENUS",
+      "html_url": "https://github.com/AlexanderR1991/VENUS",
+      "default_branch": "main",
+      "archived": false,
+      "description": "Venus in 3D mit Magellan-Daten",
+      "head": "be3d7d057b69228a153bea625aa4527670dafd2a",
+      "date": "2026-12-30T10:25:53.000Z",
+      "subject": "B233-136 · Zwölf Radaransichten und vier Höhenprofile am Wasserregler vergleichen (#60)"
+    },
+    {
+      "name": "Vera",
+      "full_name": "AlexanderR1991/Vera",
+      "html_url": "https://github.com/AlexanderR1991/Vera",
+      "default_branch": "main",
+      "archived": false,
+      "description": "An open-source AI model in development that aims to resolve humanity's conflicts.",
+      "head": "60513cea30f5ea051d7be9f224db001f083b2c47",
+      "date": "2026-12-29T11:52:34.000Z",
+      "subject": "Archäologie · VENUS direkt auf der Website öffnen (DE/EN) (#273)"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-30T10:45:03.941Z",
+      "changes": [
+        {
+          "name": "GIZA",
+          "kind": "revised",
+          "before": "d4b796f648e86d8ee1ec9eeab50bb12d9ae5d039",
+          "after": "de480bed90d8ab99b1c6febd78f8b2a8f1857743"
+        },
+        {
+          "name": "PROMETHEUS",
+          "kind": "revised",
+          "before": "cb2fbd68f24dc57d32385ad4eee6056582300123",
+          "after": "7d84e673ea5e8ebd155890116546cfd068e6f937"
+        }
+      ]
+    }
+  ]
+}

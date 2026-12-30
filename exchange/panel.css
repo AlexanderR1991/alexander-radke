@@ -1,0 +1,25 @@
+:host{display:block;color-scheme:dark;--bright:#ecf6ff;--faint:#a5b7d1;--warm:#ffc785}
+*{box-sizing:border-box}
+.frame{font:14px/1.48 DM,system-ui,sans-serif;color:var(--bright);background:radial-gradient(circle at 15% 0%,#14253b,#0c131f 45%);border:1px solid #94bbff30;border-radius:16px;padding:15px;overflow-wrap:anywhere;letter-spacing:normal}
+.bar,.origin{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+b{font:11px/1.3 monospace;color:#93cffc;letter-spacing:.08em}
+.origin{font-size:11px;color:var(--faint);margin:7px 0 11px}
+section{padding:13px 0;border-top:1px solid #cfe7ff21}
+strong{font-size:15px}
+.copy{color:#cedbef;margin-top:6px;font-size:13px}
+button{color:#d8eaff;border:1px solid #aecff44f;border-radius:20px;background:#a0c9ff09;padding:6px 11px;font:inherit;font-size:12px;cursor:pointer}
+button:hover{background:#a0c9ff22}button:disabled{opacity:.5}
+small,.copy>a{display:block;margin-top:5px;font-size:11.5px;color:var(--faint)}
+a,.copy>a{font-size:12px;color:#abd4ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.missing{color:#f3be84}
+em{display:block;font-style:normal;color:var(--warm);font-weight:600}
+.solar{display:flex;gap:15px;align-items:center;margin:10px 0}
+.face{width:63px;height:63px;flex:none;border:1px solid #ffffff3d;border-radius:50%;text-align:center;position:relative;font-size:10px;line-height:15px;background:repeating-conic-gradient(#cee1ff55 0 1deg,transparent 1deg 15deg);box-shadow:inset 0 0 0 23px #101e30f7}
+.face:before,.face:after{content:'';position:absolute;left:calc(50% - 1px);width:2px;height:22px;bottom:50%;background:#ffbc5f;transform-origin:bottom;transform:rotate(var(--deg))}
+.face:after{width:8px;height:8px;left:calc(50% - 4px);border-radius:50%;box-shadow:0 0 8px #ffb155;transform:rotate(var(--deg)) translateY(-18px)}
+.compare{position:relative;aspect-ratio:640/394;border-radius:10px;overflow:hidden;--split:50%;background:#080b13}
+img{width:100%;height:100%;position:absolute;inset:0}
+.compare img+img{clip-path:inset(0 0 0 var(--split))}
+.compare:has(img+img):after{position:absolute;content:'';left:var(--split);top:0;bottom:0;width:1px;background:white}
+input{width:100%;margin:7px 0 0;accent-color:#ffc785}

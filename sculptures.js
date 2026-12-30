@@ -127,6 +127,44 @@ const Sculptures = (() => {
       for(const x of [-1,1])bead(signal(x,0),.96,2);
     }
 
+    function prometheus(){
+      // Sweep two diamond sections around a common axis. One tongue peels
+      // away early, the other curls back on itself as it narrows to a point.
+      const facets=[[.814,0],[.385,.285],[.068,0],[.47,-.235]];
+      for(const short of [false,true]){
+        function flame(t,[r,w]){
+          const a=(short?0:PI)-.32+t*(short?3.5:4.99);
+          const taper=2.36*t**.42*(1-t);
+          const x=(short?-.388:-.05)*t*t*t+taper*(r*cos(a)-w*sin(a));
+          const z=(short?.18:-.14)*t*t*t+taper*(r*sin(a)+w*cos(a));
+          return [x,.915-t*(short?1.49:1.885)+taper*(.36*w-.26*r),z];
+        }
+        for(let i=0;i<4;i++){
+          const a=facets[i], b=facets[(i+1)%4];
+          const shade=[.91,.54,.74,1][i];
+          for(let j=0;j<8;j++){
+            const edge=between(a,b,j/8);
+            thread(34,t=>flame(t,edge),j?.235*shade:.7,j?.57:.98);
+          }
+          for(let j=1;j<=16;j++){
+            const t=j/18;
+            thread(1,s=>between(flame(t,a),flame(t+.04,b),s),.3,.54);
+            thread(1,s=>between(flame(t,a),flame(t-.015,b),s),.16,.52);
+          }
+          for(let j=0;j<388;j++){
+            const t=random(), p=flame(t,between(a,b,random()));
+            bead(p,shade*(.31+.42*random()),.72+.85*random());
+          }
+        }
+        spark(flame(1,facets[0]),short?2.16:2.79);
+        for(let i=0;i<134;i++){
+          const t=.1+.8*random(), p=flame(t,facets[0]);
+          bead(p.map((x,k)=>k===1?x-.19*random():x+.17*noise()),.23+.46*random(),.69+random());
+        }
+      }
+      spark([0,.915,0],3.1);
+    }
+
     function terra(){
       // Synthetic relief, unrelated to the measured SRTM data in the experiment.
       const field=([x,y,z])=>sin(5*x+3*y+cos(7*z))+cos(4*z-7*y+sin(5*x))
@@ -161,7 +199,7 @@ const Sculptures = (() => {
       }
     }
 
-    const models={giza,venus,iris,november,terra};
+    const models={giza,venus,iris,november,terra,prometheus};
     if(!Object.hasOwn(models,id))throw RangeError('Unbekannte Skulptur');
     models[id]();
     return {points,lines};

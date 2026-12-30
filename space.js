@@ -2,7 +2,7 @@
    scene once per viewport. Only the camera moves during an orbit. */
 const Space = (() => {
   const {sin,cos,min,max,hypot,abs,PI} = Math;
-  const depth = {vera:.064, iris:.21, november:-.124, venus:.139, giza:-.142, terra:.015};
+  const depth = {prometheus:-.01,vera:.064, iris:.21, november:-.124, venus:.139, giza:-.142, terra:.015};
   function pose(yaw,pitch){
     return {yaw:Math.atan2(sin(yaw),cos(yaw)),pitch:max(-1.47,min(1.47,pitch))};
   }
@@ -67,7 +67,7 @@ const Space = (() => {
   function labels(view,w,h,compact) {
     const result={},all=Object.entries(view.points).sort((a,b)=>b[1].z-a[1].z);
     const scale=compact?.85:min(1.3,max(1,w/1320));
-    const sizes={vera:48,iris:64,november:56,giza:46,venus:67,terra:57};
+    const sizes={prometheus:80,vera:48,iris:64,november:56,giza:46,venus:67,terra:57};
     for(const [id,p] of all){
       const rx=scale*sizes[id],ry=compact?12:scale*22, gap=min(13,4+p.r*.075);
       let best=Infinity,choice;

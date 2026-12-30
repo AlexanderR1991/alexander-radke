@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060a12">
+  <title>Projektlabor · Alexander Radke</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="labor.css">
+  <script src="graph.js?v=labor1" defer></script>
+  <script type="module" src="labor.mjs"></script>
+</head>
+<body>
+  <header><a class="brand" href="./"><img src="mark.svg" width="38" alt=""> Alexander Radke</a>
+    <a class="back" href="./">← Zum 3D-Netz</a></header>
+  <main>
+    <div class="top">
+      <div>
+        <h1>Projektlabor</h1>
+        <p>Wo hilft die Methode eines Projekts einem anderen weiter?</p>
+      </div>
+      <a class="spot" href="./#iris-giza"><svg aria-hidden="true" viewBox="0 0 90 62"><path d="M8 48Q40 -17 84 26M11 46Q39 -3 83 26M12 45Q49 3 82 26M12 45Q54 14 82 26"/><circle cx="13" cy="45" r="8"/><circle cx="80" cy="25" r="5"/></svg><span><small>IRIS → GIZA</small>Heute über Gizeh</span><strong>↗</strong></a>
+    </div>
+    <div id="options">
+      <nav aria-label="Ansicht"><button data-mode="result" aria-pressed="true">Befunde</button><button data-mode="idea" aria-pressed="false">Ideen</button><button data-mode="repos" aria-pressed="false">Repos</button></nav>
+      <select aria-label="Nach Projekt filtern" id="filter"><option value="">Alle Projekte</option></select>
+    </div>
+    <div class="legend"><span id="summary" role="status">Lese Projektstand …</span><button id="refresh" hidden>Stände vergleichen ↻</button></div>
+    <div id="cards"></div>
+  </main>
+  <footer><a href="inventory.json">Repo-Index ↗</a><a href="network.json">Netz als JSON ↗</a><a href="https://github.com/AlexanderR1991/alexander-radke/blob/main/AGENTS.md">Arbeitsweise ↗</a></footer>
+</body>
+</html>

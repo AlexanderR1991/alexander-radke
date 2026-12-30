@@ -281,3 +281,26 @@ noscript a{text-decoration:underline}
 .neighbours{border-top:1px solid var(--border);padding-top:6px;margin-top:8px}
 .exchange{display:flex;justify-content:space-between;font-size:12px;line-height:1.75;color:#b9c9de;gap:6px}
 @media(max-height:560px){.neighbours{display:none}}
+nav .lab{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 15px;height:36px;border-radius:26px;color:#b9daff}
+nav .lab:hover{color:white;background:#ffffff13}
+nav .lab svg{width:16px}
+.lab-link{display:block;color:#a8d7ff;margin-top:16px;font-size:14px}
+.lab-link:hover{text-decoration:underline}
+.node[data-id=prometheus] strong{font-size:clamp(16px,1.22vw,24px)}
+.universe #hint{top:3px}
+.observations{margin-block:14px}
+@media(max-width:930px){nav button,nav .lab{padding:0 11px;gap:5px}}
+@media(max-width:740px){
+ nav .lab{height:32px}
+ .node[data-id=prometheus] strong{font-size:14px}
+ .universe #hint{display:none}
+}
+@media(max-width:365px),(orientation:landscape) and (max-width:740px){
+ nav button,nav .lab{padding:0 9px;gap:5px}
+ nav .lab svg{display:none}
+ .node[data-id=prometheus] strong{font-size:12px}
+}
+@media(max-height:500px) and (max-width:660px) and (orientation:landscape){
+ nav button svg{display:none}
+ nav button,nav .lab{height:28px;padding:0 8px}
+}

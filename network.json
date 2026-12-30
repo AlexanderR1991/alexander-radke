@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "owner": "AlexanderR1991",
+  "updatedAt": "2026-12-30T10:45:03.941Z",
+  "guide": "https://github.com/AlexanderR1991/alexander-radke/blob/main/AGENTS.md",
+  "history": "https://alexanderr1991.github.io/alexander-radke/inventory.json",
+  "methods": "https://alexanderr1991.github.io/alexander-radke/methods.json",
+  "repositories": [
+    {
+      "name": "alexander-radke",
+      "head": null,
+      "date": null,
+      "subject": null,
+      "archived": false,
+      "repo": "https://github.com/AlexanderR1991/alexander-radke",
+      "purpose": "Öffentliche Repos vergleichen und neue Versuche entwickeln.",
+      "website": "https://alexanderr1991.github.io/alexander-radke/",
+      "detail": null,
+      "links": [],
+      "items": []
+    },
+    {
+      "name": "GIZA",
+      "head": "de480bed90d8ab99b1c6febd78f8b2a8f1857743",
+      "date": "2026-12-30T10:42:29.000Z",
+      "subject": "GIZA · Trefferzahl in der Berichtssuche richtig beugen (#15)",
+      "archived": false,
+      "repo": "https://github.com/AlexanderR1991/GIZA",
+      "purpose": "Rekonstruiert das Plateau von Gizeh aus Messungen.",
+      "website": "https://alexanderr1991.github.io/GIZA/",
+      "detail": "https://alexanderr1991.github.io/alexander-radke/#giza",
+      "links": [
+        "vera-giza",
+        "iris-giza",
+        "venus-giza",
+        "giza-terra"
+      ],
+      "items": [
+        "shared-relief",
+        "vera-giza-evidence",
+        "iris-giza-shadows"
+      ]
+    },
+    {
+      "name": "IRIS",
+      "head": "2dbe48e77258c53ceea7a55c96162b44d9547767",
+      "date": "2026-12-30T10:14:32.000Z",
+      "subject": "Vom Globus zur Straße · Vera Weltnews mit regionalem Feed und Quellenprobe (#6)",
+      "archived": false,
+      "repo": "https://github.com/AlexanderR1991/IRIS",
+      "purpose": "Verortet Umweltdaten und Nachrichten auf der Weltkarte.",
+      "website": "https://alexanderr1991.github.io/IRIS/",
+      "detail": "https://alexanderr1991.github.io/alexander-radke/#iris",
+      "links": [
+        "vera-iris",
+        "iris-giza"
+      ],
+      "items": [
+        "iris-giza-shadows"
+      ]
+    },
+    {
+      "name": "November",
+      "head": "edbf3f3718ee3156b5aced77fd496dad1b4c9a8c",
+      "date": "2026-12-25T23:07:59.000Z",
+      "subject": "Kubernetes im zivilen Einsatz prüfen und Länderbetrieb kalkulieren (#45)",
+      "archived": false,
+      "repo": "https://github.com/AlexanderR1991/November",
+      "purpose": "Verknüpft Kameraperspektiven für die zivile Rettung.",
+      "website": "https://alexanderr1991.github.io/November/",
+      "detail": "https://alexanderr1991.github.io/alexander-radke/#november",
+      "links": [
+        "vera-november"
+      ],
+      "items": [
+        "mulde",
+        "coasts",
+        "levee"
+      ]
+    },
+    {
+      "name": "PROMETHEUS",
+      "head": "7d84e673ea5e8ebd155890116546cfd068e6f937",
+      "date": "2026-12-30T10:43:15.000Z",
+      "subject": "Merge pull request #1 from AlexanderR1991/codex/prometheus-playground",
+      "archived": false,
+      "repo": "https://github.com/AlexanderR1991/PROMETHEUS",
+      "purpose": "Ein offener Spielplatz für einen gemeinsam entwickelten Linux-Desktop.",
+      "website": "https://alexanderr1991.github.io/PROMETHEUS/",
+      "detail": "https://alexanderr1991.github.io/alexander-radke/#prometheus",
+      "links": [
+        "vera-prometheus"
+      ],
+      "items": [
+        "vera-prometheus-evidence"
+      ]
+    },
+    {
+      "name": "TERRA",
+      "head": "d4664b13128ec53aa19c280144ac277a9d69dae6",
+      "date": "2026-12-28T21:54:18.000Z",
+      "subject": "Gizeh 01 veröffentlichen und die Suche an 100 Modellstandorten prüfen",
+      "archived": false,
+      "repo": "https://github.com/AlexanderR1991/TERRA",
+      "purpose": "Prüft, welche Strukturen im Höhenmodell erkennbar bleiben.",
+      "website": null,
+      "detail": "https://alexanderr1991.github.io/alexander-radke/#terra",
+      "links": [
+        "venus-terra",
+        "giza-terra"
+      ],
+      "items": [
+        "shared-relief",
+        "levee",
+        "venus-terra-relief",
+        "terra-venus-relief"
+      ]
+    },
+    {
+      "name": "VENUS",
+      "head": "be3d7d057b69228a153bea625aa4527670dafd2a",
+      "date": "2026-12-30T10:25:53.000Z",
+      "subject": "B233-136 · Zwölf Radaransichten und vier Höhenprofile am Wasserregler vergleichen (#60)",
+      "archived": false,
+      "repo": "https://github.com/AlexanderR1991/VENUS",
+      "purpose": "Sucht und prüft geometrische Muster im Magellan-Radar.",
+      "website": "https://alexanderr1991.github.io/VENUS/",
+      "detail": "https://alexanderr1991.github.io/alexander-radke/#venus",
+      "links": [
+        "vera-venus",
+        "venus-giza",
+        "venus-terra"
+      ],
+      "items": [
+        "shared-relief",
+        "coasts",
+        "venus-terra-relief",
+        "terra-venus-relief"
+      ]
+    },
+    {
+      "name": "Vera",
+      "head": "60513cea30f5ea051d7be9f224db001f083b2c47",
+      "date": "2026-12-29T11:52:34.000Z",
+      "subject": "Archäologie · VENUS direkt auf der Website öffnen (DE/EN) (#273)",
+      "archived": false,
+      "repo": "https://github.com/AlexanderR1991/Vera",
+      "purpose": "Lässt Thesen, Belege und Gegenargumente nebeneinander prüfen.",
+      "website": "https://alexanderr1991.github.io/Vera/de/",
+      "detail": "https://alexanderr1991.github.io/alexander-radke/#vera",
+      "links": [
+        "vera-prometheus",
+        "vera-iris",
+        "vera-november",
+        "vera-venus",
+        "vera-giza"
+      ],
+      "items": [
+        "shared-relief",
+        "mulde",
+        "vera-prometheus-evidence",
+        "vera-giza-evidence"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "vera-prometheus",
+      "projects": [
+        "Vera",
+        "PROMETHEUS"
+      ],
+      "from": null,
+      "to": null,
+      "mode": "origin",
+      "kind": "Zugehörigkeit",
+      "payload": "Linux-Experimente aus Vera",
+      "description": "PROMETHEUS führt die Desktop-Experimente aus Vera im eigenen Linux-Labor fort. Die gestrichelte Linie zeigt, woher der Versuch stammt. Es werden keine Messwerte übertragen.",
+      "evidence": "https://github.com/AlexanderR1991/PROMETHEUS/blob/7d84e673ea5e8ebd155890116546cfd068e6f937/README.md",
+      "url": "https://alexanderr1991.github.io/alexander-radke/#vera-prometheus"
+    },
+    {
+      "id": "vera-iris",
+      "projects": [
+        "Vera",
+        "IRIS"
+      ],
+      "from": "Vera",
+      "to": "IRIS",
+      "mode": "documented",
+      "kind": "Methode",
+      "payload": "Quellenprobe für Vera Weltnews",
+      "description": "IRIS nutzt Veras Quellenprobe als Vorbild. Vera Weltnews legt Schlagzeilen nebeneinander und prüft, welche weiteren Titel nach Abzug ähnlicher Formulierungen und gleicher Mediengruppen bleiben.",
+      "evidence": "https://github.com/AlexanderR1991/IRIS/blob/2dbe48e77258c53ceea7a55c96162b44d9547767/sources/VERA.md",
+      "url": "https://alexanderr1991.github.io/alexander-radke/#vera-iris"
+    },
+    {
+      "id": "vera-november",
+      "projects": [
+        "Vera",
+        "November"
+      ],
+      "from": null,
+      "to": null,
+      "mode": "documented",
+      "kind": "Gedankenexperiment",
+      "payload": "Argumente zu einer Einsatzentscheidung",
+      "description": "Im Gedankenexperiment „The Frozen Moment“ diskutieren Vera und November nach jeder Entscheidung die Argumente beider Seiten.",
+      "evidence": "https://github.com/AlexanderR1991/November/blob/edbf3f3718ee3156b5aced77fd496dad1b4c9a8c/README.md#the-frozen-moment",
+      "url": "https://alexanderr1991.github.io/alexander-radke/#vera-november"
+    },
+    {
+      "id": "vera-venus",
+      "projects": [
+        "VENUS",
+        "Vera"
+      ],
+      "from": "VENUS",
+      "to": "Vera",
+      "mode": "documented",
+      "kind": "Auswertung",
+      "payload": "Radardaten als Grundlage für neun Abbildungen",
+      "description": "Vera zeigt neun Illustrationen aus den Daten von VENUS. Für die Ausstellung ist festgehalten, aus welchem Stand der Radarauswertung sie stammen.",
+      "evidence": "https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/scripts/venus-figures.md",
+      "url": "https://alexanderr1991.github.io/alexander-radke/#vera-venus"
+    },
+    {
+      "id": "vera-giza",
+      "projects": [
+        "GIZA",
+        "Vera"
+      ],
+      "from": "GIZA",
+      "to": "Vera",
+      "mode": "documented",
+      "kind": "Messdaten · JSON",
+      "payload": "Dachbalken der Königskammer",
+      "description": "GIZA stellt die Messwerte zu den Dachbalken der Königskammer für Vera bereit. So lässt sich eine Aussage im Forschungsarchiv bis zu den Messungen zurückverfolgen.",
+      "evidence": "https://github.com/AlexanderR1991/GIZA/blob/de480bed90d8ab99b1c6febd78f8b2a8f1857743/exchange/roof.v1.json",
+      "url": "https://alexanderr1991.github.io/alexander-radke/#vera-giza"
+    },
+    {
+      "id": "iris-giza",
+      "projects": [
+        "IRIS",
+        "GIZA"
+      ],
+      "from": "IRIS",
+      "to": "GIZA",
+      "mode": "on-demand",
+      "kind": "Ortsdaten",
+      "payload": "Sonnenstand, Wetter, Erdbeben und Weltnews für Gizeh",
+      "description": "IRIS liefert den Sonnenstand und prüft Wetter, Erdbeben und Meldungen. GIZA liefert den Bezugspunkt Cheops. Wenn beide Aufnahmen vorliegen, lässt sich das Niltal auf zwei NASA-Bildern vergleichen.",
+      "evidence": "https://github.com/AlexanderR1991/IRIS/blob/2dbe48e77258c53ceea7a55c96162b44d9547767/docs/js/space.js",
+      "url": "https://alexanderr1991.github.io/alexander-radke/#iris-giza"
+    },
+    {
+      "id": "venus-giza",
+      "projects": [
+        "GIZA",
+        "VENUS"
+      ],
+      "from": "GIZA",
+      "to": "VENUS",
+      "mode": "documented",
+      "kind": "Referenz",
+      "payload": "Anordnung der drei Pyramiden für den Radarvergleich",
+      "description": "GIZA rekonstruiert die Lage der drei großen Pyramiden. VENUS prüft, wie gut sich ihre Anordnung in einem groben Radarbild wiedererkennen ließe.",
+      "evidence": "https://github.com/AlexanderR1991/VENUS/blob/be3d7d057b69228a153bea625aa4527670dafd2a/README.md",
+      "url": "https://alexanderr1991.github.io/alexander-radke/#venus-giza"
+    },
+    {
+      "id": "venus-terra",
+      "projects": [
+        "VENUS",
+        "TERRA"
+      ],
+      "from": null,
+      "to": null,
+      "mode": "documented",
+      "kind": "Vergleich",
+      "payload": "Dasselbe Höhenmodell in vier Rasterweiten",
+      "description": "VENUS nutzt denselben Ausschnitt eines Höhenmodells der Erde wie TERRA. Was geht beim Vergröbern des Bildes verloren?",
+      "evidence": "https://github.com/AlexanderR1991/VENUS/blob/be3d7d057b69228a153bea625aa4527670dafd2a/research/earth/README.md",
+      "url": "https://alexanderr1991.github.io/alexander-radke/#venus-terra"
+    },
+    {
+      "id": "giza-terra",
+      "projects": [
+        "GIZA",
+        "TERRA"
+      ],
+      "from": null,
+      "to": null,
+      "mode": "documented",
+      "kind": "Vergleich",
+      "payload": "Cheopspyramide mit veränderter Resthöhe",
+      "description": "Die Cheopspyramide ist in GIZA ein vermessenes Bauwerk. TERRA flacht ihr Höhenmodell rechnerisch ab und prüft, wie oft sich die Form bei unterschiedlichen Resthöhen erkennen lässt.",
+      "evidence": "https://github.com/AlexanderR1991/TERRA/blob/d4664b13128ec53aa19c280144ac277a9d69dae6/README.md#gizeh--versuch-01",
+      "url": "https://alexanderr1991.github.io/alexander-radke/#giza-terra"
+    }
+  ],
+  "items": [
+    {
+      "id": "shared-relief",
+      "kind": "result",
+      "title": "Zwei Ablagen, ein Ergebnis",
+      "observation": "GIZA und VENUS speichern dieselbe Ergebnisdatei (dd6bfc81). Bei 6 von 6 Suchbreiten stimmen in GIZA und TERRA die Zahlen der Prüfpunkte und Trefferzellen überein.",
+      "question": "Welche Treffer bleiben, wenn wir die gemeinsame SRTM-Höhenkarte weglassen?",
+      "test": "Die gleichen Fenster auf einem unabhängig vermessenen Höhenmodell prüfen. Treffer nach Ort und Breite vergleichen.",
+      "limit": "Gleiche Zählwerte verraten noch nichts über die Lage der Treffer. Mehrere Kopien zählen als ein Beleg.",
+      "projects": [
+        "GIZA",
+        "VENUS",
+        "TERRA",
+        "Vera"
+      ],
+      "sources": [
+        {
+          "label": "GIZA · Blindtest",
+          "url": "https://github.com/AlexanderR1991/GIZA/blob/de480bed90d8ab99b1c6febd78f8b2a8f1857743/research/earth-blind/results.json"
+        },
+        {
+          "label": "VENUS · Blindtest",
+          "url": "https://github.com/AlexanderR1991/VENUS/blob/be3d7d057b69228a153bea625aa4527670dafd2a/research/earth-blind/results.json"
+        },
+        {
+          "label": "TERRA · Raster",
+          "url": "https://github.com/AlexanderR1991/TERRA/blob/d4664b13128ec53aa19c280144ac277a9d69dae6/results/gizeh-01.json"
+        },
+        {
+          "label": "Herkunft der Höhen",
+          "url": "https://github.com/AlexanderR1991/GIZA/blob/de480bed90d8ab99b1c6febd78f8b2a8f1857743/research/earth-blind/README.md#L19-L27"
+        },
+        {
+          "label": "Vera · Quellenprobe",
+          "url": "https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/docs/quellenprobe.md#L5-L22"
+        }
+      ]
+    },
+    {
+      "id": "mulde",
+      "kind": "result",
+      "title": "Wie viel zählt ein einziger Tag?",
+      "observation": "Zehn Tagespaare an der Mulde im Dezember 2023. Der mittlere absolute Fehler liegt beim Modell bei 43,055 m³/s, beim Fortschreiben bei 91,18 m³/s.",
+      "question": "Bleibt der Vorteil, wenn wir jeweils ein Tagespaar weglassen?",
+      "test": "Ja. Am kleinsten ist der Vorsprung ohne den Vergleich vom 24. zum 25. Dezember. Dann liegen die Fehler bei 44,76 und 69,98 m³/s.",
+      "limit": "Ein Hochwasser mit überlappenden Tagespaaren. Die Mischung aus 75 % oberem und 25 % unterem Durchfluss in einem zweiten Zeitraum testen. Keine Grundlage für Warnungen.",
+      "projects": [
+        "November",
+        "Vera"
+      ],
+      "sources": [
+        {
+          "label": "November · Tagesmittel",
+          "url": "https://github.com/AlexanderR1991/November/blob/edbf3f3718ee3156b5aced77fd496dad1b4c9a8c/lage/mulde.js#L1-L18"
+        },
+        {
+          "label": "Gewichtung",
+          "url": "https://github.com/AlexanderR1991/November/blob/edbf3f3718ee3156b5aced77fd496dad1b4c9a8c/lage/mulde.test.mjs#L8-L14"
+        },
+        {
+          "label": "Vera · Quellenprobe",
+          "url": "https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/docs/quellenprobe.md#L5-L22"
+        }
+      ]
+    },
+    {
+      "id": "coasts",
+      "kind": "idea",
+      "title": "Wo beginnt die Küste?",
+      "observation": "Im Venusmodell mit 310 m globaler Wasserschicht füllen sich auch isolierte Senken. An der Modellküste erreichen 10 von 102 Radarfeldern die Schwelle, im Inland 3 von 32.",
+      "question": "Welche Felder wechseln die Gruppe, wenn nur das größte zusammenhängende Gewässer zählt?",
+      "test": "Den Pegel festhalten und für 389 Felder die Entfernung neu berechnen. Wie in November zuerst vier Nachbarzellen zulassen, dann acht. Die Karte bei 0° und 360° verbinden.",
+      "limit": "Gedankenexperiment auf heutigem Relief. Die Sensitivität der Einteilung sagt nichts über frühere Ozeane aus.",
+      "projects": [
+        "VENUS",
+        "November"
+      ],
+      "sources": [
+        {
+          "label": "VENUS · Senken",
+          "url": "https://github.com/AlexanderR1991/VENUS/blob/be3d7d057b69228a153bea625aa4527670dafd2a/research/water/README.md#L21-L32"
+        },
+        {
+          "label": "Radarfelder",
+          "url": "https://github.com/AlexanderR1991/VENUS/blob/be3d7d057b69228a153bea625aa4527670dafd2a/research/water/README.md#L54-L73"
+        },
+        {
+          "label": "November · Flächen verbinden",
+          "url": "https://github.com/AlexanderR1991/November/blob/edbf3f3718ee3156b5aced77fd496dad1b4c9a8c/lage/mulde.js#L19-L35"
+        }
+      ]
+    },
+    {
+      "id": "levee",
+      "kind": "idea",
+      "title": "Verschwindet der Damm im Raster?",
+      "observation": "TERRA verschiebt ein Testprofil innerhalb einer Rasterzelle. November prüft, ob Wasser im Modell eine Senke durchgehend erreichen kann.",
+      "question": "Kann allein die Lage des Gitters eine geschlossene Barriere öffnen?",
+      "test": "Einen künstlichen Damm in acht Teilschritten unter dem Gitter verschieben. Falsche Durchgänge zählen. Mit einer definierten Lücke und doppelter Auflösung wiederholen.",
+      "limit": "Vorschlag für einen Test mit künstlichem Gelände. Keine Aussage über einen realen Damm.",
+      "projects": [
+        "TERRA",
+        "November"
+      ],
+      "sources": [
+        {
+          "label": "TERRA · Rasterlagen",
+          "url": "https://github.com/AlexanderR1991/TERRA/blob/d4664b13128ec53aa19c280144ac277a9d69dae6/research/gizeh-01.md#L39-L45"
+        },
+        {
+          "label": "November · Schwelle",
+          "url": "https://github.com/AlexanderR1991/November/blob/edbf3f3718ee3156b5aced77fd496dad1b4c9a8c/lage/mulde.test.mjs#L16-L22"
+        }
+      ]
+    },
+    {
+      "id": "vera-prometheus-evidence",
+      "projects": [
+        "Vera",
+        "PROMETHEUS"
+      ],
+      "kind": "idea",
+      "generated": true,
+      "title": "Desktop-Entscheidungen mit Quellenprobe",
+      "observation": "Vera liefert eine Methode für die Frage aus PROMETHEUS.",
+      "question": "Würden wir eine Bedienidee noch wählen, wenn alle voneinander abgeschriebenen Empfehlungen wegfallen?",
+      "test": "Entferne die stärkste Quellenfamilie samt aller Kopien. Zähle für jede Aussage die verbliebenen unabhängigen Ursprünge.",
+      "limit": "Gegenprobe · Zwei Texte aus derselben Vorlage und ein unabhängig beobachteter Nutzertest. Die zwei Texte dürfen den Test nicht überstimmen.",
+      "sources": [
+        {
+          "label": "Vera · quellenprobe.md",
+          "url": "https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/docs/quellenprobe.md"
+        },
+        {
+          "label": "PROMETHEUS · README.md",
+          "url": "https://github.com/AlexanderR1991/PROMETHEUS/blob/7d84e673ea5e8ebd155890116546cfd068e6f937/README.md"
+        }
+      ]
+    },
+    {
+      "id": "vera-giza-evidence",
+      "projects": [
+        "Vera",
+        "GIZA"
+      ],
+      "kind": "idea",
+      "generated": true,
+      "title": "Forschungsberichte mit Quellenprobe",
+      "observation": "Vera liefert eine Methode für die Frage aus GIZA.",
+      "question": "Welche Aussagen in zwei Berichten gehen auf dieselbe Vermessung zurück?",
+      "test": "Entferne die stärkste Quellenfamilie samt aller Kopien. Zähle für jede Aussage die verbliebenen unabhängigen Ursprünge.",
+      "limit": "Gegenprobe · Zwei verschiedene Scans derselben Buchseite als Kontrollpaar einsetzen. Danach einen zweiten unabhängigen Messbericht hinzufügen.",
+      "sources": [
+        {
+          "label": "Vera · quellenprobe.md",
+          "url": "https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/docs/quellenprobe.md"
+        },
+        {
+          "label": "GIZA · berichte.json",
+          "url": "https://github.com/AlexanderR1991/GIZA/blob/de480bed90d8ab99b1c6febd78f8b2a8f1857743/site/berichte.json"
+        }
+      ]
+    },
+    {
+      "id": "iris-giza-shadows",
+      "projects": [
+        "IRIS",
+        "GIZA"
+      ],
+      "kind": "idea",
+      "generated": true,
+      "title": "Fotoprüfung mit Sonnenstand",
+      "observation": "IRIS liefert eine Methode für die Frage aus GIZA.",
+      "question": "Passt der Zeitstempel einer Aufnahme zum Schatten auf dem Plateau?",
+      "test": "Berechne für Ort und Aufnahmezeit den Schatten eines senkrechten Stabs. Vergleiche Richtung und Länge mit einer unabhängigen Aufnahme.",
+      "limit": "Gegenprobe · Die Zeit testweise um eine Stunde versetzen. Nur bei bekanntem Aufnahmeort, ebener Fläche und vermessener Richtung vergleichen.",
+      "sources": [
+        {
+          "label": "IRIS · space.js",
+          "url": "https://github.com/AlexanderR1991/IRIS/blob/2dbe48e77258c53ceea7a55c96162b44d9547767/docs/js/space.js"
+        },
+        {
+          "label": "GIZA · giza-knowledge.json",
+          "url": "https://github.com/AlexanderR1991/GIZA/blob/de480bed90d8ab99b1c6febd78f8b2a8f1857743/site/giza-knowledge.json"
+        }
+      ]
+    },
+    {
+      "id": "venus-terra-relief",
+      "projects": [
+        "VENUS",
+        "TERRA"
+      ],
+      "kind": "idea",
+      "generated": true,
+      "title": "Quadrate im Höhenmodell mit Kantenverlängerung",
+      "observation": "VENUS liefert eine Methode für die Frage aus TERRA.",
+      "question": "Verschwinden falsche Quadrate an Rasterkreuzungen, ohne echte Testkörper zu verlieren?",
+      "test": "Verlängere jede vermutete Kante über ihre beiden Enden hinaus. Vergleiche das Signal innen und außen mit dem eines durchgehenden Gitters.",
+      "limit": "Gegenprobe · Vorher verdeckte Testfelder mit Gittern, runden Hügeln und eingesetzten Pyramiden prüfen. Treffer und Fehlalarme getrennt zählen.",
+      "sources": [
+        {
+          "label": "VENUS · README.md",
+          "url": "https://github.com/AlexanderR1991/VENUS/blob/be3d7d057b69228a153bea625aa4527670dafd2a/research/giza-edges/README.md"
+        },
+        {
+          "label": "TERRA · gizeh-01.md",
+          "url": "https://github.com/AlexanderR1991/TERRA/blob/d4664b13128ec53aa19c280144ac277a9d69dae6/research/gizeh-01.md"
+        }
+      ]
+    },
+    {
+      "id": "terra-venus-relief",
+      "projects": [
+        "TERRA",
+        "VENUS"
+      ],
+      "kind": "idea",
+      "generated": true,
+      "title": "Radarkanten mit versetztem Raster",
+      "observation": "TERRA liefert eine Methode für die Frage aus VENUS.",
+      "question": "Welche Radarformen hängen am Ursprung des Bildrasters?",
+      "test": "Verschiebe denselben Prüfkörper in acht Schritten um eine Zellenbreite. Protokolliere, wie oft sich die Klassifizierung ändert.",
+      "limit": "Gegenprobe · Dieselben Verschiebungen auf einem synthetischen Testquadrat und gleich starkem Rauschen wiederholen.",
+      "sources": [
+        {
+          "label": "TERRA · gizeh-01.md",
+          "url": "https://github.com/AlexanderR1991/TERRA/blob/d4664b13128ec53aa19c280144ac277a9d69dae6/research/gizeh-01.md"
+        },
+        {
+          "label": "VENUS · README.md",
+          "url": "https://github.com/AlexanderR1991/VENUS/blob/be3d7d057b69228a153bea625aa4527670dafd2a/research/giza-edges/README.md"
+        }
+      ]
+    }
+  ]
+}

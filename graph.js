@@ -6,38 +6,45 @@ const Network = (() => {
   const projects = [
     {
       id: 'vera', name: 'Vera', category: 'Offene KI', color: '#79bcff',
-      wide: [.46,.439], tall: [.5,.364], size: 1.53, page:'Vera/de/',
+      wide: [.46,.475], tall: [.5,.407], size: 1.53, page:'Vera/de/',
       brief: 'Lässt Thesen, Belege und Gegenargumente nebeneinander prüfen.',
       intro: 'Was würde deine Meinung ändern? Bei Vera kannst du Antworten prüfen, Einwände formulieren und nachvollziehen, wie sich ein Urteil verändert.',
       path: 'Vera/de/open-source-forschung/', action: 'Forschung erkunden'
     },
     {
       id: 'iris', name: 'IRIS', category: 'Weltbeobachtung', color: '#b077ff',
-      wide: [.169,.65], tall: [.765,.134], size: 1.03, page: 'IRIS/',
+      wide: [.169,.65], tall: [.823,.221], size: 1.03, page: 'IRIS/',
       brief: 'Verortet Umweltdaten und Nachrichten auf der Weltkarte.',
       intro: 'Wo lässt sich die Welt beobachten? Von der Erde bis in die Straße kannst du den Kartenausschnitt eingrenzen. Vera Weltnews legt passende Schlagzeilen und ihre Quellen zum Vergleich nebeneinander.',
       path: 'IRIS/#site-giza', action: 'Gizeh anfliegen'
     },
     {
       id: 'november', name: 'November', category: 'Zivile Rettung', color: '#ff5d70',
-      wide: [.219,.185], tall: [.217,.145], size: .98, page:'November/',
+      wide: [.178,.197], tall: [.177,.221], size: .98, page:'November/',
       brief: 'Verknüpft Kameraperspektiven für die zivile Rettung.',
       intro: 'Drei Kameras sehen dieselbe Fensterecke. November zeigt, wie Rettungskräfte aus verschiedenen Blickwinkeln einen Ort bestimmen und eine Sichtung überprüfen können.',
       path: 'November/#brand', action: 'Ins Visier schauen'
     },
     {
       id: 'venus', name: 'VENUS', category: 'Planetenforschung', color: '#ff9854',
-      wide: [.684,.162], tall: [.216,.60], size: 1.015, page:'VENUS/',
+      wide: [.684,.162], tall: [.188,.625], size: 1.015, page:'VENUS/',
       brief: 'Sucht und prüft geometrische Muster im Magellan-Radar.',
       intro: 'Wie sähe Gizeh im Radar einer Raumsonde aus? VENUS sucht in Magellan-Aufnahmen nach regelmäßigen Formen und prüft sie aus anderen Blickwinkeln. Bisher gibt es keinen belastbaren Hinweis auf Bauwerke.',
       path:'VENUS/#radar', action:'Radarbilder untersuchen'
     },
     {
       id: 'giza', name: 'GIZA', category: 'Archäologie', color: '#ffce67',
-      wide: [.639,.741], tall: [.765,.61], size: 1.045, page:'GIZA/',
+      wide: [.639,.741], tall: [.80,.625], size: 1.045, page:'GIZA/',
       brief: 'Rekonstruiert das Plateau von Gizeh aus Messungen.',
       intro: 'Warum wirkt die Chephren-Pyramide höher als die Cheopspyramide? Auf der Karte und im 3D-Modell von Gizeh kannst du Gelände, Höhen und Abstände selbst vergleichen.',
       path:'GIZA/plateau.html', action:'Plateau in 3D öffnen'
+    },
+    {
+      id: 'prometheus', name: 'PROMETHEUS', category: 'Linux-Spielplatz', color: '#54dcea',
+      wide: [.391,.134], tall: [.50,.087], size: .82, page:'PROMETHEUS/',
+      path:'PROMETHEUS/de/vera-os/', action:'Linux-Labor öffnen',
+      brief: 'Ein offener Spielplatz für einen gemeinsam entwickelten Linux-Desktop.',
+      intro: 'Wie soll ein Desktop funktionieren, den jeder mitgestalten kann? Vergleiche Dock, Taskleiste und Kacheln. Im Linux-Labor kannst du frühere Versuche aus Vera weiterführen.'
     },
     {
       id: 'terra', name: 'TERRA', category: 'Geländeanalyse', color: '#45e5b2',
@@ -55,6 +62,10 @@ const Network = (() => {
   }
   const byId = Object.fromEntries(projects.map(p => [p.id, p]));
   const connections = [
+    ['vera','prometheus', {from:null, relation:'family',kind:'Zugehörigkeit',payload:'Linux-Experimente aus Vera'},
+      'Ein Spielplatz für Linux',
+      'PROMETHEUS führt die Desktop-Experimente aus Vera im eigenen Linux-Labor fort. Die gestrichelte Linie zeigt, woher der Versuch stammt. Es werden keine Messwerte übertragen.',
+      'PROMETHEUS/blob/main/README.md',[-.05,.01],[.06,-.02]],
     ['vera','iris', {from:'vera', kind:'Methode', payload:'Quellenprobe für Vera Weltnews'},
       'Was bleibt ohne die erste Quelle?',
       'IRIS nutzt Veras Quellenprobe als Vorbild. Vera Weltnews legt Schlagzeilen nebeneinander und prüft, welche weiteren Titel nach Abzug ähnlicher Formulierungen und gleicher Mediengruppen bleiben.',
@@ -71,10 +82,10 @@ const Network = (() => {
       'Das Dach der Königskammer',
       'GIZA stellt die Messwerte zu den Dachbalken der Königskammer für Vera bereit. So lässt sich eine Aussage im Forschungsarchiv bis zu den Messungen zurückverfolgen.',
       'GIZA/blob/main/exchange/roof.v1.json', [.02,.24], [-.25,-.04]],
-    ['iris','giza', {from:'iris', kind:'Direktlink', payload:'Vom Kartenpunkt Gizeh zum 3D-Plateau'},
-      'Vom Globus aufs Plateau',
-      'Wer auf dem Globus von IRIS den Welterbeort Gizeh auswählt, gelangt zum GIZA-Projekt mit Karten und 3D-Modellen.',
-      'IRIS/blob/main/README.md#wie-es-weitergeht', [.245,.24], [-.312,-.157]],
+    ['iris','giza', {from:'iris',relation:'observations',kind:'Ortsdaten',payload:'Sonnenstand, Wetter, Erdbeben und Weltnews für Gizeh'},
+      'Heute über Gizeh',
+      'IRIS liefert den Sonnenstand und prüft Wetter, Erdbeben und Meldungen. GIZA liefert den Bezugspunkt Cheops. Wenn beide Aufnahmen vorliegen, lässt sich das Niltal auf zwei NASA-Bildern vergleichen.',
+      'IRIS/blob/main/docs/js/space.js', [.245,.24], [-.312,-.157]],
     ['venus','giza', {from:'giza', kind:'Referenz', payload:'Anordnung der drei Pyramiden für den Radarvergleich'},
       'Drei Pyramiden als Vergleich',
       'GIZA rekonstruiert die Lage der drei großen Pyramiden. VENUS prüft, wie gut sich ihre Anordnung in einem groben Radarbild wiedererkennen ließe.',
@@ -94,7 +105,7 @@ const Network = (() => {
   function route(edge) {
     const reverse = edge.from === edge.b;
     const pair = (reverse ? [edge.b, edge.a] : [edge.a, edge.b]).map(id=>byId[id]);
-    const symbol = edge.from ? '→' : '↔';
+    const symbol = edge.relation==='family' ? '┄' : edge.from ? '→' : '↔';
     const direction = edge.from ? (reverse ? -1 : 1) : 0;
     return {pair, symbol, direction, name: pair.map(p=>p.name).join(' '+symbol+' ')};
   }

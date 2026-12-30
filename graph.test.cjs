@@ -3,9 +3,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { account, projects, byId, connections, neighbors, layout, curve, onCurve } = require('./graph.js');
 
-test('All six research repositories are distinct and have an entry point',()=>{
+test('All seven project repositories are distinct and have an entry point',()=>{
   assert.equal(Object.keys(byId).length,projects.length);
-  assert.deepEqual(projects.map(p=>p.name).sort(),['GIZA','IRIS','November','TERRA','VENUS','Vera']);
+  assert.deepEqual(projects.map(p=>p.name).sort(),['GIZA','IRIS','November','PROMETHEUS','TERRA','VENUS','Vera']);
   for (const p of projects) {
     assert.equal(p.repo,account+'/'+p.name);
     for(const url of [p.site,p.url].filter(Boolean)){
@@ -66,10 +66,11 @@ test('Buildless, local assets and DOM bindings are present',()=>{
 const math=require('./math.js');
 const figures=require('./figures.js');
 const wave=require('./wave.js');
-test('Every connection has a computation, a pinned source and valid geometry for every step',()=>{
-  assert.deepEqual(Object.keys(math.data).sort(),connections.map(e=>e.id).sort());
+test('Every quantitative connection has a computation, a pinned source and valid geometry for every step',()=>{
+  const measured=connections.filter(e=>e.relation!=='family');
+  assert.deepEqual(Object.keys(math.data).sort(),measured.map(e=>e.id).sort());
   let steps=0;
-  for(const {id} of connections){
+  for(const {id} of measured){
     const model=math.data[id];
     assert.ok(model.sources.length);
     for(const [,url] of model.sources)assert.match(url,/\/blob\/[0-9a-f]{40}\//);
@@ -127,7 +128,7 @@ test('Vera uses 144 points and damped periodic waves independent of the display 
 });
 
 const Sculptures=require('./sculptures.js');
-test('The five sculptures have reproducible 3D geometry within the rendering budgets',()=>{
+test('The six outer sculptures have reproducible 3D geometry within the rendering budgets',()=>{
   for(const {id} of projects.filter(p=>p.id!=='vera')){
     const model=Sculptures.build(id);
     assert.deepEqual(Sculptures.build(id),model);
@@ -229,6 +230,7 @@ const {createReader,placement} = require('./status.js');
 
 test('Stable detail links, source direction and specific payload for each relation',()=>{
   const flows = {
+    'vera-prometheus':'Vera ┄ PROMETHEUS',
     'vera-iris':'Vera → IRIS', 'vera-november':'Vera ↔ November', 'vera-venus':'VENUS → Vera',
     'vera-giza':'GIZA → Vera', 'iris-giza':'IRIS → GIZA', 'venus-giza':'GIZA → VENUS',
     'venus-terra':'VENUS ↔ TERRA', 'giza-terra':'GIZA ↔ TERRA'
@@ -309,7 +311,7 @@ test('Tooltip leaves the moving and fixed mathematical readouts unobscured',()=>
   }
 });
 
-test('Opening camera drift keeps all six names and eight link midpoints in reach',()=>{
+test('Opening camera drift keeps all seven names and nine link midpoints in reach',()=>{
   for(const [w,h] of [...stages3D,[320,340],[520,455],[768,750],[900,552]]){
     const world=Space.world(layout(w,h),w,h);
     for(let i=0;i<80;i++){

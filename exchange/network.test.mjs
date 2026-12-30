@@ -1,0 +1,63 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {cheops,sceneURL} from './panel.mjs';
+import {match} from './match.mjs';
+import Network from '../graph.js';
+const json=async name=>JSON.parse(await readFile(new URL('../'+name+'.json',import.meta.url)));
+const [index,methods,results]=await Promise.all(['inventory','methods','insights'].map(json));
+test('Every indexed public repository is a project or the index itself',()=>{
+  const listing=index.repositories.map(p=>p.name);
+  for(const name of [...Network.projects.map(p=>p.name),'alexander-radke'])assert.ok(listing.includes(name),name);
+  assert.equal(Network.connections.filter(e=>e.relation==='family').length,1);
+  assert.equal(Network.connections.find(e=>e.relation==='observations').id,'iris-giza');
+});
+test('Proposals link only compatible inputs and still-public projects and do not manufacture graph edges',()=>{
+  const edges=JSON.stringify(Network.connections);
+  const items=match(index,methods,results.items);
+  assert.ok(items.some(i=>i.projects.join('/')==='VENUS/TERRA'));
+  assert.ok(items.every(i=>i.kind==='idea'&&i.projects[0]!==i.projects[1]&&i.sources.length===2));
+  for(const i of items)for(const {url} of i.sources)assert.match(url,/^https:\/\/github\.com\/AlexanderR1991\/[\w-]+\/blob\/[0-9a-f]{40}\//);
+  assert.equal(match({repositories:[]},methods).length,0);
+  assert.equal(JSON.stringify(Network.connections),edges);
+});
+test('Satellite comparisons use identical GIZA extent with distinct dates, lon first',()=>{
+  const target=cheops({id:'khufu',lat:29.97918,lon:31.134204});
+  const a=new URL(sceneURL(target,'2026-01-02')),b=new URL(sceneURL(target,'2026-02-01'));
+  assert.equal(a.host,'gibs.earthdata.nasa.gov');
+  assert.equal(a.searchParams.get('BBOX'),b.searchParams.get('BBOX'));
+  const box=a.searchParams.get('BBOX').split(',').map(Number);
+  assert.ok(Math.abs((box[0]+box[2])/2-target.lon)<.00001);
+  assert.ok(Math.abs((box[1]+box[3])/2-target.lat)<.00001);
+  assert.notEqual(a.searchParams.get('TIME'),b.searchParams.get('TIME'));
+  assert.throws(()=>cheops({id:'khufu',lat:30.01,lon:31.21}));
+  assert.throws(()=>cheops({...target,id:'wrong'}));
+});
+test('Satellite gap chooses the previous valid day and logs misses without inventing a scene',async()=>{
+  const {sceneNear}=await import('./panel.mjs');
+  const target={id:'khufu',lat:29.97918,lon:31.134204},at=Date.parse('2026-03-02T10:00Z');
+  const controller=new AbortController();
+  const fail=async()=>{throw Error('empty')};
+  const get=reader=>sceneNear(target,at,2,controller.signal,reader);
+  const x=await get(async url=>url.endsWith('2026-02-27')?'image':fail());
+  assert.equal(x.scene.date,'2026-02-27');
+  assert.deepEqual(x.scene.attempts,['2026-02-28','2026-02-27']);
+  assert.equal(x.image,'image');
+  const missing=await get(fail);
+  assert.equal(missing.scene.loaded,false);
+  assert.equal(missing.scene.attempts.length,4);
+  controller.abort();
+  assert.equal((await get(fail)).scene.attempts.length,0);
+});
+test('Published machine index agrees with the UI, separates live flows, origins and proposals, and pins its evidence', async()=>{
+  const {generate,network}=await import('../tools/network.mjs');
+  const data=await generate();
+  assert.deepEqual(data,await json('network'));
+  assert.equal(data.repositories.length,index.repositories.length);
+  assert.deepEqual(data.links.filter(x=>x.mode==='on-demand').map(x=>x.id),['iris-giza']);
+  assert.ok(data.links.every(e=>/\/blob\/[0-9a-f]{40}\//.test(e.evidence)));
+  assert.equal(data.items.length,results.items.length+match(index,methods,results.items).length);
+  assert.throws(()=>network(index,methods,{items:[]}));
+  for(const p of data.repositories)for(const id of p.items)
+    assert.ok(data.items.some(i=>i.id===id&&i.projects.includes(p.name)));
+});

@@ -79,38 +79,8 @@ const Art = (() => {
       point(cos(t)*r,sin(t)*r,.3+rand()**3*1.35,rand()*.64*(1-(r-72)/95));
     }
     function vera() {
-      // A family of out-of-phase closed waves, seen along a tilted axis.
-      orbit(108,105,.45,.37,[.55,3.8]);
-      orbit(115,97,-.84,.18);
-      orbit(123,85,-.59,.18);
-      orbit(119,87,.95,.18);
-      for (let j=0;j<175;j++) {
-        let v=tau*j/175, loose=j%7===0, d=loose ? rand()*14 : 0;
-        const wave=t=>{
-          const u=t*tau, m=2*u+v, n=3*u-v;
-          const radius=66+d+19*sin(m+.42*cos(n))+7*sin(n+v*.5)+5*cos(3*u+v);
-          const z=24*cos(m)+11*cos(n);
-          return [radius*cos(u)+.35*z, .89*radius*sin(u)+.54*z+.12*radius*cos(u),.68+.37*sin(m)];
-        };
-        thread(wave,340,.34+rand()*.38,loose?.095:.086+pow(.5+.5*sin(v*4),5)*.24,
-          j%6===0 ? '#d9faff' : j%3===0 ? '#5f86ff':'#55b6ff', loose?.08:.135);
-      }
-      for(let j=0;j<45;j++) {
-        const v=rand()*tau;
-        thread(t=>{
-          const u=t*tau, r=49+12*sin(2*u+v)+14*cos(3*u-v);
-          return [r*cos(u),r*sin(u)*.86+14*sin(v)];
-        },160,.36,.065,'#468aff',.065);
-      }
-      halo(ctx,0,0,66,'#368cff',.28);
-      for(let j=0;j<1300;j++){
-        const a=rand()*tau, r=17+rand()*79;
-        point(r*cos(a),r*sin(a),rand()**4*1.7+.3,.2+rand()*.5);
-      }
-      for(let j=0;j<25;j++){
-        const a=rand()*tau,r=64+rand()*46;
-        star(ctx,r*cos(a),r*sin(a),rand()*1.3+.6,'#a0e3ff',.85);
-      }
+      canvas.width=canvas.height=innerWidth<700?380:640;
+      VeraWave.draw(canvas,0);
     }
     function iris() {
       ctx.rotate(-.27);

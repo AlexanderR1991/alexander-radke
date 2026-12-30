@@ -12,6 +12,9 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="graph.js"></script>
+  <script defer src="wave.js"></script>
+  <script defer src="math.js"></script>
+  <script defer src="figures.js"></script>
   <script defer src="art.js"></script>
   <script defer src="app.js"></script>
 </head>
@@ -49,6 +52,11 @@
       <div id="nodes"></div>
       <div id="lines"></div>
       <div id="tip" hidden></div>
+      <button id="reading" hidden>
+        <span id="pairName"></span>
+        <span id="readingName"></span>
+        <span id="equation"></span>
+      </button>
       <noscript>Für das interaktive Netz brauchst du JavaScript. <a href="https://github.com/AlexanderR1991?tab=repositories">Alle Repositories auf GitHub</a></noscript>
     </section>
     <section id="catalog" aria-label="Projektliste" hidden></section>
@@ -59,7 +67,10 @@
       <span><svg aria-hidden="true"><use href="#link"/></svg><b id="ties"></b> Verbindungen</span>
     </div>
     <a class="source" href="https://github.com/AlexanderR1991/alexander-radke" target="_blank" rel="noopener">Quellcode dieser Website <svg aria-hidden="true"><use href="#out"/></svg></a>
-    <div id="hint"><svg aria-hidden="true"><use href="#cursor"/></svg>Projekt oder Linie auswählen</div>
+    <button id="mathMode" aria-pressed="true" title="Rechnungen ein- oder ausblenden">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c5-25 15 25 20 0M2 12c5 25 15-25 20 0" stroke-width="1.25"/></svg>
+      Mathematik<span></span>
+    </button>
     <div class="controls">
       <div class="group">
         <button id="less" aria-label="Verkleinern" title="Verkleinern"><svg aria-hidden="true"><use href="#minus"/></svg></button>

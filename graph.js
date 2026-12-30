@@ -68,8 +68,8 @@ const Network = (() => {
       'GIZA rekonstruiert die Lage der drei großen Pyramiden. VENUS prüft, wie gut sich ihre Anordnung in einem groben Radarbild wiedererkennen ließe.',
       'VENUS/blob/main/README.md', [-.46,-.19], [-.01,-.05]],
     ['venus','terra', 'Form oder Zufall?',
-      'TERRA untersucht Höhenmessungen, VENUS Radarbilder. Beide prüfen, ob eine scheinbar regelmäßige Form auch durch natürliches Gelände entstehen kann.',
-      'TERRA/blob/main/README.md#selbst-prüfen', [-.33,-.23], [-.26,.1]],
+      'VENUS nutzt denselben Ausschnitt eines Höhenmodells der Erde wie TERRA. Was geht beim Vergröbern des Bildes verloren?',
+      'VENUS/blob/main/research/earth/README.md', [-.33,-.23], [-.26,.1]],
     ['giza','terra', 'Cheops als Testfall',
       'Die Cheopspyramide ist in GIZA ein vermessenes Bauwerk. TERRA flacht ihr Höhenmodell rechnerisch ab und prüft, wie oft sich die Form bei unterschiedlichen Resthöhen erkennen lässt.',
       'TERRA/blob/main/README.md#gizeh--versuch-01', [.17,.13], [.26,-.1]]
@@ -85,7 +85,7 @@ const Network = (() => {
     const width = Math.min(w, h*(tall ? .91 : 2.26));
     const height = Math.min(h, w*(tall ? 2 : .86));
     const r = tall ? Math.min(width*.094, height*.063) : Math.min(width*.056,height*.102);
-    return {tall, r, points: Object.fromEntries(projects.map(p=>{
+    return {tall, width, height, r, points: Object.fromEntries(projects.map(p=>{
       const [x,y] = p[mode];
       return [p.id, {x: w/2+(x-.5)*width, y: h/2+(y-.5)*height, r:r*p.size}];
     }))};

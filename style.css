@@ -161,3 +161,67 @@ noscript a{text-decoration:underline}
 @media(max-width:740px) and (min-height:716px) and (max-height:820px){
   .label small{font-size:11px}
 }
+/* One measurement in the negative space next to its active connection. */
+#reading{position:absolute;z-index:2;display:grid;justify-items:center;gap:3px;white-space:nowrap;transform:translate(-50%,-50%);text-shadow:0 2px 6px #020711,0 0 15px #020711;line-height:1.28;padding:5px 10px;border-radius:10px}
+#pairName{font:11px/1.3 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.1em;color:#ffb581}
+#readingName{color:#c1cada;font-size:13px}
+#equation{font:14px/1.35 ui-monospace,Consolas,monospace;letter-spacing:-.02em;color:#fafcff}
+#reading:hover #equation{color:#ffc49a}
+#reading.fixed{background:#0b0f18e6}
+#stage.compact #reading{background:transparent}
+#reading.fixed{grid-template-columns:auto auto;gap:3px 9px;align-items:center}
+#reading.fixed #pairName{font-size:10px}
+#reading.fixed #readingName{font-size:12px}
+#reading.fixed #equation{grid-column:span 2;font-size:13px}
+#reading.fixed.tiny #readingName{display:none}
+#reading.fixed.tiny #equation{grid-column:auto}
+#mathMode{font-size:14px;color:#aab4c7;display:flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid var(--border);border-radius:24px}
+#mathMode svg{width:20px;height:20px}
+#mathMode span{width:6px;height:6px;border-radius:100%;background:#68707c;margin-left:2px}
+#mathMode[aria-pressed=true]{color:#e4e9f2}
+#mathMode[aria-pressed=true] span{background:#ffab72;box-shadow:0 0 9px #ff9a4a99}
+#mathMode:hover{background:#ffffff0b}
+.listing #mathMode{display:none}
+.experiment{margin:18px 0 17px;border-block:1px solid #ffffff20;padding:14px 0 16px}
+.experiment h3{margin:0 auto 7px;font:700 15px DM,sans-serif;color:#f1f5ff}
+.figure{display:block;width:100%;height:auto;stroke:none;fill:none}
+.experiment output{display:block;color:#ffbe8e;font:16px/1.35 ui-monospace,Consolas,monospace;letter-spacing:-.025em;margin:8px 0 16px;text-align:center}
+.experiment label,.experiment .sources{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#b5c3d6}
+.experiment strong{color:white;font-weight:400}
+.experiment input{display:block;cursor:pointer;width:100%;height:28px;accent-color:#ffb27b;margin:0}
+.experiment p{font-size:14px;margin:6px 0 10px}
+.experiment .sources{justify-content:flex-start;gap:18px;flex-wrap:wrap;font-size:13px}
+.sources a{display:flex;gap:6px;align-items:center}
+.sources svg{width:12px;height:12px}
+.sources a:hover{text-decoration:underline;color:white}
+.calculation{width:min(488px,calc(100vw - 26px))}
+.calculation .pair{margin-bottom:20px}
+.calculation h2{font-size:28px}
+.calculation article>p{margin:9px 0 12px;font-size:15px}
+@media(max-width:930px){
+ .stats{font-size:13px;gap:12px}
+ #mathMode{font-size:13px;padding:7px 10px}
+}
+@media(max-width:740px){
+ .stats{flex-direction:column;align-items:start;gap:0;font-size:12px}
+ #mathMode{font-size:0;padding:8px;gap:0;position:relative}
+ #mathMode span{position:absolute;right:3px;top:3px}
+ #reading.fixed{padding:3px 0}
+ .calculation h2{font-size:24px}
+ .experiment output{font-size:14px}
+ .experiment label{font-size:13px}
+}
+@media(max-width:365px){
+  .stats{font-size:11px}
+  .controls{gap:4px}
+  .controls button{width:30px}
+  #mathMode{padding:6px}
+  #reading.fixed #readingName{font-size:11px}
+  #reading.fixed #pairName{font-size:9px}
+  .experiment output{font-size:12.5px}
+  .calculation article{padding:19px}
+}
+.waveInfo{font-size:14px;color:#aab8ca}
+.waveInfo a{display:inline-flex;align-items:center;gap:4px;color:#d9ecff}
+.waveInfo svg{width:13px;height:13px}
+#reading:not(.fixed){background:radial-gradient(closest-side,#070b15cc,transparent)}

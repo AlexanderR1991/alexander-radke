@@ -11,6 +11,7 @@
   <meta property="og:description" content="Sieben Projekte, neun Verbindungen und ein gemeinsames Labor. Welche Ideen teilen sie?">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=singularity1">
+  <link rel="stylesheet" href="vera-project.css">
   <script defer src="graph.js?v=singularity1"></script>
   <script defer src="wave.js"></script>
   <script defer src="math.js"></script>
@@ -44,7 +45,16 @@
     <symbol id="cursor" viewBox="0 0 24 24"><path d="m4 3 6 17 2.6-7.4L20 10Z"/></symbol>
   </svg>
   <header>
-    <h1><img src="mark.svg" width="43" height="33" alt="">Alexander Radke</h1>
+    <div class="signature">
+      <h1><img src="mark.svg" width="43" height="33" alt="">Alexander Radke</h1>
+      <a class="vera-project" href="https://alexanderr1991.github.io/Vera/de/" hreflang="de" lang="en" aria-label="a Vera Project">
+        <svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" aria-hidden="true">
+          <circle r="10" stroke="currentColor" stroke-width="1.25" pathLength="360" stroke-dasharray="326 34" transform="rotate(-28)"/>
+          <circle cx="7.07" cy="-7.07" r="1.9" fill="#ff9974"/>
+        </svg>
+        <span><span>a </span><i>Vera</i><span> Project</span></span>
+      </a>
+    </div>
     <nav aria-label="Ansicht">
       <button id="spaceView" aria-pressed="true" aria-controls="stage"><svg aria-hidden="true"><use href="#cube"/></svg>3D</button>
       <button id="mapView" aria-pressed="false" aria-controls="stage"><svg aria-hidden="true"><use href="#graph"/></svg>2D</button>

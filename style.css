@@ -193,9 +193,9 @@ noscript a{text-decoration:underline}
 #reading.fixed.tiny #equation{grid-column:auto}
 #mathMode{font-size:14px;color:#aab4c7;display:flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid var(--border);border-radius:24px}
 #mathMode svg{width:20px;height:20px}
-#mathMode .indicator{width:6px;height:6px;border-radius:100%;background:#68707c;margin-left:2px}
+#mathMode span{width:6px;height:6px;border-radius:100%;background:#68707c;margin-left:2px}
 #mathMode[aria-pressed=true]{color:#e4e9f2}
-#mathMode[aria-pressed=true] .indicator{background:#ffab72;box-shadow:0 0 9px #ff9a4a99}
+#mathMode[aria-pressed=true] span{background:#ffab72;box-shadow:0 0 9px #ff9a4a99}
 #mathMode:hover{background:#ffffff0b}
 .listing #mathMode{display:none}
 .experiment{margin:18px 0 17px;border-block:1px solid #ffffff20;padding:14px 0 16px}
@@ -221,7 +221,7 @@ noscript a{text-decoration:underline}
 @media(max-width:740px){
  .stats{flex-direction:column;align-items:start;gap:0;font-size:12px}
  #mathMode{font-size:0;padding:8px;gap:0;position:relative}
- #mathMode .indicator{position:absolute;right:3px;top:3px}
+ #mathMode span{position:absolute;right:3px;top:3px}
  #reading.fixed{padding:3px 0}
  .calculation h2{font-size:24px}
  .experiment output{font-size:14px}
@@ -316,13 +316,13 @@ nav .lab svg{width:16px}
 .universe #orbit[aria-pressed=true]{border-color:#e8c09487;color:#ffca91;background:#c583441a}
 .universe .profile svg.out,.universe .stats svg,.universe #hint{color:#a7a5a1}
 .universe .stats b,.universe .controls button,.universe #mathMode[aria-pressed=true]{color:#f4efe5}
-.universe #motion{border-color:var(--border)}
+.universe #motion,.universe #orbit,.universe .group,.universe #mathMode{border-color:var(--border)}
 .universe :focus-visible{outline-color:#ffcf9f}
 .universe .node .label{gap:4px;text-shadow:0 1px 5px #020202,0 0 9px #000,0 0 16px #000}
 .universe .node .label small{color:#b4b2b0;letter-spacing:.02em}
 .universe .node.active .label small{color:var(--accent)}
-.universe .node[data-id=vera] strong{font:italic 400 clamp(30px,3.04vw,58px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.032em;color:#fff7e7}
-.universe .node:not([data-id=vera]) strong{font-weight:700;letter-spacing:.005em}
+.universe .node[data-id=vera] strong{font:italic 400 clamp(27px,2.7vw,46px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:#fff4db}
+.universe .node:not([data-id=vera]) strong{font-weight:700;letter-spacing:.048em}
 .universe #readingName{color:#c4c0bb}
 .universe #equation{color:#fff8ee}
 .universe #pairName{color:#ffc185}
@@ -334,79 +334,13 @@ nav .lab svg{width:16px}
 .universe #dismiss{background:#1b1b1e}
 @media(min-width:741px) and (min-height:601px){
  .universe .node:not([data-id=vera]) strong{font-size:clamp(16px,1.32vw,24px)}
- .universe .node[data-id=prometheus] .label strong{font-size:clamp(15px,1.22vw,23px)}
-
+ .universe .node[data-id=prometheus] .label strong{font-size:clamp(14px,1.10vw,21px)}
+ .universe #reading:before,.universe #reading:after{content:'';position:absolute;top:50%;width:clamp(35px,5vw,110px);height:1px;background:linear-gradient(90deg,transparent,#c69869aa)}
+ .universe #reading:before{right:calc(100% + 15px)}
+ .universe #reading:after{left:calc(100% + 15px);transform:rotate(180deg)}
 }
 @media(max-width:740px){
  .universe .node .label{gap:2px}
  .universe .node:not([data-id=vera]) strong{letter-spacing:.01em}
 }
 @media(max-height:600px){.universe .node[data-id=vera] strong{font-size:21px}}
-
-/* A single phase indicator doubles as the mathematics toggle. */
-#probe{display:none}
-.universe{--pad:clamp(24px,2.8vw,72px);--gray:#bdc0c6}
-.universe header{padding-top:max(env(safe-area-inset-top),clamp(10px,1.9vh,32px))}
-.universe h1{font-size:clamp(20px,1.68vw,34px);letter-spacing:-.04em}
-.universe .profile{padding-inline:6px}
-.universe #hint{animation:hintOut 1s 3.2s forwards;font-size:11px;top:0}
-@keyframes hintOut{to{opacity:0}}
-.universe footer{padding-block:clamp(10px,2vh,29px) max(env(safe-area-inset-bottom),clamp(12px,2vh,29px));position:relative}
-.universe footer:before{content:'';position:absolute;inset:0 var(--pad) auto;height:1px;background:#d7dae024}
-.universe .group{background:transparent;gap:4px;padding:0}
-.universe .controls{gap:6px}
-.universe #reading:not(.fixed){background:radial-gradient(closest-side,#040405b0,transparent);text-align:left;justify-items:start;gap:1px;line-height:1.35}
-.universe #reading:not(.fixed) #readingName{position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden}
-.universe #reading:not(.fixed) #pairName{font-size:clamp(12px,.94vw,17px);color:#ffb05b;letter-spacing:.04em}
-.universe #reading:not(.fixed) #equation{font-size:clamp(13px,.97vw,18px)}
-.universe #equation b{display:block;font-weight:400}
-.universe #reading:hover #pairName{text-decoration:underline;text-underline-offset:3px}
-.universe #reading.floating{background:#07070aeb;border:1px solid var(--border)}
-.universe #mathMode{padding:4px 8px;min-height:40px}
-@media(min-width:741px),(min-height:680px) and (max-width:740px) and (orientation:portrait){
-  .universe #mathMode[aria-pressed=true] > :is(svg,.mathTitle,.indicator){display:none}
-  .universe #mathMode[aria-pressed=true] #probe{display:flex;align-items:center;gap:clamp(12px,1.45vw,32px);font:clamp(12px,1.03vw,20px)/1.3 ui-monospace,Consolas,monospace;letter-spacing:-.015em;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .universe #mathMode .monitor{width:clamp(90px,12vw,250px);height:auto;color:#f4dfc3;overflow:visible}
-  .needle{filter:drop-shadow(0 0 4px #ff8e1c)}
-  .phase{width:8ch;color:#ffb35a}
-  .radius{width:7ch}
-}
-@media(min-width:741px) and (max-width:1170px){
-  .universe .stats svg{display:none}
-  @media(max-width:980px){.universe .formula{display:none}}
-  .universe .stats{gap:11px;font-size:13px}
-  .universe .controls button{width:34px}
-  .universe h1{font-size:19px}
-}
-@media(max-width:930px) and (min-width:741px){
-  .universe .stats{display:grid;gap:0}
-  .universe header{grid-template-columns:1fr auto auto}
-  .universe .profile span,.universe .profile .out{display:none}
-  .universe nav button,.universe nav .lab{padding:0 10px}
-}
-@media(max-width:740px){
-  .universe{--pad:16px}
-  .universe header{row-gap:5px}
-  .universe footer{padding-block:6px max(7px,env(safe-area-inset-bottom))}
-  .universe .controls,.universe .group{gap:2px}
-  .universe .controls #motion{margin-left:4px}
-  .universe #mathMode{min-width:33px;padding:4px}
-  .universe .node:not([data-id=vera]) strong{font-size:clamp(13px,3.7vw,17px)}
-  .universe .node[data-id=prometheus] .label strong{font-size:clamp(12px,3.45vw,15px)}
-}
-@media(max-width:380px){.universe h1{font-size:17px}}
-@media(max-width:740px) and (min-height:680px) and (orientation:portrait){
-  .universe footer{display:grid;grid-template-columns:auto 1fr}
-  .universe #mathMode{grid-column:span 2;grid-row:1;justify-self:center}
-  .universe #mathMode[aria-pressed=true] #probe{font-size:clamp(11px,3vw,14px);gap:10px}
-  .universe #mathMode .monitor{width:15vw}
-  .universe .phase{width:7ch}
-  @media(max-width:365px){.universe .formula{display:none}}
-}
-@media(max-height:500px){
-  .universe footer,.universe header{padding-block:3px}
-  .universe #mathMode{min-height:32px}
-  .universe .controls #motion{height:33px;width:33px}
-  .universe .controls{gap:2px}
-}
-@media(prefers-reduced-motion:reduce){.universe #hint{animation:none}}

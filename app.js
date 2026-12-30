@@ -194,7 +194,7 @@
     if(id==='vera'){
       const model=document.createElement('p');
       model.className='waveInfo';
-      model.innerHTML='Auf dem Ring laufen drei Wellen mit 2, 3 und 5 Wellenbergen. Bewege den Zeiger über Vera. Der Impuls breitet sich über 144 Punkte aus. '+ext('https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/src/lib/iris-wave.mjs','Wellenformel');
+      model.innerHTML='Im 3D-Netz umkreist eine stilisierte Lichtscheibe Veras schwarzen Kern. Auf ihrem äußeren Ring laufen drei Wellen mit 2, 3 und 5 Wellenbergen. Bewege den Zeiger über Vera. Der Impuls breitet sich über 144 Punkte aus. '+ext('https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/src/lib/iris-wave.mjs','Wellenformel');
       details.insertBefore(model,details.querySelector('h3'));
     }
     if(e?.relation==='observations'){
@@ -355,6 +355,7 @@
       innerHeight<=600||(innerHeight<=715&&width<=740));
     if(universe){
       view.labels=labels;
+      view.disk=Horizon.frame(yaw,pitch,world.points.vera,world.focal);
       skyDraw(sky.getContext('2d'),yaw,pitch,zoom);
     }
     for(const p of projects){
@@ -424,7 +425,7 @@
     ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.globalCompositeOperation='source-over';
     ctx.globalAlpha=Math.min(.91,opacity*strength*.72);
-    ctx.fillStyle='#d2e7ff';
+    ctx.fillStyle=universe?'#eee5d9':'#d2e7ff';
     for(let j=0;j<label.length;j++){
       const v=s+(j-.5*(label.length-1))*step;
       const p=onCurve(line,v),q=onCurve(line,v+.003);
@@ -437,7 +438,8 @@
   }
   function drawEdge(e) {
     const spine=curve(e,view);
-    const a=spine[0], b=spine[3], ca=byId[e.a].color, cb=byId[e.b].color;
+    const a=spine[0], b=spine[3], ca=universe?Universe.material(e.a,!!selected):byId[e.a].color,
+      cb=universe?Universe.material(e.b,!!selected):byId[e.b].color;
     const active=selected===e.id||selected===e.a||selected===e.b;
     const opacity=selected ? active?1.45:.135 : universe?(a.light+b.light)/2:1;
     if(e.relation==='family'){
@@ -448,7 +450,7 @@
       return;
     }
     const gradient=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
-    // Leave a clear center for each of the six sculptures.
+    // Leave a clear center for each of the seven sculptures.
     const dist=Math.max(.001,Math.hypot(a.x-b.x,a.y-b.y));
     const t0=Math.min(a.r/dist,.39), t1=1-Math.min(b.r/dist,.39);
     if(universe){
@@ -469,7 +471,7 @@
     stroke(spine);
     const paths=tracks[e.id];
     const compact=dist<280;
-    const spread=view.tall?.77:1;
+    const spread=view.tall?.77:universe?1.12:1;
     paths.forEach((f,i)=>{
       if(compact && i>25)return;
       const s=f.spread*spread+.014*Math.sin(time*.47+f.phase*6.28);
@@ -519,7 +521,7 @@
   reading.addEventListener('blur',()=>{readingFocus=false});
   reading.onclick=()=>{readingFocus=false;if(readingId)show(readingId)};
   // Fit the callout into nearby negative space. Keep the text clear of
-  // other measurements, each sculpture and all six project labels.
+  // other measurements, each sculpture and all seven project labels.
   function callout(id){
     const [u,v]=slots[id], x0=width/2+(u-.5)*model.width, y0=height/2+(v-.5)*model.height;
     const rx=reading.offsetWidth/2, ry=reading.offsetHeight/2;
@@ -649,6 +651,7 @@
     if(list||!view)return;
     ctx.clearRect(0,0,width,height);
     ctx.globalCompositeOperation='lighter';
+    if(universe)Horizon.dial(ctx,view,width,height,!!selected);
     for(const edge of connections)drawEdge(edge);
     drawTrace();
     if(universe){

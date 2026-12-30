@@ -329,3 +329,44 @@ test('Opening camera drift keeps all seven names and nine link midpoints in reac
     }
   }
 });
+
+const Horizon=require('./horizon.js');
+test('Disc inclination follows the camera and returns after a full turn',()=>{
+  for(const [w,h] of stages3D){
+    const world=Space.world(layout(w,h),w,h);
+    const frame=(yaw,pitch)=>Horizon.frame(yaw,pitch,world.points.vera,world.focal);
+    assert.ok(Math.abs(frame(0,0).aspect)<.25);
+    for(const pitch of [-1.47,-.4,0,.4,1.47])for(let i=0;i<30;i++){
+      const yaw=i*Math.PI/15;
+      const a=frame(yaw,pitch),b=frame(yaw+2*Math.PI,pitch);
+      assert.ok(Math.abs(a.aspect)<=1&&Number.isFinite(a.angle));
+      assert.ok(Math.abs(a.aspect-b.aspect)<1e-10);
+      assert.ok(Math.abs(Math.sin(a.angle-b.angle))<1e-10);
+    }
+    assert.ok(frame(0,-1).aspect<0 && frame(0,1).aspect>0);
+  }
+});
+test('Horizon filaments meet on the major axis, face-on orbits stay circular and the two arcs coincide at grazing incidence after reflection',()=>{
+  for(const r of [1.078,2,3.928])for(let i=0;i<36;i++){
+    const a=i*Math.PI/18,x=Math.cos(a),y=Math.sin(a);
+    const p=Horizon.arc(r,x,y,1,false);
+    assert.ok(Math.abs(Math.hypot(p.x,p.y)-r)<1e-10);
+    const upper=Horizon.arc(r,x,-Math.abs(y),0,false);
+    const lower=Horizon.arc(r,x,-Math.abs(y),0,true);
+    assert.equal(upper.x,lower.x);
+    assert.ok(Math.abs(upper.y+lower.y)<1e-10);
+    for(const tilt of [-1,-.8,-.25,0,.001,.34,.92,1]){
+      const q=Horizon.arc(r,x,y,tilt,false);
+      assert.ok(Number.isFinite(q.x)&&Number.isFinite(q.y));
+      assert.ok(Math.abs(Horizon.arc(r,1,0,tilt,false).y)<1e-10);
+      assert.ok(Math.abs(Horizon.arc(r,-1,0,tilt,true).y)<1e-10);
+    }
+  }
+});
+test('The opening GIZA–VENUS curve stays clear of TERRA across wide viewports',()=>{
+  const edge=connections.find(e=>e.id==='venus-giza');
+  for(let w=1150;w<=2500;w+=5){
+    const v=layout(w,1000),p=onCurve(curve(edge,v),.5),q=v.points.terra;
+    assert.ok(Math.hypot(p.x-q.x,p.y-q.y)>q.r+4);
+  }
+});

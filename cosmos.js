@@ -34,7 +34,8 @@ const Cosmos = (() => {
 
     for (let i = 0; i < width; i++) {
       const u = (i + .5) / width;
-      const plane = .5 - .407 * Math.sin(tau * u) - .041 * Math.sin(2 * tau * u + .3);
+      // The starting view looks between the wisps, well off the bright plane.
+      const plane = .5 - .437 * Math.sin(tau * u + .8) - .047 * Math.sin(2 * tau * u + .3);
       for (let j = 0; j < height; j++) {
         const y = 1.44 * (j + .5) / height - .22;
         const bend = noise(8 * u, 3 * y + 26, 7);
@@ -42,15 +43,18 @@ const Cosmos = (() => {
         const detail = .43 * noise(x, v, 15) + .29 * noise(x*2, v*2, 31)
           + .19 * noise(x*4, v*4, 63) + .13 * noise(x*8, v*8, 127)
           + .09 * noise(x*16, v*16, 255) + .06 * noise(x*32, v*32, 255);
-        const r = v + .55 * detail;
-        const dust = r - .17 + .53 * noise(x*3, v*4 + 30, 15);
-        const gas = (.85 + detail) ** 2 * (1 - .89 / (1 + 39 * dust * dust));
-        const light = (gas * 1.34 + .15) / (1 + 4.7 * r * r) + .22 / (1 + r * r);
-        const violet = .5 + .5 * bend;
+        const r = v + .66 * detail;
+        const dust = r - .17 + .46 * noise(x*3, v*4 + 30, 15);
+        // A thin lit edge borders the darker dust lane. Compress the highlights
+        // to keep a graphite sky behind even the faintest project geometry.
+        const gas = (.84 + detail) ** 2 / (1 + 3.6 * r * r);
+        const edge = Math.abs(dust) - .14;
+        const light = gas * (1 - .94 / (1 + 48 * dust * dust) + .72 / (1 + 540 * edge * edge));
+        const tone = 4 + 16 * light / (1 + light) + .72 * detail;
         const k = (j * width + i) * 4;
-        pixels.data[k] = 4 + light * (7 + 7 * violet);
-        pixels.data[k+1] = 6 + light * (15 - 3 * violet);
-        pixels.data[k+2] = 13 + light * (27 + 4 * violet);
+        pixels.data[k] = tone;
+        pixels.data[k+1] = tone + .42;
+        pixels.data[k+2] = tone + 1.3;
         pixels.data[k+3] = 255;
       }
     }
@@ -71,23 +75,33 @@ const Cosmos = (() => {
       if (!near) ctx.drawImage(cloud, 0, 0, width, height);
 
       // More faint stars shine through in the brighter regions of the galaxy.
-      const count = Math.min(29000, width * height / (near ? 7400 : 186));
+      const count = Math.min(22000, width * height / (near ? 8700 : 275));
+      const sx = plate.width / width, sy = plate.height / height;
       for (let i = 0; i < count; i++) {
         const u = random(), v = random();
         const k = Math.floor(v * cloud.height) * cloud.width + Math.floor(u * cloud.width);
-        if (!near && random() > .245 + (data[k*4+2] - 13) / 47) continue;
-        const x = u * width, y = v * height;
-        const bright = random() ** 3;
-        const size = near ? .7 + bright * 1.16 : .41 + bright * .64;
-        const color = random() < .095 ? '#ffd6aa' : random() < .4 ? '#96bfff' : '#dbe6ff';
-        ctx.globalAlpha = near ? .22 + bright * .66 : .11 + bright * .36;
-        if (near && bright > .81) {
-          const glow = ctx.createRadialGradient(x, y, 0, x, y, 6 * size);
-          glow.addColorStop(0, color + '88');
-          glow.addColorStop(.26, color + '1a');
+        if (!near && random() > .19 + (data[k*4] - 4) * .043) continue;
+        // Center the smallest points on the plate's sampling grid. This keeps
+        // their light concentrated even on a large, downsampled panorama.
+        const x = (Math.floor(u * plate.width) + .5) / sx;
+        const y = (Math.floor(v * plate.height) + .5) / sy;
+        const bright = random() ** 2;
+        const size = near ? .69 + bright * .91 : .51 + bright * .46;
+        const hue = random();
+        const color = hue < .115 ? '#f5d6ae' : hue < .39 ? '#c7ced9' : '#f1efea';
+        ctx.globalAlpha = near ? .25 + bright * .6 : .13 + bright * .31;
+        if (near && bright > .80) {
+          const glow = ctx.createRadialGradient(x, y, 0, x, y, 5 * size);
+          glow.addColorStop(0, color + '62');
+          glow.addColorStop(.24, color + '15');
           glow.addColorStop(1, color + '00');
           ctx.fillStyle = glow;
-          ctx.fillRect(x - 6*size, y - 6*size, 12*size, 12*size);
+          ctx.fillRect(x - 5*size, y - 5*size, 10*size, 10*size);
+          if (bright > .945) {
+            ctx.fillStyle = color + '55';
+            ctx.fillRect(x - 3.4, y - .21, 6.8, .42);
+            ctx.fillRect(x - .21, y - 3.4, .42, 6.8);
+          }
         }
         ctx.fillStyle = color;
         ctx.fillRect(x - size / 2, y - size / 2, size, size);

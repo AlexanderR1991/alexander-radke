@@ -304,3 +304,43 @@ nav .lab svg{width:16px}
  nav button svg{display:none}
  nav button,nav .lab{height:28px;padding:0 8px}
 }
+
+/* Singularity. Warm hairlines on graphite, with a different material for
+   each of the project sculptures. The plane map retains its own palette. */
+.universe{--fg:#f5f2eb;--bg:#060607;--border:#ebe3d02d;--plate:#141413ad;--gray:#aaa9a5}
+.universe header nav,.universe .profile,.universe .controls button,.universe .group,.universe #mathMode{background:none;border-color:transparent;box-shadow:none}
+.universe nav button,.universe nav .lab,.universe .profile{position:relative;color:#b1b1af}
+.universe nav button[aria-pressed=true]{color:#ffe1b8;box-shadow:none;background:none}
+.universe nav button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;height:1px;left:15%;width:70%;background:#ffbf7e;box-shadow:0 0 10px #ffae5d66}
+.universe nav button:hover,.universe .profile:hover,.universe nav .lab:hover,.universe #mathMode:hover,.universe .controls button:enabled:hover{color:white;background:#ffffff0b}
+.universe #orbit[aria-pressed=true]{border-color:#e8c09487;color:#ffca91;background:#c583441a}
+.universe .profile svg.out,.universe .stats svg,.universe #hint{color:#a7a5a1}
+.universe .stats b,.universe .controls button,.universe #mathMode[aria-pressed=true]{color:#f4efe5}
+.universe #motion,.universe #orbit,.universe .group,.universe #mathMode{border-color:var(--border)}
+.universe :focus-visible{outline-color:#ffcf9f}
+.universe .node .label{gap:4px;text-shadow:0 1px 5px #020202,0 0 9px #000,0 0 16px #000}
+.universe .node .label small{color:#b4b2b0;letter-spacing:.02em}
+.universe .node.active .label small{color:var(--accent)}
+.universe .node[data-id=vera] strong{font:italic 400 clamp(27px,2.7vw,46px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:#fff4db}
+.universe .node:not([data-id=vera]) strong{font-weight:700;letter-spacing:.048em}
+.universe #readingName{color:#c4c0bb}
+.universe #equation{color:#fff8ee}
+.universe #pairName{color:#ffc185}
+.universe #reading:hover #equation{color:#ffc185}
+.universe #hint{top:9px;font-size:12px}
+.universe #tip{background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 8%,#171719),#101010f7 70%)}
+.universe dialog{background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 8%,#161618),#101012 52%)}
+.universe dialog::backdrop{background:#010101b8}
+.universe #dismiss{background:#1b1b1e}
+@media(min-width:741px) and (min-height:601px){
+ .universe .node:not([data-id=vera]) strong{font-size:clamp(16px,1.32vw,24px)}
+ .universe .node[data-id=prometheus] .label strong{font-size:clamp(14px,1.10vw,21px)}
+ .universe #reading:before,.universe #reading:after{content:'';position:absolute;top:50%;width:clamp(35px,5vw,110px);height:1px;background:linear-gradient(90deg,transparent,#c69869aa)}
+ .universe #reading:before{right:calc(100% + 15px)}
+ .universe #reading:after{left:calc(100% + 15px);transform:rotate(180deg)}
+}
+@media(max-width:740px){
+ .universe .node .label{gap:2px}
+ .universe .node:not([data-id=vera]) strong{letter-spacing:.01em}
+}
+@media(max-height:600px){.universe .node[data-id=vera] strong{font-size:21px}}

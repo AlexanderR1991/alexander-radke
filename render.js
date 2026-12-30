@@ -3,6 +3,11 @@
 const Universe = (() => {
   const {min,max,cos,sin,PI}=Math,tau=PI*2;
   const models={};
+  // Give the six materials a muted reflection in the resting view.
+  // The original project colours return on focus.
+  const metal={iris:'#a598d4',november:'#dd8977',venus:'#e4ae72',
+    terra:'#75b6a7',prometheus:'#9abfd0',giza:'#ecd199',vera:'#f1d0a6'};
+  function material(id,active){return active?Network.byId[id].color:metal[id]}
   const {field,contour,count}=VeraWave;
   const ring=Array.from({length:count},(_,i)=>{
     const a=tau*i/count;
@@ -18,11 +23,11 @@ const Universe = (() => {
     }
     field.excite(a,strength);
   }
-  function vera(c,n,P,t,light){
+  function vera(c,n,P,t,light,frame,active){
     const p={}, size=max(.62,n.r/110);
     for(let i=0;i<count;i++){
       const s=ring[i];
-      s.r=(contour(s.a,t)+field.offset[i])/273;
+      s.r=.191+(contour(s.a,t)+field.offset[i])/300;
       s.depth=.19*sin(2*s.a+t*.47)+.08*cos(3*s.a-t*.46);
       P(s.x*s.r,s.y*s.r,s.depth,s.pos);
     }
@@ -39,43 +44,26 @@ const Universe = (() => {
       }
       c.closePath();
       c.lineWidth=(j===0?1.18:.74)*size;
-      c.strokeStyle=j%6===0?'#e1f4ff':'#76baff';
-      c.globalAlpha=min(1,(j===0?.95:j%6===0?.5:.23)*light);
+      c.strokeStyle=j%6===0?'#f9e9d8':active?'#adc7ed':'#ddc2ae';
+      c.globalAlpha=min(1,(j===0?.59:j%6===0?.183:.073)*light);
       c.stroke();
     }
-    c.fillStyle='#badfff';
+    c.fillStyle='#fbe3c2';
     for(let i=0;i<count;i++){
       const s=ring[i], k=i%12===0;
-      const a=1.105+field.offset[i]/400;
+      const a=1.211+field.offset[i]/400;
       P(a*s.x,a*s.y,0,p);
       c.beginPath();c.moveTo(p.x,p.y);
       P((a+(k?.048:.017))*s.x,(a+(k?.048:.017))*s.y,0,p);
-      c.lineTo(p.x,p.y);c.lineWidth=(k?1.25:.75)*size;c.strokeStyle='#b8e3ff';
+      c.lineTo(p.x,p.y);c.lineWidth=(k?1.25:.75)*size;c.strokeStyle='#e1d5ca';
       c.globalAlpha=min(1,light*(k?.84:.43));c.stroke();
       for(let j=0;j<4;j++){
-        const d=1+.17*cos(i*83+j*3+t*.35)+field.offset[i]/280;
+        const d=1.1+.2*cos(i*83+j*3+t*.35)+field.offset[i]/280;
         P(d*s.x,d*s.y,.32*sin(i*3+j+t*.3),p);
         c.fillRect(p.x,p.y,size,size);
       }
-      if(i%4===0){
-        const r=.49+.074*sin(3*s.a-t*.39);
-        P(r*s.x,r*s.y,-s.depth,p);
-        c.fillRect(p.x-1.6*size,p.y,3.2*size,size);
-        if(s.r>230/273)c.fillRect(p.x-size/2,p.y-1.1*size,size,3.2*size);
-      }
     }
-    // The white opening and copper point are Vera's symbol. Keep this core
-    // legible even as the ring passes edge-on.
-    c.globalCompositeOperation='source-over';c.globalAlpha=min(1,light);
-    const a=-PI/4+.052*sin(t*1.65),r=n.r*(.245+.006*sin(t*1.65));
-    const x=n.x+r*cos(a),y=n.y+r*sin(a);
-    const shade=c.createRadialGradient(n.x,n.y,0,n.x,n.y,1.56*r);
-    shade.addColorStop(0,'#07101f');shade.addColorStop(.71,'#07101fc9');shade.addColorStop(1,'#07101f00');
-    c.fillStyle=shade;c.fillRect(n.x-1.6*r,n.y-1.6*r,3.2*r,3.2*r);
-    c.beginPath();c.arc(n.x,n.y,r,a+.15,a+tau-.15);
-    c.lineWidth=max(1.3,1.72*size);c.strokeStyle='#fff';c.lineCap='round';c.stroke();
-    Art.halo(c,x,y,12*size,'#ff7327',.96);
-    c.fillStyle='#ffa263';c.beginPath();c.arc(x,y,3.05*size,0,tau);c.fill();
+    Horizon.draw(c,n,frame,t,light,active);
   }
   // Accumulate subpixel coverage in linear, premultiplied intensity.
   // A single additive blit replaces thousands of separate canvas draw calls.
@@ -122,10 +110,10 @@ const Universe = (() => {
     }
     return {add,flush};
   }
-  function sculpture(c,id,n,P,t,light){
+  function sculpture(c,id,n,P,t,light,color){
     const model=models[id]??=Sculptures.build(id);
     const s=max(.46,n.r/73),a=.12*sin(t*.4+n.z*.013),u=cos(a),v=sin(a);
-    const p={}, color=Network.byId[id].color;
+    const p={};
     c.strokeStyle=color;
     for(const [thread,alpha,width] of model.lines){
       c.beginPath();
@@ -158,16 +146,16 @@ const Universe = (() => {
       if(n.x< -2.7*n.r||n.y< -2.7*n.r||n.x>width+2.7*n.r||n.y>height+2.7*n.r)continue;
       const cls=buttons[id].classList,dim=cls.contains('dim');
       const light=n.light*(dim?.25:cls.contains('active')?1.4:1.04);
-      const color=Network.byId[id].color;
+      const active=cls.contains('active'), color=material(id,active);
       c.save();
       c.globalAlpha=1;
       c.globalCompositeOperation='source-over';
       const r=n.r*1.18;
       const shadow=c.createRadialGradient(n.x,n.y,0,n.x,n.y,r);
-      shadow.addColorStop(0,'#040812fe');shadow.addColorStop(.53,'#040812fb');shadow.addColorStop(.68,'#040812d8');shadow.addColorStop(1,'#04081200');
+      shadow.addColorStop(0,'#050506fe');shadow.addColorStop(.53,'#050506fb');shadow.addColorStop(.68,'#050506d8');shadow.addColorStop(1,'#05050600');
       c.fillStyle=shadow;c.fillRect(n.x-r,n.y-r,r*2,r*2);
       c.globalCompositeOperation='lighter';
-      Art.halo(c,n.x,n.y,n.r*2.7,color,(.135+.021*sin(t*.63+n.z*.01))*light);
+      Art.halo(c,n.x,n.y,n.r*2.7,color,(.086+.014*sin(t*.63+n.z*.01))*light);
       // A fine hairline connects displaced labels to the correct body.
       const label=view.labels[id];
       if(!label.hidden&&Math.abs(label.x-n.x)>n.r*.65){
@@ -181,10 +169,10 @@ const Universe = (() => {
         }
       }
       const P=view.localProjector(id);
-      if(id==='vera')vera(c,n,P,t,light);
-      else sculpture(c,id,n,P,t,light);
+      if(id==='vera')vera(c,n,P,t,light,view.disk,active);
+      else sculpture(c,id,n,P,t,light,color);
       c.restore();
     }
   }
-  return {draw,touch};
+  return {draw,touch,material};
 })();

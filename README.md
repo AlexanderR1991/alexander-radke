@@ -46,6 +46,14 @@ Eine Pfeilspitze **→** zeigt, woher die Messwerte, die Methode oder die Refere
 | [TERRA](https://github.com/AlexanderR1991/TERRA) | Geländeanalyse | GIZA, VENUS |
 | [PROMETHEUS](https://github.com/AlexanderR1991/PROMETHEUS) | Linux-Spielplatz | Vera |
 
+## Singularität
+
+Im Zentrum der 3D-Ansicht liegt Vera. Ein schwarzer Kreis mit offener Lichtkante und kupferfarbenem Punkt greift ihr Zeichen auf. Rundherum reagieren die Wellen auf den Mauszeiger. Die Teilstriche geben Winkel in Veras Bezugsebene an. Bei einer Drehung des Netzes kippt die Ebene mit. Das ursprüngliche Farbschema bleibt über **2D** erreichbar.
+
+Die geneigte Lichtscheibe in [horizon.js](horizon.js) besteht aus 94 Bahnen. Die inneren laufen schneller. Für den Abstand r vom Zentrum ändert sich die Winkelgeschwindigkeit proportional zu r⁻³ᐟ². Der Blickwinkel ergibt sich aus der Kameraposition und der festen Scheibenachse. Eine gezeichnete Krümmung am Kern und eine schwächere Spiegelung auf der Gegenseite erzeugen den Linseneindruck. Die Darstellung ist eine künstlerische Annäherung. Aus ihr lassen sich keine astrophysikalischen Messwerte ablesen.
+
+Die Stärke der Lichtbahnen und die Neigung der Scheibe sind Gestaltungsmittel. Wenn du auf ein Projekt zeigst oder es mit Tab auswählst, treten seine Verbindungen farbig hervor. Die Bedeutung jeder Verbindung steht im jeweiligen Detailfenster.
+
 ## Im Raum navigieren
 
 Das Netz öffnet sich in **3D**. Ziehe mit der Maus oder einem Finger, um die sieben Projekte zu drehen und zu kippen. Mit den Pfeiltasten drehst du die Kamera schrittweise. Halte die Umschalttaste für feinere Schritte gedrückt.
@@ -98,7 +106,7 @@ Die Rechnungen laufen im Browser. Die Links unter den Zeichnungen verweisen auf 
 
 Die sieben Formen entstehen beim Laden aus parametrischen Kurven, Punkten und Flächen. Veras offener Kreis ist von drei überlagerten Wellen mit 2, 3 und 5 Wellenbergen umgeben. Auf dem Ring breitet sich ein Impuls über 144 gekoppelte Punkte aus. Das Vorzeichen zeigt, wie der aktuelle Radius vom Grundradius abweicht. Die Integration erfolgt in Schritten von 1/120 Sekunde. IRIS kombiniert radiale Strahlen mit Ringen. November zeigt ein Signal über mehrere Ebenen. VENUS verformt Breitenkreise, GIZA interpoliert zwischen Spitze und Grundkanten, TERRA verformt ein Kugelgitter mit einem synthetischen Relief. PROMETHEUS zeigt eine gedrehte Flamme. Alle Formen sind Symbole. Sie enthalten keine Messdaten der Projekte.
 
-Im 3D-Modus zeichnet der Browser die Skulpturen aus einzelnen Raumpunkten und Kurven. Der Sternenhimmel bewegt sich in zwei Ebenen mit der Kamera. Die Startansicht ist für Hoch- und Querformat getrennt angeordnet. Größe, Abstand und Tiefe sind gestalterische Entscheidungen. Veras weißes Zeichen bleibt auch dann lesbar, wenn du seitlich auf den Wellenring blickst.
+Im 3D-Modus zeichnet der Browser die Skulpturen aus einzelnen Raumpunkten und Kurven. Der Sternenhimmel bewegt sich in zwei Ebenen mit der Kamera. Die Startansicht ist für Hoch- und Querformat getrennt angeordnet. Größe, Abstand und Tiefe sind gestalterische Entscheidungen. Veras leuchtendes Zeichen bleibt auch dann lesbar, wenn du seitlich auf den Wellenring blickst.
 
 Jede Verbindung folgt einer kubischen Bézierkurve. Im 3D-Modus werden die projizierten Kontrollpunkte mit ihrer Kameradistanz gewichtet. So liegen die Lichtpunkte, die Rechenzeichen und die anklickbare Linie auch beim Drehen auf derselben Raumkurve. Leicht versetzte Kontrollpunkte erzeugen ein Bündel aus feinen Lichtspuren. Dieselbe Mittellinie dient zur Auswahl mit Maus und Finger.
 

@@ -6,7 +6,7 @@ const Network = (() => {
   const projects = [
     {
       id: 'vera', name: 'Vera', category: 'Offene KI', color: '#79bcff',
-      wide: [.46,.475], tall: [.5,.407], size: 1.53, page:'Vera/de/',
+      wide: [.49,.49], tall: [.5,.407], size: 1.53, page:'Vera/de/',
       brief: 'Lässt Thesen, Belege und Gegenargumente nebeneinander prüfen.',
       intro: 'Was würde deine Meinung ändern? Bei Vera kannst du Antworten prüfen, Einwände formulieren und nachvollziehen, wie sich ein Urteil verändert.',
       path: 'Vera/de/open-source-forschung/', action: 'Forschung erkunden'
@@ -27,21 +27,21 @@ const Network = (() => {
     },
     {
       id: 'venus', name: 'VENUS', category: 'Planetenforschung', color: '#ff9854',
-      wide: [.684,.162], tall: [.188,.625], size: 1.015, page:'VENUS/',
+      wide: [.725,.175], tall: [.188,.625], size: 1.015, page:'VENUS/',
       brief: 'Sucht und prüft geometrische Muster im Magellan-Radar.',
       intro: 'Wie sähe Gizeh im Radar einer Raumsonde aus? VENUS sucht in Magellan-Aufnahmen nach regelmäßigen Formen und prüft sie aus anderen Blickwinkeln. Bisher gibt es keinen belastbaren Hinweis auf Bauwerke.',
       path:'VENUS/#radar', action:'Radarbilder untersuchen'
     },
     {
       id: 'giza', name: 'GIZA', category: 'Archäologie', color: '#ffce67',
-      wide: [.639,.741], tall: [.80,.625], size: 1.045, page:'GIZA/',
+      wide: [.684,.76], tall: [.80,.625], size: 1.045, page:'GIZA/',
       brief: 'Rekonstruiert das Plateau von Gizeh aus Messungen.',
       intro: 'Warum wirkt die Chephren-Pyramide höher als die Cheopspyramide? Auf der Karte und im 3D-Modell von Gizeh kannst du Gelände, Höhen und Abstände selbst vergleichen.',
       path:'GIZA/plateau.html', action:'Plateau in 3D öffnen'
     },
     {
       id: 'prometheus', name: 'PROMETHEUS', category: 'Linux-Spielplatz', color: '#54dcea',
-      wide: [.391,.134], tall: [.50,.087], size: .82, page:'PROMETHEUS/',
+      wide: [.384,.129], tall: [.50,.087], size: .82, page:'PROMETHEUS/',
       path:'PROMETHEUS/de/vera-os/', action:'Linux-Labor öffnen',
       brief: 'Ein offener Spielplatz für einen gemeinsam entwickelten Linux-Desktop.',
       intro: 'Wie soll ein Desktop funktionieren, den jeder mitgestalten kann? Vergleiche Dock, Taskleiste und Kacheln. Im Linux-Labor kannst du frühere Versuche aus Vera weiterführen.'
@@ -65,7 +65,7 @@ const Network = (() => {
     ['vera','prometheus', {from:null, relation:'family',kind:'Zugehörigkeit',payload:'Linux-Experimente aus Vera'},
       'Ein Spielplatz für Linux',
       'PROMETHEUS führt die Desktop-Experimente aus Vera im eigenen Linux-Labor fort. Die gestrichelte Linie zeigt, woher der Versuch stammt. Es werden keine Messwerte übertragen.',
-      'PROMETHEUS/blob/main/README.md',[-.05,.01],[.06,-.02]],
+      'PROMETHEUS/blob/main/README.md',[.22,.19],[.24,.23]],
     ['vera','iris', {from:'vera', kind:'Methode', payload:'Quellenprobe für Vera Weltnews'},
       'Was bleibt ohne die erste Quelle?',
       'IRIS nutzt Veras Quellenprobe als Vorbild. Vera Weltnews legt Schlagzeilen nebeneinander und prüft, welche weiteren Titel nach Abzug ähnlicher Formulierungen und gleicher Mediengruppen bleiben.',
@@ -73,7 +73,7 @@ const Network = (() => {
     ['vera','november', {from:null, kind:'Gedankenexperiment', payload:'Argumente zu einer Einsatzentscheidung'},
       'Eine Entscheidung im Einsatz',
       'Im Gedankenexperiment „The Frozen Moment“ diskutieren Vera und November nach jeder Entscheidung die Argumente beider Seiten.',
-      'November/blob/main/README.md#the-frozen-moment', [.26,.04], [-.085,.27]],
+      'November/blob/main/README.md#the-frozen-moment', [.087,.098], [-.085,.27]],
     ['vera','venus', {from:'venus', kind:'Auswertung', payload:'Radardaten als Grundlage für neun Abbildungen'},
       'Vom Radar zur Ausstellung',
       'Vera zeigt neun Illustrationen aus den Daten von VENUS. Für die Ausstellung ist festgehalten, aus welchem Stand der Radarauswertung sie stammen.',
@@ -89,7 +89,7 @@ const Network = (() => {
     ['venus','giza', {from:'giza', kind:'Referenz', payload:'Anordnung der drei Pyramiden für den Radarvergleich'},
       'Drei Pyramiden als Vergleich',
       'GIZA rekonstruiert die Lage der drei großen Pyramiden. VENUS prüft, wie gut sich ihre Anordnung in einem groben Radarbild wiedererkennen ließe.',
-      'VENUS/blob/main/README.md', [-.46,-.19], [-.01,-.05]],
+      'VENUS/blob/main/README.md', [-.35,-.11], [-.01,-.05]],
     ['venus','terra', {from:null, kind:'Vergleich', payload:'Dasselbe Höhenmodell in vier Rasterweiten'},
       'Form oder Zufall?',
       'VENUS nutzt denselben Ausschnitt eines Höhenmodells der Erde wie TERRA. Was geht beim Vergröbern des Bildes verloren?',

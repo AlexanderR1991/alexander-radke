@@ -114,6 +114,7 @@ const Network = (() => {
   }
   // Bezier handles use the local normal so the same gesture scales with the viewport.
   function curve(edge, view, fan=0, twist=0) {
+    if(view.link)return view.link(edge,fan,twist);
     const a=view.points[edge.a], b=view.points[edge.b];
     const [f,g] = view.tall ? edge.tall : edge.wide;
     const dx=b.x-a.x,dy=b.y-a.y;
@@ -122,6 +123,13 @@ const Network = (() => {
   }
   function onCurve([a,b,c,d],t) {
     const u=1-t, p=u*u*u, q=3*t*u*u, r=3*t*t*u, s=t*t*t;
+    // A projected 3D cubic is rational. Weight the screen coordinates
+    // by their original camera distance before interpolating.
+    if(a.w!==undefined){
+      const i=p*a.w, j=q*b.w, k=r*c.w, l=s*d.w, w=i+j+k+l;
+      return {x:(i*a.x+j*b.x+k*c.x+l*d.x)/w, y:(i*a.y+j*b.y+k*c.y+l*d.y)/w,
+        z:p*a.z+q*b.z+r*c.z+s*d.z};
+    }
     return {x:p*a.x+q*b.x+r*c.x+s*d.x, y:p*a.y+q*b.y+r*c.y+s*d.y};
   }
   return {account, projects, byId, connections, route, neighbors, layout, curve, onCurve};

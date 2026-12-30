@@ -241,6 +241,43 @@ noscript a{text-decoration:underline}
 .waveInfo a{display:inline-flex;align-items:center;gap:4px;color:#d9ecff}
 .waveInfo svg{width:13px;height:13px}
 #reading:not(.fixed){background:radial-gradient(closest-side,#070b15cc,transparent)}
+
+/* Only the invisible picking surfaces and their captions live in the DOM.
+   The 3D models, wires and travelling lights share the same camera. */
+.universe #stage,.universe .node{touch-action:none}
+.universe #nodes{z-index:1}
+.universe #lines button{pointer-events:none}
+.universe .node canvas,body:not(.universe) #orbit,body:not(.universe) #hint{display:none}
+.universe .node .label{transform:translate(-50%,-50%);left:var(--lx);top:var(--ly);text-shadow:0 1px 5px #020510,0 0 8px #010309,0 0 16px #010309}
+.universe .node.obscured:not(:focus-visible) .label{visibility:hidden}
+.universe .node:focus-visible .label{color:var(--accent)}
+.universe #reading.fixed{background:transparent}
+.universe #reading.fixed #pairName{font-size:11px}
+.universe #reading.fixed #equation{font-size:14px}
+#orbit{background:var(--plate);border:1px solid var(--border)}
+#orbit[aria-pressed=true]{color:#a7d6ff;background:#172a42;border-color:#95d8ff88}
+#hint{display:flex;position:absolute;top:8px;left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;letter-spacing:.015em;font-size:12px;color:#a6b0c2}
+#stage.moved #hint{opacity:0}
+@media(max-width:740px){
+  #hint{font-size:11px;top:1px}
+  .universe #reading.fixed #pairName{font-size:10px}
+  .universe #reading.fixed #equation{font-size:13px}
+}
+@media(max-width:365px){
+  .universe .controls button,.universe .controls #motion{width:30px;height:33px}
+  .universe #reading.fixed #pairName{font-size:9px}
+}
+@media(max-height:600px){
+  #hint{display:none}
+  .universe #reading.fixed #equation{font-size:12px}
+}
+@media(max-height:455px) and (orientation:landscape) and (max-width:740px){
+  h1{gap:7px;font-size:15px}
+  nav button{gap:5px;padding:0 9px}
+  .profile span{display:none}
+  .profile{width:35px;padding:0}
+  .controls{gap:5px}
+}
 .neighbours{border-top:1px solid var(--border);padding-top:6px;margin-top:8px}
 .exchange{display:flex;justify-content:space-between;font-size:12px;line-height:1.75;color:#b9c9de;gap:6px}
 @media(max-height:560px){.neighbours{display:none}}

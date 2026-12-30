@@ -126,6 +126,104 @@ test('Vera uses 144 points and damped periodic waves independent of the display 
   assert.ok(amplitude()<peak*.01);
 });
 
+const Sculptures=require('./sculptures.js');
+test('The five sculptures have reproducible 3D geometry within the rendering budgets',()=>{
+  for(const {id} of projects.filter(p=>p.id!=='vera')){
+    const model=Sculptures.build(id);
+    assert.deepEqual(Sculptures.build(id),model);
+    const {points,lines}=model;
+    assert.ok(points.length>0 && points.length<=3500,id);
+    const vertices=lines.flatMap(([path])=>path);
+    assert.ok(vertices.length>0 && vertices.length<=3000,id);
+    const style=(alpha,size)=>assert.ok(alpha>0 && alpha<=1 && size>0 && Number.isFinite(size),id);
+    for(const [path,a,size] of lines){
+      assert.ok(path.length>=2,id);
+      style(a,size);
+    }
+    for(const [,,,a,size] of points)style(a,size);
+    for(const [x,y,z] of [...points,...vertices]){
+      assert.ok([x,y,z].every(Number.isFinite) && Math.hypot(x,y,z)<=1.22,id);
+    }
+    for(const axis of [0,1,2]){
+      const coords=points.map(p=>p[axis]);
+      assert.ok(Math.min(...coords)<0 && Math.max(...coords)>0,id);
+    }
+  }
+});
+
+const Space=require('./space.js');
+const stages3D=[[320,385],[390,659],[844,285],[1365,761],[1920,890]];
+function samePosition(actual,expected,label) {
+  for(const key of ['x','y','z']){
+    assert.ok(Math.abs(actual[key]-expected[key])<1e-8,label+' '+key);
+  }
+}
+test('3D camera keeps local projections and link endpoints attached on phones and desktops',()=>{
+  for(const [w,h] of stages3D){
+    const world=Space.world(layout(w,h),w,h);
+    for(const args of [[0,0],[Math.PI/2,.27],[Math.PI,0],[-1.8,-1.05,1.7,-75,36],[.8,1.2,.65,72,-50]]){
+      const view=Space.camera(world,...args);
+      for(const {id} of projects){
+        const p=view.points[id], project=view.localProjector(id);
+        assert.ok([p.x,p.y,p.z,p.r,p.w,p.k].every(Number.isFinite),id);
+        assert.ok(p.r>0 && p.w>0 && p.k>0,id);
+        // The projector reports depth relative to the sculpture's center.
+        samePosition(project(0,0,0),{x:p.x,y:p.y,z:0},id);
+        if(args.length===2)assert.ok(p.r<p.x && p.x<w-p.r && p.r<p.y && p.y<h-p.r,id);
+        for(const v of [[1,0,0],[0,1,0],[0,0,1],[-.5,-.4,-.8]]){
+          const {x,y,z}=project(...v);
+          assert.ok([x,y,z].every(Number.isFinite),id);
+        }
+      }
+      for(const edge of connections){
+        for(const [fan,twist] of [[0,0],[-.13,.07]]){
+          const path=curve(edge,view,fan,twist);
+          assert.deepEqual(path,view.link(edge,fan,twist));
+          samePosition(onCurve(path,0),view.points[edge.a],edge.id);
+          samePosition(onCurve(path,1),view.points[edge.b],edge.id);
+          for(let t=1;t<20;t++){
+            const {x,y,z}=onCurve(path,t/20);
+            assert.ok([x,y,z].every(Number.isFinite),edge.id);
+          }
+        }
+      }
+    }
+  }
+});
+test('A quarter turn converts scene depth into horizontal parallax',()=>{
+  for(const [w,h] of stages3D){
+    const layout2D=layout(w,h), world=Space.world(layout2D,w,h);
+    const front=Space.camera(world,0,0), right=Space.camera(world,Math.PI/2,0);
+    for(const {id} of projects){
+      const p=world.points[id], side=right.points[id];
+      samePosition(front.points[id],{...layout2D.points[id],z:p.z},id);
+      samePosition(side,{x:w/2+p.z*side.k,y:h/2+p.y*side.k,z:-p.x},id);
+      samePosition(right.localProjector(id)(0,0,1),{x:side.x+side.r,y:side.y,z:0},id);
+    }
+  }
+});
+test('A complete turn restores all nodes, sculptures and space curves',()=>{
+  for(const [w,h] of stages3D){
+    const world=Space.world(layout(w,h),w,h);
+    const a=Space.camera(world,.37,-.43), b=Space.camera(world,.37+2*Math.PI,-.43);
+    for(const {id} of projects){
+      samePosition(a.points[id],b.points[id],id);
+      samePosition(a.localProjector(id)(.2,.5,.75),b.localProjector(id)(.2,.5,.75),id);
+    }
+    for(const e of connections){
+      for(const t of [.2,.5,.8])samePosition(onCurve(curve(e,a),t),onCurve(curve(e,b),t),e.id);
+    }
+  }
+});
+test('The midpoint of a spatial cubic uses perspective division after interpolation',()=>{
+  // Control points project from different depths. At t=.5 the Bernstein
+  // coefficients are [1,3,3,1]/8 and the combined camera distance is 4.
+  const path=[
+    {x:0,y:0,z:8,w:2}, {x:8,y:4,z:6,w:4},
+    {x:4,y:8,z:6,w:4}, {x:8,y:0,z:4,w:6}
+  ];
+  samePosition(onCurve(path,.5),{x:6,y:4.5,z:6},'perspective midpoint');
+});
 const {route} = require('./graph.js');
 const {createReader,placement} = require('./status.js');
 
@@ -207,6 +305,25 @@ test('Tooltip leaves the moving and fixed mathematical readouts unobscured',()=>
       const {top,left}=placement(anchor,box,stage,Object.values(view.points),formula);
       assert.ok(Math.abs(left+box.width/2-formula.x)>=(box.width+formula.w)/2 ||
                 Math.abs(top+box.height/2-formula.y)>=(box.height+formula.h)/2);
+    }
+  }
+});
+
+test('Opening camera drift keeps all six names and eight link midpoints in reach',()=>{
+  for(const [w,h] of [...stages3D,[320,340],[520,455],[768,750],[900,552]]){
+    const world=Space.world(layout(w,h),w,h);
+    for(let i=0;i<80;i++){
+      const view=Space.camera(world,.135*Math.sin(i*.205),.065*Math.sin(i*.267));
+      const labels=Space.labels(view,w,h,h<490);
+      for(const [id,p] of Object.entries(labels)){
+        assert.ok(!p.hidden&&p.x>=p.rx&&p.x<=w-p.rx&&p.y>=p.ry&&p.y<=h-p.ry,id);
+      }
+      for(const edge of connections){
+        const path=curve(edge,view), p=onCurve(path,.5);
+        assert.ok(p.x>0&&p.x<w&&p.y>0&&p.y<h,edge.id);
+        for(const n of Object.values(view.points))
+          assert.ok(Math.hypot(n.x-p.x,n.y-p.y)>n.r,edge.id);
+      }
     }
   }
 });

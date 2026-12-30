@@ -1,0 +1,107 @@
+/* The public research projects. The coordinates are proportions of the stage,
+   with separately composed landscape and portrait views. */
+const Network = (() => {
+  const account = 'https://github.com/AlexanderR1991';
+  const pages = 'https://alexanderr1991.github.io/';
+  const projects = [
+    {
+      id: 'vera', name: 'Vera', category: 'Offene KI', color: '#79bcff',
+      wide: [.46,.439], tall: [.5,.364], size: 1.53, page:'Vera/de/',
+      intro: 'Was würde deine Meinung ändern? Bei Vera kannst du Antworten prüfen, Einwände formulieren und nachvollziehen, wie sich ein Urteil verändert.',
+      path: 'Vera/de/open-source-forschung/', action: 'Forschung erkunden'
+    },
+    {
+      id: 'iris', name: 'IRIS', category: 'Weltbeobachtung', color: '#b077ff',
+      wide: [.169,.65], tall: [.765,.134], size: 1.03, page: 'IRIS/',
+      intro: 'Wo lässt sich die Welt beobachten? Auf dem Globus findest du Sternwarten, Naturkameras, Welterbestätten und Erdbeben. Zu jedem Eintrag führt ein Link zur Quelle.',
+      path: 'IRIS/#site-giza', action: 'Gizeh anfliegen'
+    },
+    {
+      id: 'november', name: 'November', category: 'Zivile Rettung', color: '#ff5d70',
+      wide: [.219,.185], tall: [.217,.145], size: .98, page:'November/',
+      intro: 'Drei Kameras sehen dieselbe Fensterecke. November zeigt, wie Rettungskräfte aus verschiedenen Blickwinkeln einen Ort bestimmen und eine Sichtung überprüfen können.',
+      path: 'November/#brand', action: 'Ins Visier schauen'
+    },
+    {
+      id: 'venus', name: 'VENUS', category: 'Planetenforschung', color: '#ff9854',
+      wide: [.684,.162], tall: [.216,.60], size: 1.015, page:'VENUS/',
+      intro: 'Wie sähe Gizeh im Radar einer Raumsonde aus? VENUS sucht in Magellan-Aufnahmen nach regelmäßigen Formen und prüft sie aus anderen Blickwinkeln. Bisher gibt es keinen belastbaren Hinweis auf Bauwerke.',
+      path:'VENUS/#radar', action:'Radarbilder untersuchen'
+    },
+    {
+      id: 'giza', name: 'GIZA', category: 'Archäologie', color: '#ffce67',
+      wide: [.639,.741], tall: [.765,.61], size: 1.045, page:'GIZA/',
+      intro: 'Warum wirkt die Chephren-Pyramide höher als die Cheopspyramide? Auf der Karte und im 3D-Modell von Gizeh kannst du Gelände, Höhen und Abstände selbst vergleichen.',
+      path:'GIZA/plateau.html', action:'Plateau in 3D öffnen'
+    },
+    {
+      id: 'terra', name: 'TERRA', category: 'Geländeanalyse', color: '#45e5b2',
+      wide: [.86,.478], tall: [.49,.848], size: 1.025,
+      intro: 'Wie viel von einer Pyramide lässt sich noch erkennen, wenn ihre Spitze fehlt? TERRA testet an Höhenmodellen der Erde, wann ein Bauwerk kaum noch von einem Hügel zu unterscheiden ist.',
+      study:'research/gizeh-01.md', action:'Versuch in Gizeh lesen'
+    }
+  ];
+  for (const p of projects) {
+    p.repo = account + '/' + p.name;
+    if (p.page) p.site = pages + p.page;
+    if (p.path) p.url = pages + p.path;
+    if (p.study) p.url = p.repo + '/blob/main/' + p.study;
+  }
+  const byId = Object.fromEntries(projects.map(p => [p.id, p]));
+  const connections = [
+    ['vera','iris', 'Ein Blick auf die Welt',
+      'IRIS ist als Weltglobus für Vera angelegt. Eine öffentliche Beobachtung bekommt dabei einen Ort auf der Karte.',
+      'IRIS/blob/main/README.md', [.07,-.24], [.11,-.26]],
+    ['vera','november', 'Eine Entscheidung im Einsatz',
+      'Im Gedankenexperiment „The Frozen Moment“ diskutieren Vera und November nach jeder Entscheidung die Argumente beider Seiten.',
+      'November/blob/main/README.md#the-frozen-moment', [.26,.04], [-.085,.27]],
+    ['vera','venus', 'Vom Radar zur Ausstellung',
+      'Vera zeigt neun Illustrationen aus den Daten von VENUS. Für die Ausstellung ist festgehalten, aus welchem Stand der Radarauswertung sie stammen.',
+      'Vera/blob/main/scripts/venus-figures.md', [-.19,-.12], [.25,.04]],
+    ['vera','giza', 'Das Dach der Königskammer',
+      'GIZA stellt die Messwerte zu den Dachbalken der Königskammer für Vera bereit. So lässt sich eine Aussage im Forschungsarchiv bis zu den Messungen zurückverfolgen.',
+      'GIZA/blob/main/exchange/roof.v1.json', [.02,.24], [-.25,-.04]],
+    ['iris','giza', 'Vom Globus aufs Plateau',
+      'Wer auf dem Globus von IRIS den Welterbeort Gizeh auswählt, gelangt zum GIZA-Projekt mit Karten und 3D-Modellen.',
+      'IRIS/blob/main/README.md#wie-es-weitergeht', [.245,.24], [-.312,-.157]],
+    ['venus','giza', 'Drei Pyramiden als Vergleich',
+      'GIZA rekonstruiert die Lage der drei großen Pyramiden. VENUS prüft, wie gut sich ihre Anordnung in einem groben Radarbild wiedererkennen ließe.',
+      'VENUS/blob/main/README.md', [-.46,-.19], [-.01,-.05]],
+    ['venus','terra', 'Form oder Zufall?',
+      'TERRA untersucht Höhenmessungen, VENUS Radarbilder. Beide prüfen, ob eine scheinbar regelmäßige Form auch durch natürliches Gelände entstehen kann.',
+      'TERRA/blob/main/README.md#selbst-prüfen', [-.33,-.23], [-.26,.1]],
+    ['giza','terra', 'Cheops als Testfall',
+      'Die Cheopspyramide ist in GIZA ein vermessenes Bauwerk. TERRA flacht ihr Höhenmodell rechnerisch ab und prüft, wie oft sich die Form bei unterschiedlichen Resthöhen erkennen lässt.',
+      'TERRA/blob/main/README.md#gizeh--versuch-01', [.17,.13], [.26,-.1]]
+  ].map(([a,b,title,description,source,wide,tall]) => ({
+    id: a + '-' + b, a, b, title, description, source: account + '/' + source, wide, tall
+  }));
+  function neighbors(id) {
+    return connections.filter(e=>e.a===id || e.b===id);
+  }
+  function layout(w,h) {
+    const tall = w/h < 1.15;
+    const mode = tall ? 'tall' : 'wide';
+    const width = Math.min(w, h*(tall ? .91 : 2.26));
+    const height = Math.min(h, w*(tall ? 2 : .86));
+    const r = tall ? Math.min(width*.094, height*.063) : Math.min(width*.056,height*.102);
+    return {tall, r, points: Object.fromEntries(projects.map(p=>{
+      const [x,y] = p[mode];
+      return [p.id, {x: w/2+(x-.5)*width, y: h/2+(y-.5)*height, r:r*p.size}];
+    }))};
+  }
+  // Bezier handles use the local normal so the same gesture scales with the viewport.
+  function curve(edge, view, fan=0, twist=0) {
+    const a=view.points[edge.a], b=view.points[edge.b];
+    const [f,g] = view.tall ? edge.tall : edge.wide;
+    const dx=b.x-a.x,dy=b.y-a.y;
+    const handle=(t,k)=>({x:a.x+dx*t-dy*k,y:a.y+dy*t+dx*k});
+    return [a,handle(.34,f+fan+twist),handle(.66,g+fan-twist),b];
+  }
+  function onCurve([a,b,c,d],t) {
+    const u=1-t, p=u*u*u, q=3*t*u*u, r=3*t*t*u, s=t*t*t;
+    return {x:p*a.x+q*b.x+r*c.x+s*d.x, y:p*a.y+q*b.y+r*c.y+s*d.y};
+  }
+  return {account, projects, byId, connections, neighbors, layout, curve, onCurve};
+})();
+if (typeof module !== 'undefined') module.exports = Network;

@@ -5,10 +5,10 @@ import {blobID,build,evidence,flowCheck,verify} from './learn.mjs';
 const index={repositories:Object.entries(evidence.heads).map(([name,head])=>({name,head}))};
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,x+' ≠ '+y);
 
-test('Four reproducible notes separate measured comparisons from proposed trials',()=>{
+test('Five reproducible notes separate measured comparisons from proposed trials',()=>{
   const {items}=build(index);
-  assert.deepEqual(items.map(i=>i.kind),['result','result','idea','idea']);
-  assert.equal(new Set(items.map(i=>i.id)).size,4);
+  assert.deepEqual(items.map(i=>i.kind),['result','result','result','idea','idea']);
+  assert.equal(new Set(items.map(i=>i.id)).size,5);
   assert.match(items.find(i=>i.id==='coasts').test,/389 Felder/);
   for(const item of items){
     assert.ok(item.projects.length>=2);

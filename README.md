@@ -6,6 +6,8 @@ Sieben Projekte bilden das Netz. Das achte Repo ist diese Übersicht. Es sammelt
 
 ## Im Labor
 
+[**Verschiebe den Damm**](https://alexanderr1991.github.io/alexander-radke/labor.html#damm). TERRA liefert die Idee, das Raster zu verschieben. November liefert die Frage, welche Zellen das Wasser erreichen kann. Bei einer von acht Lagen zeigt das grobe Raster einen Durchgang, obwohl der konstruierte Damm geschlossen ist. Schalte die echte Lücke ein, um beide Auflösungen zu prüfen. [Versuchsaufbau](tools/learning.md)
+
 - [Befunde](https://alexanderr1991.github.io/alexander-radke/labor.html#result) zeigen, wie sich doppelte Ergebnisse erkennen lassen und was beim Weglassen eines Tagespaars an der Mulde passiert. Die Belege verweisen auf feste Dateistände.
 - [Ideen](https://alexanderr1991.github.io/alexander-radke/labor.html#idea) enthalten Fragen mit Versuch und Gegenprobe. Neben zwei ausgearbeiteten Vorschlägen verbindet ein Skript die Methoden und offenen Fragen aus [methods.json](methods.json) anhand gemeinsamer Typen. Die Vorschläge werden nicht als Befunde gewertet.
 - [Repos](https://alexanderr1991.github.io/alexander-radke/labor.html#repos) zeigt den gespeicherten [Index](inventory.json). „Stände vergleichen“ fragt das öffentliche GitHub-Profil und bis zu 18 aktuelle Zweigstände ab. Der Vergleich bleibt im Browser. Der gespeicherte Verlauf wächst bei einem neuen geprüften Indexlauf. [Anleitung](AGENTS.md)
@@ -20,7 +22,7 @@ Sieben Projekte bilden das Netz. Das achte Repo ist diese Übersicht. Es sammelt
 | [Open-Meteo](https://open-meteo.com/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Regionaler Modellwert am IRIS-Stadtpunkt mit Abstand der Modellzelle zur Pyramide |
 | [USGS](https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson) | Katalogeinträge ab Magnitude 2,5 innerhalb von 300 km in 24 Stunden |
 | [IRIS Weltnews](https://github.com/AlexanderR1991/IRIS/tree/weltnews) | Hinweise auf Archäologie in Gizeh aus Titeln mit Orts- und Themenbezug |
-| [NASA EOSDIS GIBS](https://worldview.earthdata.nasa.gov/) | MODIS Terra in natürlichen Farben für denselben Ausschnitt im Niltal. Zieltermine sind vor 32 und vor 2 Tagen. Bei Lücken kommen bis zu drei frühere Tage je Bild infrage. Die Beschriftung nennt die verwendeten Tage. |
+| [NASA EOSDIS GIBS](https://worldview.earthdata.nasa.gov/) | MODIS Terra in natürlichen Farben für denselben Ausschnitt im Niltal. Zieltermine sind vor 32 und vor 2 Tagen. Bei Lücken kommen bis zu drei frühere Tage je Bild infrage. Bei nur einem Treffer suchen wir rund 62 Tage zurück nach einem Archivbild. Die Beschriftung nennt die verwendeten Tage. |
 
 Die Anfragen laufen vom Browser zu den genannten Diensten einschließlich GitHub Pages und GitHub Raw. Das Fenster fragt keinen Nutzerstandort ab. Ein leerer Katalog und eine nicht erreichbare Quelle haben unterschiedliche Anzeigen. Momentaufnahmen bleiben getrennt von den archäologischen Messungen. Lufttrübung und Wolken können Unterschiede zwischen den Bildern erzeugen.
 

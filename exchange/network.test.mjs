@@ -61,3 +61,27 @@ test('Published machine index agrees with the UI, separates live flows, origins 
   for(const p of data.repositories)for(const id of p.items)
     assert.ok(data.items.some(i=>i.id===id&&i.projects.includes(p.name)));
 });
+test('Archive fallback keeps actual dates in chronological order and records the missing period',async()=>{
+  const {scenePair}=await import('./panel.mjs');
+  const target={id:'khufu',lat:29.97918,lon:31.134204},at=Date.parse('2026-12-30T10:00Z');
+  const load=async url=>{
+    const d=new URL(url).searchParams.get('TIME');
+    if(d.startsWith('2026-12-'))throw Error('no coverage');
+    return d;
+  };
+  const x=await scenePair(target,at,new AbortController().signal,load);
+  assert.deepEqual(x.pics.map(p=>p.scene.date),['2026-10-29','2026-11-28']);
+  assert.equal(x.unavailable[0].date,'2026-12-28');
+  assert.equal(x.unavailable[0].attempts.length,4);
+});
+test('Averaging a closed ridge can create a false passage, controls retain a real opening',async()=>{
+  const {terrain,trial}=await import('./levee.mjs');
+  const all=[0,1,2,3,4,5,6,7];
+  assert.deepEqual(trial(),{coarse:[4],fine:[],control:all,fineControl:all});
+  for(const cell of [4,8])for(const i of all)for(const gap of [false,true]){
+    const a=terrain(i,cell,gap);
+    assert.equal(a.heights.reduce((n,x)=>n+x*cell*cell,0),6*(gap?24:32));
+    assert.ok(a.wet.every((v,k)=>!v||a.heights[k]<.5));
+  }
+  assert.throws(()=>terrain(0,0));
+});

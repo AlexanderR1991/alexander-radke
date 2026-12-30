@@ -1,6 +1,6 @@
 # Vom Projektstand zur prüfbaren Frage
 
-Das Netz verwendet zwei berechnete Vergleiche und zwei daraus abgeleitete Testideen. Es speichert die Belege im Repo. Die Fragen und Gegenproben sind redaktionell formuliert. Der Code berechnet die Zahlen und markiert veränderte Quellenstände. Ein Eintrag belegt für sich keinen laufenden Datentransfer zwischen Repos.
+Das Netz verwendet zwei berechnete Vergleiche, einen synthetischen Modellversuch und zwei daraus abgeleitete Testideen. Es speichert die Belege im Repo. Die Fragen und Gegenproben sind redaktionell formuliert. Der Code berechnet die Zahlen und markiert veränderte Quellenstände. Ein Eintrag belegt für sich keinen laufenden Datentransfer zwischen Repos.
 
 ## Nachrechnen
 
@@ -26,3 +26,9 @@ Der lokale Lauf liest `inventory.json` und `tools/fixtures/research.json`. Er er
 ## Ein Ergebnis fortschreiben
 
 Zuerst die öffentlichen Änderungen im [Projektindex](README.md) prüfen. Geänderte Quellen inhaltlich vergleichen, danach Commit, Git-Objekt-ID und nötige Zahlen in der Belegdatei gemeinsam aktualisieren. Bei geänderten Formeln oder Bedeutungen auch Auswertung und Tests anpassen. Erst nach der Quellenprüfung die neue Ausgabe übernehmen. Auch ein Gegenbeispiel gehört mit seiner Quelle und den Grenzen des Versuchs in die nächste Version.
+
+## Der erste gemeinsame Modellversuch
+
+[Den Damm verschieben](https://alexanderr1991.github.io/alexander-radke/labor.html#damm). Das Skript [levee.mjs](../exchange/levee.mjs) kombiniert die Lageverschiebung von TERRA mit dem Verfahren für zusammenhängende Flächen aus November. Es erzeugt ein künstliches Gebiet der Größe 64 × 32. Der senkrecht verlaufende Damm ist sechs Einheiten breit und eine Einheit hoch. Die übrige Fläche hat Höhe null. Seine linke Kante beginnt bei 25 plus Versatz von 0 bis 7. Das Kontrollgebiet hat von Zeile 8 bis vor 16 eine echte Lücke.
+
+Jede Zelle bekommt die mittlere Höhe ihrer Fläche. Vom linken Rand aus wird über vier Nachbarn geprüft, ob ein Pfad mit Höhen strikt unter 0,5 den rechten Rand erreicht. Bei Zellbreite 8 erzeugt Versatz 4 einen falschen Durchgang. Bei Zellbreite 4 bleiben alle acht Lagen geschlossen. Für das feinere Raster wiederholen sich dabei relative Lagen. Die Fälle sind keine Zufallsstichprobe. Die Lücke bleibt in allen Kontrollen durchgängig. Das Modell prüft die Rasterung, ohne Strömungen, Erosion oder reale Hochwasserlagen zu simulieren. Der Folgeversuch dreht die Barriere.

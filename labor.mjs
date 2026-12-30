@@ -1,3 +1,4 @@
+import {terrain} from './exchange/levee.mjs';
 import {match} from './exchange/match.mjs';
 const $=id=>document.getElementById(id);
 const buttons=Array.from(document.querySelectorAll('nav button'));
@@ -36,6 +37,56 @@ function loadLocation(){
   }
   select.value=selection;render();
 }
+function demo(parent){
+  const host=add(parent,'div',undefined,'demo');
+  const grid=add(host,'div',undefined,'terrain');
+  const views=[8,4].map(cell=>{
+    const col=add(grid,'div'),legend=add(col,'div');
+    add(legend,'b',cell===8?'Grobes Raster':'Feines Raster');
+    const status=add(legend,'strong');
+    const canvas=add(col,'canvas');canvas.width=768;canvas.height=384;
+    canvas.setAttribute('aria-hidden','true');
+    return {cell,canvas,status};
+  });
+  const control=add(host,'div',undefined,'shifts');
+  const label=add(control,'label','Versatz '),value=add(label,'b');
+  const input=add(control,'input');input.type='range';input.min=0;input.max=7;input.step=1;input.value=4;
+  input.id=label.htmlFor='shift';
+  const check=add(control,'label'),gap=add(check,'input');gap.type='checkbox';
+  add(check,'span','Lücke einbauen');
+  add(host,'small','Gold markiert den Damm, Blau das vom linken Rand erreichbare Wasser. Helle Felder liegen auf oder über dem Modellpegel.');
+  const report=add(host,'div',undefined,'report');
+  report.setAttribute('role','status');
+  function draw(){
+    const dx=Number(input.value);
+    value.textContent=dx+'/8';
+    const statements=[];
+    for(const {cell,canvas,status} of views){
+      const m=terrain(dx,cell,gap.checked),c=canvas.getContext('2d');
+      c.setTransform(12,0,0,12,0,0);c.clearRect(0,0,64,32);
+      for(const [i,z] of m.heights.entries()){
+        const x=i%m.w*cell,y=Math.floor(i/m.w)*cell;
+        c.fillStyle=m.wet[i]?(z?'#2874ad':'#135182'):z>=.5?'#baa279':'#162238';
+        c.fillRect(x+.075,y+.075,cell-.15,cell-.15);
+        if(m.wet[i]){
+          c.fillStyle='#73cafa';
+          c.fillRect(x+cell*.4,y+cell*.48,cell*.2,.125);
+        }
+      }
+      c.lineWidth=.25;c.strokeStyle='#ffce78';c.fillStyle='#ffaf371f';
+      for(const [y,h] of gap.checked?[[0,8],[16,16]]:[[0,32]]){
+        c.fillRect(m.left,y,6,h);c.strokeRect(m.left,y,6,h);
+      }
+      status.textContent=m.crosses?(gap.checked?'Lücke erkannt':'Falscher Durchgang'):'Geschlossen';
+      status.style.color=m.crosses&&!gap.checked?'#ffb779':'#78e0c2';
+      statements.push((cell===8?'Grob · ':'Fein · ')+status.textContent);
+    }
+    report.textContent=statements.join('. ');
+  }
+  input.oninput=gap.onchange=draw;draw();
+  link(host,'Versuchscode ↗','https://github.com/AlexanderR1991/alexander-radke/blob/main/exchange/levee.mjs');
+}
+
 function card(item,k){
   const panel=add(cards,'details');panel.open=k===0;
   const summary=add(panel,'summary');
@@ -47,8 +98,10 @@ function card(item,k){
   if(item.generated)add(column,'span','Aus passenden Methoden und Fragen kombiniert','flag');
   const inner=add(panel,'div',undefined,'inner');
   add(inner,'p',item.observation);
+  if(item.id==='levee-test')demo(inner);
+  if(item.id==='levee')link(inner,'Zum ersten Dammversuch →','#damm');
   const dl=add(inner,'dl');
-  for(const [caption,copy] of [['Frage',item.question],[item.id==='mulde'?'Auslassungstest':'Versuch',item.test]]){
+  for(const [caption,copy] of [['Frage',item.question],[item.id==='mulde'?'Auslassungstest':item.id==='levee-test'?'Rechnung':'Versuch',item.test]]){
     const group=add(dl,'div');add(group,'dt',caption);add(group,'dd',copy);
   }
   add(inner,'p',item.limit,'limit');
@@ -92,8 +145,12 @@ function render(){
     list.forEach(row);
   }else{
     const list=items.filter(i=>i.kind===mode&&(!selection||i.projects.includes(selection)));
-    summary.textContent=mode==='result'?'Nachgerechnet aus fest verlinkten Projektständen.':'Vorschläge für neue Versuche. Noch offen, bis die Gegenprobe vorliegt.';
+    summary.textContent=mode==='result'?list.length+(list.length===1?' Befund':' Befunde')+' · Quellen, Rechnungen und Modellversuche.':list.length+(list.length===1?' Idee':' Ideen')+' · Noch offen, bis die Gegenprobe vorliegt.';
+    if(location.hash!=='#damm'&&list.some(i=>i.id==='levee-test'||i.id==='levee'))
+      link(summary,'Dammversuch starten →','#damm');
+    if(location.hash==='#damm')list.sort((a,b)=>Number(b.id==='levee-test')-Number(a.id==='levee-test'));
     list.forEach(card);
+    if(location.hash==='#damm')cards.scrollIntoView({block:'start'});
     if(!list.length){
       add(cards,'p','Hier ist noch kein Eintrag für dieses Projekt vorhanden.');
       const anchors=add(cards,'div',undefined,'sources');

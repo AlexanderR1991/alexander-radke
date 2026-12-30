@@ -5,6 +5,8 @@ import {isDeepStrictEqual} from 'node:util';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
+import {trial} from '../exchange/levee.mjs';
+
 const owner='AlexanderR1991';
 const readJSON=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
 export const evidence=await readJSON('./fixtures/research.json');
@@ -104,6 +106,16 @@ export function build(inventory,{heads,sources,samples}=evidence){
     limit:'Ein Hochwasser mit überlappenden Tagespaaren. Die Mischung aus '+de((1-samples.weight)*100,0)+' % oberem und '+de(samples.weight*100,0)+' % unterem Durchfluss in einem zweiten Zeitraum testen. Keine Grundlage für Warnungen.'
   },[['flow','November · Tagesmittel','#L1-L18'],['controls','Gewichtung','#L8-L14'],['origin','Vera · Quellenprobe','#L5-L22']]);
 
+  const ridge=trial();
+  add({
+    id:'levee-test',kind:'result',title:'Wenn ein Damm im Raster verschwindet',
+    observation:'Modellversuch aus TERRA und November. In '+ridge.coarse.length+' von 8 Lagen lässt das grobe Raster Wasser durch einen geschlossenen Damm. Mit halbierter Zellbreite passiert das in '+ridge.fine.length+' von 8 Lagen.',
+    question:'Wie kann bei unveränderter Dammhöhe ein Durchgang entstehen?',
+    test:'Liegt die Mitte des Damms auf einer Zellgrenze, entfallen auf beide Zellen je 3 von 8 Breitenanteilen. Der Höhenmittelwert 0,375 liegt unter dem Modellpegel 0,5. Wasser kann beide Zellen erreichen.',
+    limit:'Künstliches Gelände. Mit einer echten Lücke erkennt das grobe Raster '+ridge.control.length+' von 8 und das feine '+ridge.fineControl.length+' von 8 Durchgängen. Die acht Lagen sind gewählte Testfälle. Daraus lässt sich kein reales Risiko ableiten.',
+    experiment:{path:'exchange/levee.mjs',url:'https://alexanderr1991.github.io/alexander-radke/labor.html#damm',crossingOffsets:ridge}
+  },[['model','TERRA · Rasterlagen','#L39-L45'],['flow','November · Nachbarzellen','#L19-L33']]);
+
   const [depth,hits,coast,inside,inland,,mid,,wet]=samples.water;
   add({
     id:'coasts',kind:'idea',title:'Wo beginnt die Küste?',
@@ -114,10 +126,10 @@ export function build(inventory,{heads,sources,samples}=evidence){
   },[['water','VENUS · Senken','#L21-L32'],['water','Radarfelder','#L54-L73'],['flow','November · Flächen verbinden','#L19-L35']]);
 
   add({
-    id:'levee',kind:'idea',title:'Verschwindet der Damm im Raster?',
-    observation:'TERRA verschiebt ein Testprofil innerhalb einer Rasterzelle. November prüft, ob Wasser im Modell eine Senke durchgehend erreichen kann.',
-    question:'Kann allein die Lage des Gitters eine geschlossene Barriere öffnen?',
-    test:'Einen künstlichen Damm in acht Teilschritten unter dem Gitter verschieben. Falsche Durchgänge zählen. Mit einer definierten Lücke und doppelter Auflösung wiederholen.',
+    id:'levee',kind:'idea',title:'Was ändert ein schräger Damm?',
+    observation:'Bei einem geraden Damm erzeugt die Zellmittelung im Labor einen falschen Durchgang. TERRA variiert auch die Drehung seiner Testprofile.',
+    question:'Bleibt der Vorteil des feineren Rasters erhalten, wenn der Damm schräg durch die Zellen läuft?',
+    test:'Den Damm in 15°-Schritten drehen und bis an die Ränder verlängern. Acht Rasterlagen je Winkel vergleichen. Mit und ohne echte Lücke vier oder acht Nachbarn zulassen.',
     limit:'Vorschlag für einen Test mit künstlichem Gelände. Keine Aussage über einen realen Damm.'
   },[['model','TERRA · Rasterlagen','#L39-L45'],['controls','November · Schwelle','#L16-L22']]);
   return {version:1,items};

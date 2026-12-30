@@ -1,7 +1,7 @@
 {
   "version": 1,
   "owner": "AlexanderR1991",
-  "updatedAt": "2026-12-30T10:45:03.941Z",
+  "updatedAt": "2026-12-30T10:49:09.540Z",
   "repositories": [
     {
       "name": "alexander-radke",
@@ -21,9 +21,9 @@
       "default_branch": "main",
       "archived": false,
       "description": "Von der Cheopspyramide zum Nildelta. Ein digitaler Zwilling, bei dem jede Messung bis zur Quelle zurückführt. Forschungsprojekt mit Vera.",
-      "head": "de480bed90d8ab99b1c6febd78f8b2a8f1857743",
-      "date": "2026-12-30T10:42:29.000Z",
-      "subject": "GIZA · Trefferzahl in der Berichtssuche richtig beugen (#15)"
+      "head": "06422f4c4e3cc8c8e622d36a635f35bbbcdd6fb0",
+      "date": "2026-12-30T10:48:57.000Z",
+      "subject": "GIZA · IRIS-Beobachtungen am Kartenpunkt Cheops öffnen (#14)"
     },
     {
       "name": "IRIS",
@@ -87,12 +87,29 @@
       "default_branch": "main",
       "archived": false,
       "description": "An open-source AI model in development that aims to resolve humanity's conflicts.",
-      "head": "60513cea30f5ea051d7be9f224db001f083b2c47",
-      "date": "2026-12-29T11:52:34.000Z",
-      "subject": "Archäologie · VENUS direkt auf der Website öffnen (DE/EN) (#273)"
+      "head": "2b0609465968398b3d13414da7a067dc35ab3df8",
+      "date": "2026-12-30T10:45:04.000Z",
+      "subject": "Merge pull request #274 from AlexanderR1991/codex/prometheus-migration"
     }
   ],
   "history": [
+    {
+      "at": "2026-12-30T10:49:09.540Z",
+      "changes": [
+        {
+          "name": "GIZA",
+          "kind": "revised",
+          "before": "de480bed90d8ab99b1c6febd78f8b2a8f1857743",
+          "after": "06422f4c4e3cc8c8e622d36a635f35bbbcdd6fb0"
+        },
+        {
+          "name": "Vera",
+          "kind": "revised",
+          "before": "60513cea30f5ea051d7be9f224db001f083b2c47",
+          "after": "2b0609465968398b3d13414da7a067dc35ab3df8"
+        }
+      ]
+    },
     {
       "at": "2026-12-30T10:45:03.941Z",
       "changes": [

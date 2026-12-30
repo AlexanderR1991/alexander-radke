@@ -1,7 +1,7 @@
 {
   "version": 1,
   "owner": "AlexanderR1991",
-  "updatedAt": "2026-12-30T10:45:03.941Z",
+  "updatedAt": "2026-12-30T10:49:09.540Z",
   "guide": "https://github.com/AlexanderR1991/alexander-radke/blob/main/AGENTS.md",
   "history": "https://alexanderr1991.github.io/alexander-radke/inventory.json",
   "methods": "https://alexanderr1991.github.io/alexander-radke/methods.json",
@@ -21,9 +21,9 @@
     },
     {
       "name": "GIZA",
-      "head": "de480bed90d8ab99b1c6febd78f8b2a8f1857743",
-      "date": "2026-12-30T10:42:29.000Z",
-      "subject": "GIZA · Trefferzahl in der Berichtssuche richtig beugen (#15)",
+      "head": "06422f4c4e3cc8c8e622d36a635f35bbbcdd6fb0",
+      "date": "2026-12-30T10:48:57.000Z",
+      "subject": "GIZA · IRIS-Beobachtungen am Kartenpunkt Cheops öffnen (#14)",
       "archived": false,
       "repo": "https://github.com/AlexanderR1991/GIZA",
       "purpose": "Rekonstruiert das Plateau von Gizeh aus Messungen.",
@@ -74,6 +74,7 @@
       ],
       "items": [
         "mulde",
+        "levee-test",
         "coasts",
         "levee"
       ]
@@ -111,6 +112,7 @@
       ],
       "items": [
         "shared-relief",
+        "levee-test",
         "levee",
         "venus-terra-relief",
         "terra-venus-relief"
@@ -140,9 +142,9 @@
     },
     {
       "name": "Vera",
-      "head": "60513cea30f5ea051d7be9f224db001f083b2c47",
-      "date": "2026-12-29T11:52:34.000Z",
-      "subject": "Archäologie · VENUS direkt auf der Website öffnen (DE/EN) (#273)",
+      "head": "2b0609465968398b3d13414da7a067dc35ab3df8",
+      "date": "2026-12-30T10:45:04.000Z",
+      "subject": "Merge pull request #274 from AlexanderR1991/codex/prometheus-migration",
       "archived": false,
       "repo": "https://github.com/AlexanderR1991/Vera",
       "purpose": "Lässt Thesen, Belege und Gegenargumente nebeneinander prüfen.",
@@ -221,7 +223,7 @@
       "kind": "Auswertung",
       "payload": "Radardaten als Grundlage für neun Abbildungen",
       "description": "Vera zeigt neun Illustrationen aus den Daten von VENUS. Für die Ausstellung ist festgehalten, aus welchem Stand der Radarauswertung sie stammen.",
-      "evidence": "https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/scripts/venus-figures.md",
+      "evidence": "https://github.com/AlexanderR1991/Vera/blob/2b0609465968398b3d13414da7a067dc35ab3df8/scripts/venus-figures.md",
       "url": "https://alexanderr1991.github.io/alexander-radke/#vera-venus"
     },
     {
@@ -236,7 +238,7 @@
       "kind": "Messdaten · JSON",
       "payload": "Dachbalken der Königskammer",
       "description": "GIZA stellt die Messwerte zu den Dachbalken der Königskammer für Vera bereit. So lässt sich eine Aussage im Forschungsarchiv bis zu den Messungen zurückverfolgen.",
-      "evidence": "https://github.com/AlexanderR1991/GIZA/blob/de480bed90d8ab99b1c6febd78f8b2a8f1857743/exchange/roof.v1.json",
+      "evidence": "https://github.com/AlexanderR1991/GIZA/blob/06422f4c4e3cc8c8e622d36a635f35bbbcdd6fb0/exchange/roof.v1.json",
       "url": "https://alexanderr1991.github.io/alexander-radke/#vera-giza"
     },
     {
@@ -318,7 +320,7 @@
       "sources": [
         {
           "label": "GIZA · Blindtest",
-          "url": "https://github.com/AlexanderR1991/GIZA/blob/de480bed90d8ab99b1c6febd78f8b2a8f1857743/research/earth-blind/results.json"
+          "url": "https://github.com/AlexanderR1991/GIZA/blob/06422f4c4e3cc8c8e622d36a635f35bbbcdd6fb0/research/earth-blind/results.json"
         },
         {
           "label": "VENUS · Blindtest",
@@ -330,11 +332,11 @@
         },
         {
           "label": "Herkunft der Höhen",
-          "url": "https://github.com/AlexanderR1991/GIZA/blob/de480bed90d8ab99b1c6febd78f8b2a8f1857743/research/earth-blind/README.md#L19-L27"
+          "url": "https://github.com/AlexanderR1991/GIZA/blob/06422f4c4e3cc8c8e622d36a635f35bbbcdd6fb0/research/earth-blind/README.md#L19-L27"
         },
         {
           "label": "Vera · Quellenprobe",
-          "url": "https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/docs/quellenprobe.md#L5-L22"
+          "url": "https://github.com/AlexanderR1991/Vera/blob/2b0609465968398b3d13414da7a067dc35ab3df8/docs/quellenprobe.md#L5-L22"
         }
       ]
     },
@@ -361,7 +363,60 @@
         },
         {
           "label": "Vera · Quellenprobe",
-          "url": "https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/docs/quellenprobe.md#L5-L22"
+          "url": "https://github.com/AlexanderR1991/Vera/blob/2b0609465968398b3d13414da7a067dc35ab3df8/docs/quellenprobe.md#L5-L22"
+        }
+      ]
+    },
+    {
+      "id": "levee-test",
+      "kind": "result",
+      "title": "Wenn ein Damm im Raster verschwindet",
+      "observation": "Modellversuch aus TERRA und November. In 1 von 8 Lagen lässt das grobe Raster Wasser durch einen geschlossenen Damm. Mit halbierter Zellbreite passiert das in 0 von 8 Lagen.",
+      "question": "Wie kann bei unveränderter Dammhöhe ein Durchgang entstehen?",
+      "test": "Liegt die Mitte des Damms auf einer Zellgrenze, entfallen auf beide Zellen je 3 von 8 Breitenanteilen. Der Höhenmittelwert 0,375 liegt unter dem Modellpegel 0,5. Wasser kann beide Zellen erreichen.",
+      "limit": "Künstliches Gelände. Mit einer echten Lücke erkennt das grobe Raster 8 von 8 und das feine 8 von 8 Durchgängen. Die acht Lagen sind gewählte Testfälle. Daraus lässt sich kein reales Risiko ableiten.",
+      "experiment": {
+        "path": "exchange/levee.mjs",
+        "url": "https://alexanderr1991.github.io/alexander-radke/labor.html#damm",
+        "crossingOffsets": {
+          "coarse": [
+            4
+          ],
+          "fine": [],
+          "control": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fineControl": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "projects": [
+        "TERRA",
+        "November"
+      ],
+      "sources": [
+        {
+          "label": "TERRA · Rasterlagen",
+          "url": "https://github.com/AlexanderR1991/TERRA/blob/d4664b13128ec53aa19c280144ac277a9d69dae6/research/gizeh-01.md#L39-L45"
+        },
+        {
+          "label": "November · Nachbarzellen",
+          "url": "https://github.com/AlexanderR1991/November/blob/edbf3f3718ee3156b5aced77fd496dad1b4c9a8c/lage/mulde.js#L19-L33"
         }
       ]
     },
@@ -395,10 +450,10 @@
     {
       "id": "levee",
       "kind": "idea",
-      "title": "Verschwindet der Damm im Raster?",
-      "observation": "TERRA verschiebt ein Testprofil innerhalb einer Rasterzelle. November prüft, ob Wasser im Modell eine Senke durchgehend erreichen kann.",
-      "question": "Kann allein die Lage des Gitters eine geschlossene Barriere öffnen?",
-      "test": "Einen künstlichen Damm in acht Teilschritten unter dem Gitter verschieben. Falsche Durchgänge zählen. Mit einer definierten Lücke und doppelter Auflösung wiederholen.",
+      "title": "Was ändert ein schräger Damm?",
+      "observation": "Bei einem geraden Damm erzeugt die Zellmittelung im Labor einen falschen Durchgang. TERRA variiert auch die Drehung seiner Testprofile.",
+      "question": "Bleibt der Vorteil des feineren Rasters erhalten, wenn der Damm schräg durch die Zellen läuft?",
+      "test": "Den Damm in 15°-Schritten drehen und bis an die Ränder verlängern. Acht Rasterlagen je Winkel vergleichen. Mit und ohne echte Lücke vier oder acht Nachbarn zulassen.",
       "limit": "Vorschlag für einen Test mit künstlichem Gelände. Keine Aussage über einen realen Damm.",
       "projects": [
         "TERRA",
@@ -431,7 +486,7 @@
       "sources": [
         {
           "label": "Vera · quellenprobe.md",
-          "url": "https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/docs/quellenprobe.md"
+          "url": "https://github.com/AlexanderR1991/Vera/blob/2b0609465968398b3d13414da7a067dc35ab3df8/docs/quellenprobe.md"
         },
         {
           "label": "PROMETHEUS · README.md",
@@ -455,11 +510,11 @@
       "sources": [
         {
           "label": "Vera · quellenprobe.md",
-          "url": "https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/docs/quellenprobe.md"
+          "url": "https://github.com/AlexanderR1991/Vera/blob/2b0609465968398b3d13414da7a067dc35ab3df8/docs/quellenprobe.md"
         },
         {
           "label": "GIZA · berichte.json",
-          "url": "https://github.com/AlexanderR1991/GIZA/blob/de480bed90d8ab99b1c6febd78f8b2a8f1857743/site/berichte.json"
+          "url": "https://github.com/AlexanderR1991/GIZA/blob/06422f4c4e3cc8c8e622d36a635f35bbbcdd6fb0/site/berichte.json"
         }
       ]
     },
@@ -483,7 +538,7 @@
         },
         {
           "label": "GIZA · giza-knowledge.json",
-          "url": "https://github.com/AlexanderR1991/GIZA/blob/de480bed90d8ab99b1c6febd78f8b2a8f1857743/site/giza-knowledge.json"
+          "url": "https://github.com/AlexanderR1991/GIZA/blob/06422f4c4e3cc8c8e622d36a635f35bbbcdd6fb0/site/giza-knowledge.json"
         }
       ]
     },

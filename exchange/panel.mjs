@@ -89,6 +89,17 @@ export async function sceneNear(target,at,offset,signal,load=photo){
   return {scene:{date,url:date?sceneURL(target,date):null,loaded:false,attempts},image:null};
 }
 
+// When recent coverage is missing, compare two older scenes. Keep the failed
+// requests in the export and display the change in period next to the slider.
+export async function scenePair(target,at,signal,load=photo){
+  const pair=await Promise.all([32,2].map(n=>sceneNear(target,at,n,signal,load)));
+  const missing=pair.filter(p=>!p.image);
+  if(missing.length!==1||signal.aborted)return {pics:pair,unavailable:[]};
+  const previous=await sceneNear(target,at,62,signal,load);
+  if(previous.image)return {pics:[previous,...pair.filter(p=>p.image)],unavailable:[missing[0].scene]};
+  return {pics:pair,unavailable:[previous.scene]};
+}
+
 // Identical reader inside GIZA and on the network edge. The host can close the
 // reader at any time. Nothing is written back to the archaeological catalogue.
 export function mount(parent,p,en=false){
@@ -185,11 +196,11 @@ export function mount(parent,p,en=false){
       add(b,'small',t('Orts- und Themenfilter für Titel aus bis zu 31 Tagen. Hinweise brauchen unabhängige Quellen.','Place and topic filter on titles up to 31 days old. Leads need independent sources.'));
     }));
     const images=row(t('Niltal im Vergleich','Compare the Nile Valley'),'NASA GIBS','https://worldview.earthdata.nasa.gov/?v=30.53,29.66,31.73,30.30');
-    const pics=await Promise.all([32,2].map(n=>sceneNear(target,at,n,signal)));
+    const {pics,unavailable}=await scenePair(target,at,signal);
     if(signal.aborted)return;
     const scenes=pics.map(p=>p.scene);
     const valid=scenes.filter(p=>p.loaded).length;
-    data.satellite={status:valid===2?'ok':valid===1?'partial':'unavailable',scenes};
+    data.satellite={status:valid===2?'ok':valid===1?'partial':'unavailable',scenes,unavailable};
     images.replaceChildren();
     if(valid){
       const frame=add(images,'div',undefined,'compare');
@@ -205,7 +216,8 @@ export function mount(parent,p,en=false){
     }else add(images,'div',t('Keine prüfbaren Bilddaten verfügbar.','No usable imagery available.'),'missing');
     const legends=add(images,'div',undefined,'bar');
     scenes.forEach(p=>link(legends,p.date+(p.loaded?'':t(' · fehlt',' · unavailable')),p.url));
-    if(scenes.some(s=>s.attempts.length>1))add(images,'small',t('Bei Bildlücken prüfen wir bis zu drei frühere Tage. Die Daten am Bild zeigen die tatsächliche Auswahl.','For gaps we check up to three earlier days. Labels show the selected dates.'));
+    if(valid===2&&unavailable.length)add(images,'small',t('Archivvergleich · Für den Zeitraum um ','Archive comparison · No usable imagery around ')+unavailable[0].date+t(' fehlt ein brauchbares Bild. Wir zeigen ein früheres Bild zum Vergleich.','. An earlier pass is shown instead.'));
+    else if(scenes.some(s=>s.attempts.length>1))add(images,'small',t('Bei Bildlücken prüfen wir bis zu drei frühere Tage. Die Daten am Bild zeigen die tatsächliche Auswahl.','For gaps we check up to three earlier days. Labels show the selected dates.'));
     add(images,'small',t('NASA EOSDIS · MODIS Terra. Wolken und Dunst können Unterschiede vortäuschen. Die Auflösung reicht nicht für einzelne Steine.','NASA EOSDIS · MODIS Terra. Clouds and haze may mimic changes. Individual stones cannot be resolved.'));
     await Promise.all(jobs);
     if(signal.aborted)return;

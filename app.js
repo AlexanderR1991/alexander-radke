@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const {projects,byId,connections,neighbors,layout,curve,onCurve} = Network;
+  const {projects,byId,connections,route,neighbors,layout,curve,onCurve} = Network;
   const $ = id=>document.getElementById(id);
   const stage=$('stage'), paths=$('paths'), sky=$('sky'), tip=$('tip');
   const dialog=document.querySelector('dialog'), details=$('details');
@@ -14,12 +14,97 @@
   const image=p=>'<img alt="" src="'+pictures[p.id]+'">';
   const dot=p=>'<i class="dot" style="--dot:'+p.color+'"></i>';
   const endpoint=(e,id)=>byId[e.a===id ? e.b:e.a];
-  const name=e=>byId[e.a].name+' ↔ '+byId[e.b].name;
+  const revision=RepoStatus.createReader();
+  const day=new Intl.DateTimeFormat('de-DE',{dateStyle:'medium',timeZone:'Europe/Berlin'});
+  const edges=Object.fromEntries(connections.map(e=>[e.id,e]));
+  const directions=Object.fromEntries(connections.map(e=>[e.id,route(e).direction]));
   const action=(id,label)=>'<button data-open="'+id+'">'+label+'</button>';
   const neighborsOf=p=>neighbors(p.id).map(e=>{
     const other=endpoint(e,p.id);
-    return '<button class="related" data-open="'+e.id+'">'+dot(other)+other.name+'<span>'+e.title+'</span>'+icon('arrow')+'</button>';
+    const marker=!e.from?'↔':e.from===p.id?'→':'←';
+    return '<button class="related" data-open="'+e.id+'" aria-label="'+route(e).name+' · '+e.payload+'">'+
+      dot(other)+marker+' '+other.name+'<span>'+e.payload+'</span>'+icon('arrow')+'</button>';
   }).join('');
+
+  function text(parent,tag,content,style) {
+    const el=document.createElement(tag);
+    if(style)el.className=style;
+    el.textContent=content;parent.append(el);
+    return el;
+  }
+
+  function statuses(parent, pair, linked) {
+    const block=text(parent,'div','','revisions');
+    if(linked)block.setAttribute('aria-live','polite');
+    for(const project of pair) {
+      const row=text(block,'div','','revision');
+      row.style.setProperty('--color',project.color);
+      text(row,'span',pair.length>1 ? project.name : 'main');
+      const output=text(row,'span','Stand wird geladen …');
+      revision(project.name).then(data=>{
+        // A hover may have moved on while the request was in flight.
+        if(!row.isConnected)return;
+        output.replaceChildren();
+        const link=linked ? text(output,'a','') : output;
+        if(linked) {
+          link.href=project.repo+(data ? '/commit/'+data.sha : '/commits/main/');
+          link.target='_blank';link.rel='noopener noreferrer';
+        }
+        if(data){
+          const date=text(link,'time',day.format(new Date(data.date)));
+          date.dateTime=data.date;
+          text(link,'code',data.sha.slice(0,7));
+          row.dataset.loaded='true';
+        } else link.textContent=linked ? 'Stand auf GitHub prüfen ↗' : 'Stand nicht verfügbar';
+        if(!linked)placeTip();
+      });
+    }
+  }
+
+  function placeTip() {
+    if(tip.hidden || !view || !selected)return;
+    const anchor=view.points[selected] || {...onCurve(curve(edges[selected],view),.5),r:0};
+    const reserved=(!mathEnabled||reading.hidden||compactReadout) ? null : {
+      x:reading.offsetLeft,y:reading.offsetTop,w:reading.offsetWidth+20,h:reading.offsetHeight+20
+    };
+    tip.style.maxHeight=Math.max(0,height-12)+'px';
+    const pos=RepoStatus.placement(anchor,tip.getBoundingClientRect(),{width,height},Object.values(view.points),reserved);
+    tip.style.left=pos.left+'px';tip.style.top=pos.top+'px';
+  }
+  function hideTip() {
+    const owner=buttons[tip.dataset.owner] || lineButtons[tip.dataset.owner];
+    owner?.removeAttribute('aria-describedby');
+    tip.hidden=true;
+    tip.replaceChildren();
+    delete tip.dataset.owner;
+  }
+  function preview(id){
+    hideTip();
+    if(!id || dialog.open || dragging || list || !view)return;
+    const project=byId[id], edge=edges[id];
+    const pair=project ? [project] : route(edge).pair;
+    tip.dataset.owner=id;
+    tip.style.setProperty('--accent',pair[0].color);
+    const heading=text(tip,'div','','preview-title');
+    text(heading,'strong',project ? project.name : route(edge).name);
+    text(heading,'small',project ? project.category : edge.kind);
+    text(tip,'div',project ? project.brief : edge.payload,'preview-copy');
+    if(project){
+      const summary=text(tip,'div','','neighbours');
+      for(const e of neighbors(id)){
+        const other=endpoint(e,id);
+        const dir=!e.from?'↔':e.from===id?'→':'←';
+        const tag=text(summary,'div','','exchange');
+        const key=text(tag,'span',dir+' '+other.name);
+        key.style.color=other.color;
+        text(tag,'span',e.kind);
+      }
+    }else text(tip,'div','Projektstände · main','caption');
+    statuses(tip,pair,false);
+    tip.hidden=false;
+    (buttons[id] || lineButtons[id]).setAttribute('aria-describedby','tip');
+    placeTip();
+  }
 
   const steps=Object.fromEntries(Object.entries(Calculations.data).map(([id,d])=>[id,d.start]));
   function experiment(e){
@@ -48,33 +133,37 @@
   }
 
   function show(id) {
-    const p=byId[id], e=connections.find(edge=>edge.id===id);
+    const p=byId[id], e=edges[id];
     if(!p && !e)return;
     const newDialog=!dialog.open;
-    dialog.style.setProperty('--accent',p ? p.color : byId[e.a].color);
+    hideTip();
+    dialog.style.setProperty('--accent',p ? p.color : route(e).pair[0].color);
     if (p) {
-      details.innerHTML=image(p)+'<div class="tag">'+p.category+'</div><h2 id="detailTitle">'+p.name+'</h2><p>'+p.intro+
-        '</p><div class="links">'+(p.site?ext(p.site,'Website'):'')+ext(p.repo,'GitHub')+(p.url?ext(p.url,p.action):'')+
+      details.innerHTML=image(p)+'<div class="tag">'+p.category+'</div><h2 id="detailTitle">'+p.name+'</h2>'+
+        '<div class="brief">'+p.brief+'</div><p>'+p.intro+'</p><div class="versions"></div><div class="links">'+(p.site?ext(p.site,'Website'):'')+ext(p.repo,'GitHub')+(p.url?ext(p.url,p.action):'')+
         '</div><h3>Verbunden mit</h3>'+neighborsOf(p);
     } else {
-      const pair=[byId[e.a],byId[e.b]];
-      details.innerHTML='<div class="pair">'+pair.map(n=>action(n.id,dot(n)+n.name)).join('↔')+'</div>'+
-        '<h2 id="detailTitle">'+e.title+'</h2><p>'+e.description+'</p><div class="links">'+ext(e.source,'Beleg auf GitHub')+'</div>';
+      const {pair,symbol}=route(e);
+      details.innerHTML='<div class="pair">'+pair.map(n=>action(n.id,dot(n)+n.name)).join(symbol)+'</div>'+
+        '<div class="tag">'+e.kind+'</div><h2 id="detailTitle">'+e.title+'</h2><div class="brief">'+e.payload+'</div>'+
+        '<p>'+e.description+'</p><div class="versions"></div><div class="links">'+ext(e.source,'Beleg auf GitHub')+'</div>';
     }
+    const versions=details.querySelector('.versions');
+    text(versions,'div',p?'Letzter Commit':'Letzte Commits auf main · je Projekt','caption');
+    statuses(versions,p ? [p] : route(e).pair,true);
     if(id==='vera'){
       const model=document.createElement('p');
       model.className='waveInfo';
       model.innerHTML='Auf dem Ring laufen drei Wellen mit 2, 3 und 5 Wellenbergen. Bewege den Zeiger über Vera. Der Impuls breitet sich über 144 Punkte aus. '+ext('https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/src/lib/iris-wave.mjs','Wellenformel');
       details.insertBefore(model,details.querySelector('h3'));
     }
-    if(e) details.insertBefore(experiment(e),details.querySelector('.links'));
+    if(e) details.insertBefore(experiment(e),versions);
     dialog.classList.toggle('calculation',Boolean(e));
     if (newDialog)dialog.showModal();
     if (location.hash!=='#'+id) history.pushState(null,'','#'+id);
     dialog.scrollTop=0;
     $('dismiss').focus({preventScroll:true});
     highlight(id);
-    tip.hidden=true;
     repaint();
   }
   details.onclick=event=>{
@@ -130,14 +219,15 @@
   for(const e of connections){
     const button=document.createElement('button');
     button.dataset.id=e.id;
-    button.setAttribute('aria-label',name(e)+' · '+e.title);
+    const {name,direction}=route(e);
+    button.setAttribute('aria-label',name+' · '+e.title);
     lineButtons[e.id]=button;
     $('lines').append(button);
-    // Each filament follows a variation of the central cubic. Brighter
-    // particles run in both directions. They do not represent site traffic.
+    // Movement shows the direction of a documented reference. Shared
+    // comparisons use both directions. Neither represents current traffic.
     tracks[e.id]=Array.from({length:42},(_,i)=>({
       spread:(rand()-.5)*.11, twist:(rand()-.5)*.28,
-      phase:rand(), speed:(.048+rand()*.054)*(i%2===0?1:-1),
+      phase:rand(), speed:(.048+rand()*.054)*(direction || (i%2===0?1:-1)),
       width:.28+rand()*.68, alpha:rand()*.14+.026,
       grains:Array.from({length:9},()=>[rand(),rand()*1.34+.42,rand()*.65+.16])
     }));
@@ -151,14 +241,7 @@
       buttons[p.id].classList.toggle('dim',!!id&&!active.some(e=>e.a===p.id||e.b===p.id));
       buttons[p.id].classList.toggle('active',p.id===id||(id.includes('-')&&active.some(e=>e.a===p.id||e.b===p.id)));
     }
-    const edge=connections.find(e=>e.id===id);
-    tip.hidden=mathEnabled || !edge || dialog.open || dragging;
-    if(!tip.hidden){
-      const mid=onCurve(curve(edge,view),.5);
-      tip.textContent=name(edge);
-      tip.style.left=Math.max(86,Math.min(width-86,mid.x))+'px';
-      tip.style.top=Math.max(40,mid.y-18)+'px';
-    }
+    preview(id);
     if(!playing)paint();
   }
   function canvasSize(canvas,w,h){
@@ -205,7 +288,7 @@
     }
     $('less').disabled=zoom<=.65;
     $('more').disabled=zoom>=2.4;
-    tip.hidden=true;
+    placeTip();
     paint();
   }
   function stroke(path) {
@@ -213,6 +296,20 @@
     ctx.beginPath();ctx.moveTo(a.x,a.y);
     ctx.bezierCurveTo(b.x,b.y,c.x,c.y,d.x,d.y);
     ctx.stroke();
+  }
+  function directionMark(e,spine) {
+    const m=onCurve(spine,.5), next=onCurve(spine,.51);
+    const direction=directions[e.id];
+    ctx.save();
+    ctx.translate(m.x,m.y);
+    ctx.rotate(Math.atan2(next.y-m.y,next.x-m.x)+(direction<0 ? Math.PI : 0));
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.94;
+    ctx.strokeStyle='#e7f2ff';ctx.lineWidth=1.8;ctx.lineJoin='round';
+    ctx.shadowColor='#080c15';ctx.shadowBlur=4;
+    ctx.beginPath();ctx.moveTo(-7,0);ctx.lineTo(7,0);
+    ctx.moveTo(2,-5);ctx.lineTo(7,0);ctx.lineTo(2,5);
+    if(!direction){ctx.moveTo(-2,-5);ctx.lineTo(-7,0);ctx.lineTo(-2,5);}
+    ctx.stroke();ctx.restore();
   }
   const packets=Object.fromEntries(connections.map(e=>[e.id,Calculations.evaluate(e.id).code]));
   // Carry actual fragments of the local expressions along the tangent of
@@ -222,7 +319,7 @@
     const u=cycle%1, tokens=packets[id];
     const label=tokens[Math.floor(cycle)%tokens.length];
     const strength=Math.sin(Math.PI*u);
-    const s=a+(b-a)*(.1+.8*u);
+    const s=a+(b-a)*(.1+.8*(directions[id]<0?1-u:u));
     const p=onCurve(line,s), q=onCurve(line,s+.002);
     const sign=p.x>q.x?-1:1;
     const step=sign*6.2/dist;
@@ -285,6 +382,7 @@
         Art.star(ctx,pos.x,pos.y,(i%3===0?2.45:1.36)*Math.sqrt(zoom)*(compact?.74:1),color,.92);
       }
     });
+    if(active && (!mathEnabled || order[traceIndex]!==e.id))directionMark(e,spine);
     ctx.globalAlpha=1;
     if(mathEnabled && !compactReadout && order[traceIndex]!==e.id && dist*(t1-t0)>95)
       stream(spine,e.id,t0,t1,dist,opacity);
@@ -353,7 +451,7 @@
       readKey=key;
       sample=Calculations.evaluate(idx,steps[idx]);
       packets[idx]=sample.code;
-      $('pairName').textContent=name(e);
+      $('pairName').textContent=route(e).name;
       $('readingName').textContent=Calculations.data[idx].name;
       $('equation').textContent=sample.formula;
       reading.classList.toggle('fixed',overlay);
@@ -363,13 +461,16 @@
       reading.style.top=(overlay?(compactReadout?(height+stage.clientHeight)/2:height-39):y)+'px';
       reading.title='Rechnung öffnen';
       labelWidth=reading.offsetWidth;
+      placeTip();
     }
     const period=selected?(time%duration)/duration:traceTime/duration;
     const u=period;
     const phase=Math.min(1,u*1.38);
     const a=line[0], b=line[3], span=Math.hypot(b.x-a.x,b.y-a.y);
     const from=Math.min(.4,a.r/span*.93),to=1-Math.min(.4,b.r/span*.93);
-    const t=from+(to-from)*phase;
+    const reverse=directions[idx]<0;
+    const pointAt=fraction=>from+(to-from)*(reverse?1-fraction:fraction);
+    const t=pointAt(phase);
     ctx.save();
     ctx.globalCompositeOperation='source-over';
     // Subtle PCB-like leader to the selected measurement.
@@ -398,19 +499,20 @@
       const len=(k%5===0?6:2.6)/Math.max(.0001,Math.hypot(q.x-p.x,q.y-p.y));
       const nx=(q.y-p.y)*len, ny=(p.x-q.x)*len;
       ctx.lineWidth=.78;
-      ctx.strokeStyle=s<t?'#ffb57eeb':'#d7eaff93';
+      ctx.strokeStyle=(reverse?s>t:s<t)?'#ffb57eeb':'#d7eaff93';
       ctx.beginPath();ctx.moveTo(p.x-nx,p.y-ny);ctx.lineTo(p.x+nx,p.y+ny);ctx.stroke();
     }
     const tipPoint=onCurve(line,t);
     ctx.strokeStyle=warm;ctx.lineWidth=.9;
     ctx.beginPath();ctx.arc(mid.x,mid.y,6,0,Math.PI*2);ctx.stroke();
-    const head=onCurve(line,Math.max(from,t-.09));
+    const trailPoint=length=>onCurve(line,reverse?Math.min(to,t+length):Math.max(from,t-length));
+    const head=trailPoint(.09);
     const trail=ctx.createLinearGradient(head.x,head.y,tipPoint.x+.01,tipPoint.y+.01);
     trail.addColorStop(0,'#ffb16e00');trail.addColorStop(1,'#ffb16eff');
     ctx.strokeStyle=trail;ctx.lineWidth=2;
     ctx.beginPath();
     for(let k=0;k<=20;k++){
-      const p=onCurve(line,Math.max(from,t-(20-k)*.0045));
+      const p=trailPoint((20-k)*.0045);
       ctx.lineTo(p.x,p.y);
     }
     ctx.stroke();
@@ -418,7 +520,7 @@
     // One meaningful token travels with the active computation.
     if(!compactReadout&&span>260){
       const token=sample.code[Math.min(2,Math.floor(phase*3))];
-      const s=from+(to-from)*(.22+.53*phase);
+      const s=pointAt(.22+.53*phase);
       const p=onCurve(line,s);
       const q=onCurve(line,s+.005);
       const m=28/Math.max(.1,Math.hypot(q.x-p.x,q.y-p.y));
@@ -580,6 +682,9 @@
   stage.addEventListener('click',event=>{
     const id=event.target.closest('[data-id]')?.dataset.id;
     if(event.detail===0&&id&&!dialog.open)show(id);
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && !dialog.open && !tip.hidden)highlight('');
   });
   stage.addEventListener('focusin',event=>{
     const id=event.target.dataset.id;

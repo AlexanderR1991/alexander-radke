@@ -64,20 +64,17 @@ const Space = (() => {
 
   // Keep the text upright and avoid collisions. Prefer below the body,
   // then its other sides. At a conjunction, the nearer object has priority.
-  function labels(view,w,h,compact,reserve=false) {
+  function labels(view,w,h,compact) {
     const result={},all=Object.entries(view.points).sort((a,b)=>b[1].z-a[1].z);
     const scale=compact?.85:min(1.3,max(1,w/1320));
     const sizes={singularity:80,vera:48,iris:64,november:56,giza:46,venus:67,terra:57};
     for(const [id,p] of all){
-      const rx=scale*sizes[id],ry=compact?12:scale*22, gap=min(13,4+p.r*.075)+(id==='vera'?p.r*(view.tall?.219:.29):0);
+      const rx=scale*sizes[id],ry=compact?12:scale*22, gap=min(13,4+p.r*.075);
       let best=Infinity,choice;
       for(const [i,t] of [0,PI,PI/2,-PI/2,PI/4,-PI/4,3*PI/4,-3*PI/4].entries()){
-        const offset=id==='venus'&&!view.tall&&i===0?-min(20,.235*p.r):0;
-        const x=max(rx+2,min(w-rx-2,p.x+offset+(p.r+gap+rx)*sin(t)));
+        const x=max(rx+2,min(w-rx-2,p.x+(p.r+gap+rx)*sin(t)));
         const y=max(ry+3,min(h-ry-3,p.y+(p.r+gap+ry)*cos(t)));
         let cost=i*3;
-        // Keep the fixed calculation readable when the camera is turning.
-        if(reserve&&abs(x-w/2)<rx+195&&y+ry>h-68)cost+=450;
         for(const [,q] of all){
           const d=hypot(max(0,abs(x-q.x)-rx),max(0,abs(y-q.y)-ry));
           cost+=max(0,q.r-d)*2;

@@ -116,6 +116,19 @@ class WaveRing {
     }
     c.globalAlpha=1;
     c.globalCompositeOperation='lighter';
+    // Tick marks sample the same field used to draw the filaments.
+    for(let i=0;i<count;i++){
+      const r=296+field.offset[i]*.72;
+      c.strokeStyle=i%12===0?'#ddf5ffb3':'#94cdff50';
+      c.lineWidth=i%12===0?2:1.1;
+      const d=i%12===0?11:4;
+      c.beginPath();c.moveTo(r*x[i],r*y[i]);c.lineTo((r+d)*x[i],(r+d)*y[i]);c.stroke();
+      if(i%2===0) {
+        const p=1.09*samples[i];
+        c.fillStyle=i%6===0?'#dcf7ffcc':'#6aaaff90';
+        c.fillRect(p*x[i]-1.8,p*y[i]-1.8,3.6,3.6);
+      }
+    }
     // The opening and spark reproduce the geometry of Vera's mark.
     const tip=-Math.PI*.25+.045*sin(t*1.65), inner=67+1.5*sin(t*1.65);
     c.beginPath();c.arc(0,0,inner,tip+.13,tip+tau-.13);
@@ -127,26 +140,6 @@ class WaveRing {
     c.globalCompositeOperation='source-over';c.fillStyle='#ff995b';
     c.beginPath();c.arc(mx,my,6.6,0,tau);c.fill();
   }
-  // One revolution in twelve seconds. At angle 0 the middle strand
-  // has exactly this radius in model units, independent of the camera.
-  function probe(time){
-    const degrees=(120+30*time)%360;
-    const phase=degrees*turn/360;
-    return {phase,degrees,radius:180+42*cos(phase)};
-  }
-
-  // Moving envelope of a three-lobed polar curve. Parameter u fans out
-  // the strands in phase and depth. Anchor the probe when a wave passes.
-  function strand(a,u,phase,offset=0,out={}){
-    const b=3*a-phase;
-    const f=b+u*(.65+.26*sin(phase));
-    const fold=cos(2.83*u);
-    const lateral=20*sin(2.83*u)*sin(f+phase);
-    const displacement=offset*sin(a*.5)**2;
-    out.r=180+42*fold*cos(f)+lateral+9*u*sin(2*a+phase)+displacement;
-    out.z=45*sin(3*a+phase+.9*u)*u+23*sin(2*a)*cos(phase)+.35*displacement;
-    return out;
-  }
-  return {draw,field,contour,count,WaveRing,probe,strand};
+  return {draw,field,contour,count,WaveRing};
 })();
 if(typeof module!=='undefined')module.exports=VeraWave;

@@ -83,7 +83,7 @@
   function placeTip() {
     if(tip.hidden || !view || !selected)return;
     const anchor=view.points[selected] || {...onCurve(curve(edges[selected],view),.5),r:0};
-    const reserved=(!mathEnabled||reading.hidden||compactReadout) ? null : {
+    const reserved=(!mathEnabled||reading.hidden||compactReadout||universe) ? null : {
       x:reading.offsetLeft,y:reading.offsetTop,w:reading.offsetWidth+20,h:reading.offsetHeight+20
     };
     tip.style.maxHeight=Math.max(0,height-12)+'px';
@@ -194,15 +194,7 @@
     if(id==='vera'){
       const model=document.createElement('p');
       model.className='waveInfo';
-      model.innerHTML='Der orange Punkt misst Veras Welle in Modelleinheiten. In zwölf Sekunden durchläuft die Phase φ eine volle Periode. Der Radius r = 180 + 42 cos(φ) schwankt zwischen 138 und 222. Die Kurve unten folgt demselben Punkt. Bewege den Zeiger über Vera, um einen Impuls durch 144 Punkte zu schicken. In 2D überlagern sich Wellen mit 2, 3 und 5 Wellenbergen. '+ext('https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/src/lib/iris-wave.mjs','Wellenformel');
-      details.insertBefore(model,details.querySelector('h3'));
-    }
-    if(id==='giza'||id==='terra'){
-      const model=document.createElement('p');
-      model.className='waveInfo';
-      model.textContent=id==='giza'
-        ?'Die Höhe h markiert den bewegten Schnitt durch ein Pyramidenmodell mit 146,6 m Ausgangshöhe. Sie veranschaulicht die Geometrie.'
-        :'Die bewegte Oberfläche zeigt ein künstlich erzeugtes Relief. Die Geländedaten findest du im Projekt.';
+      model.innerHTML='Im 3D-Netz umkreist eine stilisierte Lichtscheibe Veras schwarzen Kern. Auf ihrem äußeren Ring laufen drei Wellen mit 2, 3 und 5 Wellenbergen. Bewege den Zeiger über Vera. Der Impuls breitet sich über 144 Punkte aus. '+ext('https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/src/lib/iris-wave.mjs','Wellenformel');
       details.insertBefore(model,details.querySelector('h3'));
     }
     if(e?.relation==='observations'){
@@ -312,7 +304,7 @@
     width=stage.clientWidth;height=stage.clientHeight;
     compactReadout=width<1050||height<520||width/height<1.32;
     stage.classList.toggle('compact',compactReadout);
-    if(compactReadout && mathEnabled)height-=height<365?38:58;
+    if((compactReadout || universe) && mathEnabled)height-=height<365?38:58;
     if(!width||height<1)return;
     dpr=Math.min(devicePixelRatio||1,2);
     const key=[innerWidth,innerHeight,dpr,universe].join(',');
@@ -338,7 +330,7 @@
     const clamp=(a,b)=>Math.max(-b,Math.min(b,a));
     dx=clamp(x,width*(zoom-.5)/2);
     dy=clamp(y,height*(zoom-.5)/2);
-    readKey='';
+    if(!universe)readKey='';
     // Apply every wheel/pinch delta, but project at most once per frame.
     if(queue){
       if(!pendingFrame)pendingFrame=requestAnimationFrame(positionNow);
@@ -360,7 +352,7 @@
     const previous=view?.labels;
     view=universe?Space.camera(world,yaw,pitch,zoom,dx,dy):{tall:model.tall,points:{}};
     const labels=universe&&Space.labels(view,width,height,
-      innerHeight<=600||(innerHeight<=715&&width<=740),mathEnabled&&!compactReadout&&!freeSpace());
+      innerHeight<=600||(innerHeight<=715&&width<=740));
     if(universe){
       view.labels=labels;
       view.disk=Horizon.frame(yaw,pitch,world.points.vera,world.focal);
@@ -457,7 +449,6 @@
       ctx.setLineDash([3,5]);stroke(spine);ctx.restore();
       return;
     }
-    const traced=universe&&mathEnabled&&order[traceIndex]===e.id&&(!selected||active);
     const gradient=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
     // Leave a clear center for each of the seven sculptures.
     const dist=Math.max(.001,Math.hypot(a.x-b.x,a.y-b.y));
@@ -465,8 +456,8 @@
     if(universe){
       // A foreshortened curve can double back over its own endpoint.
       // Let each sculpture mask its centre in screen space instead.
-      gradient.addColorStop(.15,traced?'#ffba61':ca);
-      gradient.addColorStop(.85,traced?'#ff9927':cb);
+      gradient.addColorStop(.15,ca);
+      gradient.addColorStop(.85,cb);
     }else{
       gradient.addColorStop(t0*.63,Art.rgba(ca,0));
       gradient.addColorStop(t0*1.14,ca);
@@ -474,20 +465,19 @@
       gradient.addColorStop(1-(1-t1)*.63,Art.rgba(cb,0));
     }
     ctx.strokeStyle=gradient;
-    ctx.lineWidth=active?2:traced?1.5:universe?.88:1.04;
-    ctx.globalAlpha=Math.min(1,(traced?.94:universe?.47:.6)*opacity);
+    ctx.lineWidth=active?2:1.04;ctx.globalAlpha=.6*opacity;
     stroke(spine);
-    ctx.lineWidth=(traced?7:8)*zoom;ctx.globalAlpha=(traced?.082:.034)*opacity;
+    ctx.lineWidth=8*zoom;ctx.globalAlpha=.034*opacity;
     stroke(spine);
     const paths=tracks[e.id];
     const compact=dist<280;
-    const spread=universe?(view.tall?.25:.45):view.tall?.77:1;
+    const spread=view.tall?.77:universe?1.12:1;
     paths.forEach((f,i)=>{
-      if(universe ? i>(compact?4:8) : compact&&i>25)return;
-      const s=f.spread*spread+(universe?.003:.014)*Math.sin(time*.47+f.phase*6.28);
-      const line=curve(e,view,s,f.twist*spread+(universe?.012:.05)*Math.sin(time*.6+i*.49));
+      if(compact && i>25)return;
+      const s=f.spread*spread+.014*Math.sin(time*.47+f.phase*6.28);
+      const line=curve(e,view,s,f.twist*spread+.05*Math.sin(time*.6+i*.49));
       ctx.lineWidth=f.width*Math.sqrt(zoom);
-      ctx.globalAlpha=Math.min(1,f.alpha*opacity*(universe?1.5:1));
+      ctx.globalAlpha=f.alpha*opacity;
       stroke(line);
       ctx.fillStyle=gradient;
       for(const [t,r,intensity] of f.grains) {
@@ -495,10 +485,10 @@
         ctx.globalAlpha=Math.min(1,opacity*intensity);
         ctx.fillRect(pos.x,pos.y,r,r);
       }
-      if(i<(universe?(traced?1:compact?2:4):compact?5:10)) {
+      if(i<(compact?5:10)) {
         const u=(f.phase+time*f.speed%1+1)%1;
         const t=t0+(t1-t0)*u;
-        const color=traced?'#ffb44c':t<.5?ca:cb;
+        const color=t<.5?ca:cb;
         const pos=onCurve(i===0?spine:line,t);
         ctx.globalAlpha=Math.min(1,opacity*Math.sin(u*Math.PI));
         Art.star(ctx,pos.x,pos.y,(i%3===0?2.45:1.36)*Math.sqrt(zoom)*(compact?.74:1),color,.92);
@@ -506,18 +496,13 @@
     });
     if(active && (!mathEnabled || order[traceIndex]!==e.id))directionMark(e,spine);
     ctx.globalAlpha=1;
-    if(!universe && mathEnabled && !compactReadout && order[traceIndex]!==e.id && dist*(t1-t0)>95)
+    if(mathEnabled && !compactReadout && order[traceIndex]!==e.id && dist*(t1-t0)>95)
       stream(spine,e.id,t0,t1,dist,opacity);
   }
   // One moving readout. Its marker, the hit area and each lit path all
   // follow the same cubic. Never infer numbers from animation progress.
   const reading=$('reading'), duration=8;
-  const gauge=Instrument.gauge($('probe'));
-  let readBox;
-  const order=['venus-giza','iris-giza','vera-november','vera-giza','venus-terra','giza-terra','vera-iris','vera-venus'];
-  function freeSpace(){
-    return !compactReadout&&!orbit&&zoom===1&&dx===0&&dy===0&&Math.abs(yaw)<.19&&Math.abs(pitch)<.15;
-  }
+  const order=['vera-giza','venus-giza','venus-terra','giza-terra','iris-giza','vera-iris','vera-november','vera-venus'];
   const slots={
     'vera-iris':[.15,.455], 'vera-november':[.402,.125],
     'vera-venus':[.477,.123], 'vera-giza':[.388,.724],
@@ -571,8 +556,7 @@
     const line=curve(e,view), mid=onCurve(line,.5);
     const inPlace=zoom===1 && dx===0 && dy===0;
     reading.hidden=false;
-    const free=universe&&freeSpace();
-    const overlay=compactReadout||!inPlace||(universe&&!free);
+    const overlay=universe||compactReadout||!inPlace;
     const key=[idx,steps[idx],overlay,Math.floor(Date.now()/86400000)].join('|');
     if(readKey!==key){
       readingId=idx;
@@ -581,31 +565,19 @@
       packets[idx]=sample.code;
       $('pairName').textContent=route(e).name;
       $('readingName').textContent=Calculations.data[idx].name;
+      $('equation').textContent=sample.formula;
       reading.classList.toggle('fixed',overlay);
       reading.classList.toggle('tiny',height<330);
-      readBox=null;
-      if(free){
-        $('equation').textContent=sample.expression;
-        text($('equation'),'b',(sample.approx?'≈ ':'= ')+sample.result);
-        const near=idx==='venus-giza'?{x:mid.x-102,y:mid.y+59}:
-          idx==='iris-giza'?{x:mid.x,y:mid.y-60}:mid;
-        readBox=Instrument.placement(view,width,height,near,reading.offsetWidth/2,reading.offsetHeight/2,samples);
-      }
-      const fixed=overlay||(free&&!readBox);
-      reading.classList.toggle('fixed',fixed);
-      reading.classList.toggle('floating',universe&&fixed&&!compactReadout);
-      if(!readBox)$('equation').textContent=sample.formula;
-      const [x,y]=fixed?[width/2,compactReadout?(height+stage.clientHeight)/2:height-35]:
-        readBox?[readBox.x,readBox.y]:callout(idx);
-      reading.style.left=x+'px';
-      reading.style.top=y+'px';
+      const [x,y]=overlay?[0,0]:callout(idx);
+      reading.style.left=(overlay?width/2:x)+'px';
+      reading.style.top=(overlay?(universe||compactReadout?(height+stage.clientHeight)/2:height-39):y)+'px';
       reading.title='Rechnung öffnen';
       labelWidth=reading.offsetWidth;
       placeTip();
     }
     const period=selected?(time%duration)/duration:traceTime/duration;
     const u=period;
-    const phase=universe?.5-.5*Math.cos(Math.PI*u):Math.min(1,u*1.38);
+    const phase=Math.min(1,u*1.38);
     const a=line[0], b=line[3], span=Math.max(.001,Math.hypot(b.x-a.x,b.y-a.y));
     const from=Math.min(.4,a.r/span*.93),to=1-Math.min(.4,b.r/span*.93);
     const reverse=directions[idx]<0;
@@ -614,8 +586,8 @@
     ctx.save();
     ctx.globalCompositeOperation='source-over';
     // Subtle PCB-like leader to the selected measurement.
-    const warm=universe?'#ffab38':'#ffaf7a';
-    if(!overlay&&!universe){
+    const warm='#ffaf7a';
+    if(!overlay){
       const x=parseFloat(reading.style.left),y=parseFloat(reading.style.top);
       const sign=Math.sign(mid.x-x)||1;
       const end=x+sign*Math.min(64,Math.abs(mid.x-x)*.5);
@@ -631,9 +603,9 @@
       ctx.fillStyle=warm;
       ctx.fillRect(anchorX-2,anchorY-2,4,4);
     }
-    // The 2D map uses a graduated baseline. The 3D view only needs the pulse.
+    // A graduated baseline and an amber wave front following its curvature.
     const count=Math.max(9,Math.min(38,Math.round((to-from)*span/7)));
-    if(!universe)for(let k=0;k<=count;k++){
+    for(let k=0;k<=count;k++){
       const s=from+(to-from)*k/count;
       const p=onCurve(line,s), q=onCurve(line,s+.002);
       const len=(k%5===0?6:2.6)/Math.max(.0001,Math.hypot(q.x-p.x,q.y-p.y));
@@ -644,8 +616,7 @@
     }
     const tipPoint=onCurve(line,t);
     ctx.strokeStyle=warm;ctx.lineWidth=.9;
-    const pin=universe?tipPoint:mid;
-    ctx.beginPath();ctx.arc(pin.x,pin.y,universe?8:6,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.arc(mid.x,mid.y,6,0,Math.PI*2);ctx.stroke();
     const trailPoint=length=>onCurve(line,reverse?Math.min(to,t+length):Math.max(from,t-length));
     const head=trailPoint(.09);
     const trail=ctx.createLinearGradient(head.x,head.y,tipPoint.x+.01,tipPoint.y+.01);
@@ -659,7 +630,7 @@
     ctx.stroke();
     Art.star(ctx,tipPoint.x,tipPoint.y,3.8,warm,1);
     // One meaningful token travels with the active computation.
-    if(!universe&&!compactReadout&&span>260){
+    if(!compactReadout&&span>260){
       const token=sample.code[Math.min(2,Math.floor(phase*3))];
       const s=pointAt(.22+.53*phase);
       const p=onCurve(line,s);
@@ -680,16 +651,11 @@
     if(list||!view)return;
     ctx.clearRect(0,0,width,height);
     ctx.globalCompositeOperation='lighter';
+    if(universe)Horizon.dial(ctx,view,width,height,!!selected);
     for(const edge of connections)drawEdge(edge);
     drawTrace();
     if(universe){
-      const signal=VeraWave.probe(time);
-      const markers=Universe.draw(ctx,view,time,buttons,width,height,signal);
-      if(mathEnabled){
-        gauge(signal);
-        if(!selected&&!dragging&&!dialog.open)
-          Instrument.markers(ctx,view,width,height,markers,reading.hidden?null:readBox,signal,freeSpace());
-      }
+      Universe.draw(ctx,view,time,buttons,width,height);
       return;
     }
     VeraWave.draw(sprites.vera,time);
@@ -711,15 +677,15 @@
   function tick(now) {
     const elapsed=now-last;
     if(elapsed>=31&&!pendingFrame){
-      const dt=Math.min(1,elapsed*.001);
+      const dt=Math.min(.25,elapsed*.001);
       time+=dt;
       VeraWave.field.advance(dt);
       if(universe && !selected && !readingFocus && !drag && (drift||orbit)){
         if(orbit) yaw=Space.pose(yaw+dt*.16,pitch).yaw;
         else {
           driftTime+=dt;
-          yaw=.05*Math.sin(driftTime*.205);
-          pitch=.026*Math.sin(driftTime*.267);
+          yaw=.135*Math.sin(driftTime*.205);
+          pitch=.065*Math.sin(driftTime*.267);
         }
         project();
       }
@@ -788,7 +754,6 @@
     stage.classList.add('moved');
     autoRotate(!orbit);
     if(orbit&&!playing)setMotion(true);
-    position(zoom,dx,dy);
   };
   $('mathMode').onclick=()=>{
     mathEnabled=!mathEnabled;

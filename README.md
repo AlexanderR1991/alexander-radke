@@ -6,7 +6,9 @@ Wie kommen die drei Pyramiden von Gizeh in einen Radarvergleich auf der Venus? [
 
 ## Das Netz lesen
 
-Wähle eine Form, um zum Projekt zu gelangen. Eine Linie öffnet den gemeinsamen Gedanken und seinen Beleg. Die leuchtenden Punkte bewegen sich in beide Richtungen. Sie dienen der Orientierung und zeigen weder aktuellen Datenaustausch noch Commit-Aktivität. Größe, Abstand und Farbe sind gestalterische Entscheidungen.
+Fahre mit der Maus über eine Form oder wähle sie mit Tab. Die Vorschau zeigt die Aufgabe des Projekts und den letzten öffentlichen Commit auf `main`. Bei einer Linie siehst du, wie die Projekte zusammenhängen. Klick, Antippen oder Enter öffnet die Details mit Links zu den Commits und zum jeweiligen Beleg. Escape schließt die Vorschau oder die Details.
+
+Eine Pfeilspitze **→** zeigt, woher die Messwerte, die Methode oder die Referenz stammen und wo sie verwendet werden. Bei einem Direktlink folgt der Pfeil dem Weg des Besuchers. **↔** steht für einen gemeinsamen Vergleich oder eine Diskussion. Die Lichtpunkte folgen dieser Lesart. Die Bewegung ist eine Illustration. Der Zeitpunkt eines Commits bezieht sich auf das gesamte Projekt und sagt nichts über einen Datenaustausch aus.
 
 | Projekt | Thema | Direkte Nachbarn |
 | --- | --- | --- |
@@ -17,7 +19,26 @@ Wähle eine Form, um zum Projekt zu gelangen. Eine Linie öffnet den gemeinsamen
 | [GIZA](https://github.com/AlexanderR1991/GIZA) | Archäologie | Vera, IRIS, VENUS, TERRA |
 | [TERRA](https://github.com/AlexanderR1991/TERRA) | Geländeanalyse | GIZA, VENUS |
 
-Die Liste zeigt dieselben Projekte ohne Animation. Das Netz lässt sich mit der Maus oder einem Finger verschieben. Über die Tasten für Zoom und Gesamtansicht passt du den Ausschnitt an. Mit Tab und Enter erreichst du alle Projekte und Verbindungen. Escape schließt die Detailansicht. Die Adresse im Browser verlinkt direkt auf das geöffnete Detail.
+Die Liste zeigt dieselben Projekte ohne Animation. Ziehe das Netz mit der Maus oder einem Finger. Über die Tasten für Zoom und Gesamtansicht passt du den Ausschnitt an. Die Adresse im Browser verlinkt direkt auf das geöffnete Detail.
+
+## Acht Verbindungen
+
+| Richtung | Was beide Projekte verbindet |
+| --- | --- |
+| [GIZA → Vera](https://alexanderr1991.github.io/alexander-radke/#vera-giza) | Dachbalken der Königskammer als JSON-Messreihe |
+| [VENUS → Vera](https://alexanderr1991.github.io/alexander-radke/#vera-venus) | Radardaten für neun Abbildungen |
+| [Vera → IRIS](https://alexanderr1991.github.io/alexander-radke/#vera-iris) | Quellenprobe für Vera Weltnews |
+| [IRIS → GIZA](https://alexanderr1991.github.io/alexander-radke/#iris-giza) | Direktlink vom Kartenpunkt zum Plateau |
+| [GIZA → VENUS](https://alexanderr1991.github.io/alexander-radke/#venus-giza) | Die Lage der Pyramiden als Referenz für Radarbilder |
+| [Vera ↔ November](https://alexanderr1991.github.io/alexander-radke/#vera-november) | Zwei Sichtweisen auf eine Einsatzentscheidung |
+| [VENUS ↔ TERRA](https://alexanderr1991.github.io/alexander-radke/#venus-terra) | Derselbe Ausschnitt eines Höhenmodells in vier Rasterweiten |
+| [GIZA ↔ TERRA](https://alexanderr1991.github.io/alexander-radke/#giza-terra) | Die Cheopspyramide mit veränderter Resthöhe |
+
+## Woher kommt der Stand?
+
+Die erste Vorschau oder Detailansicht eines Projekts ruft den öffentlichen GitHub-Endpunkt `https://api.github.com/repos/AlexanderR1991/{Projekt}/commits/main` auf. Die Abfrage sendet weder Anmeldedaten noch die Seitenadresse. GitHub erhält dabei die üblichen Verbindungsdaten. Verwendet werden nur die Commit-ID und das Datum des Commits in der Zeitzone Europe/Berlin. Ein Klick in der Detailansicht öffnet genau diesen Stand auf GitHub.
+
+Der Browser merkt sich die Antwort bis zum Neuladen, auch wenn sie fehlschlägt. Bei fehlender Verbindung oder ausgeschöpftem GitHub-Kontingent bleibt ein Link zur Historie. Die Geometrie, die Projekttexte und die Verbindungen funktionieren auch offline.
 
 ## Mathematik auf den Lichtbahnen
 
@@ -44,14 +65,14 @@ Jede Verbindung folgt einer kubischen Bézierkurve. Leicht versetzte Kontrollpun
 
 ## Lokal prüfen und ergänzen
 
-Öffne `index.html` direkt im Browser oder starte einen statischen Server im Ordner. Es gibt keinen Build-Schritt. Alle Ressourcen liegen lokal. Der Browser fragt keine GitHub-API ab.
+Öffne `index.html` direkt im Browser oder starte einen statischen Server im Ordner. Es gibt keinen Build-Schritt. Schriften und Zeichenroutinen liegen lokal. Nur die Projektstände benötigen einen Abruf.
 
 ```sh
 node --test graph.test.cjs
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Die Auswahl ist redaktionell gepflegt. Neue öffentliche Projekte in `graph.js` mit zwei Positionen für Quer- und Hochformat ergänzen. In `art.js` die Form zeichnen und registrieren. Zu jeder neuen Verbindung eine Berechnung in `math.js`, die passende Zeichnung in `figures.js` sowie Reihenfolge und Platz der Anzeige in `app.js` ergänzen. Für jede Verbindung beide Projekt-IDs, eine kurze Erklärung und den Beleg angeben. Anschließend die Übersicht oben, die Seitendaten und die Tests aktualisieren. Geplante Verknüpfungen erst aufnehmen, sobald sie tatsächlich bestehen.
+Die Auswahl ist redaktionell gepflegt. Neue öffentliche Projekte in `graph.js` mit zwei Positionen für Quer- und Hochformat ergänzen. In `art.js` die Form zeichnen und registrieren. Zu jeder neuen Verbindung eine Berechnung in `math.js`, die passende Zeichnung in `figures.js` sowie Reihenfolge und Platz der Anzeige in `app.js` ergänzen. Für jede Verbindung beide Projekt-IDs, die Herkunft `from` (bei Vergleichen `null`), die Art `kind`, den Gegenstand `payload`, eine kurze Erklärung und den Beleg angeben. Anschließend die Übersicht oben, die Seitendaten und die Tests aktualisieren. Geplante Verknüpfungen erst aufnehmen, sobald sie tatsächlich bestehen.
 
 GitHub Pages liefert `main` aus dem Stammverzeichnis aus. Die mitgelieferten Schriften DM Sans stehen unter der [SIL Open Font License](fonts/OFL.txt).
 

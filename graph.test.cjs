@@ -58,7 +58,7 @@ test('Buildless, local assets and DOM bindings are present',()=>{
   const app=fs.readFileSync(__dirname+'/app.js','utf8');
   for(const [,id] of app.matchAll(/\$\('([^']+)'\)/g))assert.ok(html.includes('id="'+id+'"'),id);
   for(const [,file] of html.matchAll(/(?:src|href)="([^"#]+)"/g)){
-    if(!file.startsWith('https://'))assert.ok(fs.existsSync(__dirname+'/'+file),file);
+    if(!file.startsWith('https://'))assert.ok(fs.existsSync(__dirname+'/'+file.split('?')[0]),file);
   }
   for(const name of ['dm-400.woff','dm-700.woff','OFL.txt'])assert.ok(fs.existsSync(__dirname+'/fonts/'+name));
 });
@@ -124,4 +124,89 @@ test('Vera uses 144 points and damped periodic waves independent of the display 
   assert.ok(peak>1 && a.offset[9]>0);
   a.advance(10);
   assert.ok(amplitude()<peak*.01);
+});
+
+const {route} = require('./graph.js');
+const {createReader,placement} = require('./status.js');
+
+test('Stable detail links, source direction and specific payload for each relation',()=>{
+  const flows = {
+    'vera-iris':'Vera → IRIS', 'vera-november':'Vera ↔ November', 'vera-venus':'VENUS → Vera',
+    'vera-giza':'GIZA → Vera', 'iris-giza':'IRIS → GIZA', 'venus-giza':'GIZA → VENUS',
+    'venus-terra':'VENUS ↔ TERRA', 'giza-terra':'GIZA ↔ TERRA'
+  };
+  assert.equal(connections.length,Object.keys(flows).length);
+  for(const e of connections){
+    const value=route(e);
+    assert.equal(value.name,flows[e.id]);
+    assert.ok(e.payload && e.kind);
+    assert.equal(value.direction,!e.from?0:e.from===e.a?1:-1);
+    if(e.from)assert.equal(value.pair[0].id,e.from);
+  }
+  for(const p of projects)assert.ok(p.brief && p.brief.length<80);
+  assert.match(connections.find(e=>e.id==='vera-iris').source,/IRIS\/blob\/main\/sources\/VERA\.md$/);
+});
+
+test('GitHub main revision is lazy and cached per project, including in-flight requests',async()=>{
+  const sha='a'.repeat(40), date='2026-01-01T22:43:00Z';
+  const calls=[];
+  const get=createReader(async(url,settings)=>{
+    calls.push(url);
+    assert.equal(settings.credentials,'omit');
+    assert.equal(settings.referrerPolicy,'no-referrer');
+    assert.ok(settings.signal instanceof AbortSignal);
+    return {ok:true,json:async()=>({sha,commit:{committer:{date},message:'Not for display'}})};
+  });
+  assert.equal(calls.length,0);
+  assert.equal(get('Vera'),get('Vera'));
+  assert.deepEqual(await get('Vera'),{sha,date});
+  await get('IRIS');
+  assert.deepEqual(calls,['Vera','IRIS'].map(p=>'https://api.github.com/repos/AlexanderR1991/'+p+'/commits/main'));
+});
+
+test('Unavailable, limited, malformed and unsafe GitHub results fall back without retry loops',async()=>{
+  for(const response of [
+    {ok:false,status:403}, {ok:false,status:429},
+    {ok:true,json:async()=>({sha:'<script>',commit:{committer:{date:'2026-01-01T00:00:00Z'}}})},
+    {ok:true,json:async()=>({sha:'c'.repeat(40),commit:{committer:{date:'bad'}}})},
+    {ok:true,json:async()=>{throw new SyntaxError('no JSON')}},null
+  ]){
+    let attempts=0;
+    const read=createReader(async()=>{
+      attempts++;
+      if(!response)throw Error('offline');
+      return response;
+    });
+    assert.equal(await read('GIZA'),null);
+    assert.equal(await read('GIZA'),null);
+    assert.equal(attempts,1);
+  }
+});
+
+test('Preview position stays within all edges of landscape and portrait stages',()=>{
+  for(const [width,height] of [[320,385],[375,494],[390,659],[844,191],[900,740],[1920,890]]){
+    const view=layout(width,height);
+    const points=Object.values(view.points);
+    const anchors=[...points,...connections.map(e=>({...onCurve(curve(e,view),.5),r:0})),
+      {x:0,y:0,r:0},{x:width,y:height,r:0}];
+    const box={width:272,height:160};
+    for (const a of anchors){
+      const {top,left}=placement(a,box,{width,height},points);
+      assert.ok(top>=6 && left>=6 && left+box.width<=width-6 && top+box.height<=height-6);
+    }
+  }
+});
+
+test('Tooltip leaves the moving and fixed mathematical readouts unobscured',()=>{
+  const stage={width:1160,height:550}, view=layout(stage.width,stage.height);
+  const box={width:272,height:181};
+  for(const anchor of [...Object.values(view.points),...connections.map(e=>({...onCurve(curve(e,view),.5),r:0}))]){
+    for (const formula of [{x:anchor.x-170,y:anchor.y,w:300,h:90},
+                           {x:anchor.x+100,y:anchor.y-90,w:220,h:90},
+                           {x:stage.width/2,y:stage.height-39,w:450,h:84}]) {
+      const {top,left}=placement(anchor,box,stage,Object.values(view.points),formula);
+      assert.ok(Math.abs(left+box.width/2-formula.x)>=(box.width+formula.w)/2 ||
+                Math.abs(top+box.height/2-formula.y)>=(box.height+formula.h)/2);
+    }
+  }
 });

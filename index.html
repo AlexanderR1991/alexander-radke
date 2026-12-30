@@ -10,13 +10,14 @@
   <meta property="og:title" content="Alexander Radke · Projektnetzwerk">
   <meta property="og:description" content="Sechs offene Projekte, acht Verbindungen. Welche Ideen teilen sie?">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="graph.js"></script>
+  <link rel="stylesheet" href="style.css?v=signals1">
+  <script defer src="graph.js?v=signals1"></script>
   <script defer src="wave.js"></script>
   <script defer src="math.js"></script>
   <script defer src="figures.js"></script>
   <script defer src="art.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="status.js?v=signals1"></script>
+  <script defer src="app.js?v=signals1"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -51,7 +52,7 @@
       <canvas id="paths" aria-hidden="true"></canvas>
       <div id="nodes"></div>
       <div id="lines"></div>
-      <div id="tip" hidden></div>
+      <div id="tip" role="tooltip" hidden></div>
       <button id="reading" hidden>
         <span id="pairName"></span>
         <span id="readingName"></span>

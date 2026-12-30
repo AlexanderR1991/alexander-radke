@@ -161,7 +161,7 @@
   async function mountSky(parent){
     const status=text(parent,'p','GIZA-Ortsregister wird geladen …');
     try{
-      const data=await import('./exchange/panel.mjs');
+      const data=await import('./exchange/panel.mjs?v=archive1');
       if(!parent.isConnected)return;
       const location=await data.targetFromGiza();
       if(!parent.isConnected||!dialog.open)return;

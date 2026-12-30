@@ -1,5 +1,4 @@
 import {terrain} from './exchange/levee.mjs';
-import {match} from './exchange/match.mjs';
 const $=id=>document.getElementById(id);
 const buttons=Array.from(document.querySelectorAll('nav button'));
 const select=$('filter'),cards=$('cards'),summary=$('summary'),refresh=$('refresh');
@@ -113,7 +112,7 @@ function row(repoInfo){
   const el=add(cards,'div',undefined,'repo');el.style.setProperty('--dot',fromRepo(name));
   link(add(el,'strong'),name+' ↗',repo(name));
   const col=add(el,'div');
-  add(col,'p',hub?'Verknüpft die Projekte, vergleicht Ergebnisse und sammelt neue Versuche.':p?.brief||description||'Noch ohne Beschreibung.');
+  add(col,'p',hub?'Verknüpft die Projekte, vergleicht Ergebnisse und sammelt neue Versuche.':repoInfo.purpose||p?.brief||description||'Noch ohne Beschreibung.');
   const sources=add(col,'div',undefined,'sources');
   if(p)link(sources,'Im Netz','./#'+p.id);
   if(hub)link(sources,'Zum Labor','#result');
@@ -160,7 +159,7 @@ function render(){
 }
 
 async function json(url){
-  const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10500)});
+  const r=await fetch(url,{credentials:'omit',cache:'no-cache',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10500)});
   if(!r.ok)throw Error('Quelle nicht erreichbar');
   return r.json();
 }
@@ -193,9 +192,12 @@ async function compare(){
   finally{refresh.disabled=false}
 }
 try{
-  const [snapshot,findings,methods]=await Promise.all(['inventory.json','insights.json','methods.json'].map(json));
-  index=snapshot;
-  items=[...findings.items,...match(index,methods,findings.items)];
+  // One generated snapshot keeps the repository versions, results and
+  // suggestions consistent even if the CDN still holds older individual files.
+  const source=new URL('./network.json',import.meta.url);
+  source.search=new URL(import.meta.url).search;
+  index=await json(source);
+  items=index.items;
   for(const p of index.repositories)if(p.name!=='alexander-radke')select.add(new Option(p.name,p.name));
   select.onchange=()=>change(mode,select.value);
   for(const b of buttons)b.onclick=()=>change(b.dataset.mode,selection);

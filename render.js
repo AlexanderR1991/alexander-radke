@@ -5,10 +5,10 @@ const Universe = (() => {
   const models={};
   // Give the six materials a muted reflection in the resting view.
   // The original project colours return on focus.
-  const metal={iris:'#a598d4',november:'#dd8977',venus:'#e4ae72',
-    terra:'#75b6a7',prometheus:'#9abfd0',giza:'#ecd199',vera:'#f1d0a6'};
+  const metal={iris:'#bbb5f4',november:'#ffc0a5',venus:'#f9ce87',
+    terra:'#95ded1',prometheus:'#c1d6e5',giza:'#ffe6b7',vera:'#f1d0a6'};
   function material(id,active){return active?Network.byId[id].color:metal[id]}
-  const {field,contour,count}=VeraWave;
+  const {field,count,strand}=VeraWave;
   const ring=Array.from({length:count},(_,i)=>{
     const a=tau*i/count;
     return {a,x:cos(a),y:sin(a),pos:{}};
@@ -23,45 +23,33 @@ const Universe = (() => {
     }
     field.excite(a,strength);
   }
-  function vera(c,n,P,t,light,frame,active){
-    const p={}, size=max(.62,n.r/110);
-    for(let i=0;i<count;i++){
-      const s=ring[i];
-      s.r=.191+(contour(s.a,t)+field.offset[i])/300;
-      s.depth=.19*sin(2*s.a+t*.47)+.08*cos(3*s.a-t*.46);
-      P(s.x*s.r,s.y*s.r,s.depth,s.pos);
-    }
-    // A pleated surface around Vera's travelling wave. Its 144 samples
-    // expand both radially and in depth when the pointer excites the field.
-    for(let j=-24;j<=24;j++){
-      const u=j/24;
+  function vera(c,n,P,t,light,frame,active,probe){
+    const shape={},p={},size=max(.68,min(1.65,n.r/155));
+    const steps=n.r<75?13:24;
+    c.lineJoin='round';
+    for(let j=-steps;j<=steps;j++){
+      const u=j/steps;
       c.beginPath();
-      for(const s of ring){
-        const r=s.r+u*(.128*sin(3*s.a-t*.56)+.055*cos(5*s.a+t*.23+.96*u))-.074*u*u;
-        const z=s.depth+u*(.295+.063*cos(2*s.a-t*.6));
-        P(r*s.x,r*s.y,z,p);
-        c.lineTo(p.x,p.y);
+      for(let i=0;i<count;i++){
+        const s=ring[i];
+        strand(s.a,u,probe.phase,field.offset[i],shape);
+        const pos=P(s.x*shape.r/180,s.y*shape.r/180,shape.z/180,j===0?s.pos:p);
+        c.lineTo(pos.x,pos.y);
       }
       c.closePath();
-      c.lineWidth=(j===0?1.18:.74)*size;
-      c.strokeStyle=j%6===0?'#f9e9d8':active?'#adc7ed':'#ddc2ae';
-      c.globalAlpha=min(1,(j===0?.59:j%6===0?.183:.073)*light);
+      const edge=Math.abs(j)===steps;
+      c.lineWidth=(j===0?1.32:edge?1.06:.83)*size;
+      c.strokeStyle=j===0?'#fff5dc':active?'#bacfea':j<0?'#d4def2':'#f4e3db';
+      const sheen=.54+.46*cos(3*u+t*.66)**2;
+      c.globalAlpha=min(1,(j===0?.97:edge?.78:(.24+.16*sheen)*(steps<20?1.26:1))*light);
       c.stroke();
     }
-    c.fillStyle='#fbe3c2';
-    for(let i=0;i<count;i++){
-      const s=ring[i], k=i%12===0;
-      const a=1.211+field.offset[i]/400;
-      P(a*s.x,a*s.y,0,p);
-      c.beginPath();c.moveTo(p.x,p.y);
-      P((a+(k?.048:.017))*s.x,(a+(k?.048:.017))*s.y,0,p);
-      c.lineTo(p.x,p.y);c.lineWidth=(k?1.25:.75)*size;c.strokeStyle='#e1d5ca';
-      c.globalAlpha=min(1,light*(k?.84:.43));c.stroke();
-      for(let j=0;j<4;j++){
-        const d=1.1+.2*cos(i*83+j*3+t*.35)+field.offset[i]/280;
-        P(d*s.x,d*s.y,.32*sin(i*3+j+t*.3),p);
-        c.fillRect(p.x,p.y,size,size);
-      }
+    for(let i=0;i<6;i++){
+      const a=i*2.4+(i%2===0?t:-t)*.52;
+      strand(a,.78*sin(t*.52+i),probe.phase,field.offset[Math.round((a/tau%1+1)*count)%count],shape);
+      P(cos(a)*shape.r/180,sin(a)*shape.r/180,shape.z/180,p);
+      c.globalAlpha=min(1,light*.86);
+      Art.star(c,p.x,p.y,size*(1.15+.42*sin(t+4*i)),'#fff0d6',.72);
     }
     Horizon.draw(c,n,frame,t,light,active);
   }
@@ -112,10 +100,13 @@ const Universe = (() => {
   }
   function sculpture(c,id,n,P,t,light,color){
     const model=models[id]??=Sculptures.build(id);
-    const s=max(.46,n.r/73),a=.12*sin(t*.4+n.z*.013),u=cos(a),v=sin(a);
+    model.update?.(t);
+    const s=max(.56,n.r/78),a=.12*sin(t*.4+n.z*.013),u=cos(a),v=sin(a);
     const p={};
     c.strokeStyle=color;
-    for(const [thread,alpha,width] of model.lines){
+    for(const line of model.lines){
+      const [thread,alpha,width]=line;
+      if(id==='prometheus'&&line===model.lines.at(-1))c.strokeStyle='#ffae67';
       c.beginPath();
       let depth=0;
       for(const [x,y,z] of thread){
@@ -139,8 +130,18 @@ const Universe = (() => {
       }
     }
     layer.flush();
+    if(id==='prometheus'){
+      const [x,y,z]=model.points.at(-1);
+      P(u*x+v*z,y,u*z-v*x,p);
+      Art.star(c,p.x,p.y,s*2.2,'#ff9943',.95);
+    }
+    if(id==='giza'&&model.marker){
+      const [x,y,z]=model.marker;
+      return {...P(u*x+v*z,y,u*z-v*x),h:Math.round(146.6*(1-model.cut))};
+    }
   }
-  function draw(c,view,t,buttons,width,height) {
+  function draw(c,view,t,buttons,width,height,probe) {
+    let section,measured;
     const order=Object.entries(view.points).sort((a,b)=>a[1].z-b[1].z);
     for(const [id,n] of order){
       if(n.x< -2.7*n.r||n.y< -2.7*n.r||n.x>width+2.7*n.r||n.y>height+2.7*n.r)continue;
@@ -155,7 +156,7 @@ const Universe = (() => {
       shadow.addColorStop(0,'#050506fe');shadow.addColorStop(.53,'#050506fb');shadow.addColorStop(.68,'#050506d8');shadow.addColorStop(1,'#05050600');
       c.fillStyle=shadow;c.fillRect(n.x-r,n.y-r,r*2,r*2);
       c.globalCompositeOperation='lighter';
-      Art.halo(c,n.x,n.y,n.r*2.7,color,(.086+.014*sin(t*.63+n.z*.01))*light);
+      Art.halo(c,n.x,n.y,n.r*2.7,color,(.052+.009*sin(t*.63+n.z*.01))*light);
       // A fine hairline connects displaced labels to the correct body.
       const label=view.labels[id];
       if(!label.hidden&&Math.abs(label.x-n.x)>n.r*.65){
@@ -169,10 +170,14 @@ const Universe = (() => {
         }
       }
       const P=view.localProjector(id);
-      if(id==='vera')vera(c,n,P,t,light,view.disk,active);
-      else sculpture(c,id,n,P,t,light,color);
+      if(id==='vera'){vera(c,n,P,t,light,view.disk,active,probe);measured=ring[0].pos}
+      else {
+        const marker=sculpture(c,id,n,P,t,light,color);
+        if(id==='giza')section=marker;
+      }
       c.restore();
     }
+    return {probe:measured,section};
   }
   return {draw,touch,material};
 })();

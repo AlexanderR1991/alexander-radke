@@ -83,28 +83,26 @@ const Art = (() => {
       VeraWave.draw(canvas,0);
     }
     function iris() {
-      ctx.rotate(-.27);
-      for(let j=0;j<83;j++) {
-        const q=j/82;
-        thread(t=>{
-          const u=t*tau, r=64+24*sin(u*3+tau*q)+5*sin(u*7+q*7);
-          return [cos(u)*r, sin(u)*r*.88+11*cos(u*3+q*tau)];
-        },260,.43,.105,'#9651ff',.07);
+      // The inner ends of the spiral fibres trace a nine-sided pupil.
+      ctx.rotate(-.21);
+      const step=tau/9;
+      for(let blade=0;blade<9;blade++){
+        function fibre(q,t){
+          const inner=32/cos((q-.5)*step);
+          const r=inner+(89-inner)*t;
+          const a=(blade+q)*step+.94*(1-pow(1-t,1.65));
+          return [r*cos(a),r*sin(a)*.96];
+        }
+        for(let i=0;i<24;i++){
+          const q=i/24;
+          thread(t=>fibre(q,t),44,i?.82:1.55,i?.17+.46*(1-q)**2:.98,i?tint:white,.08);
+        }
+        thread(q=>fibre(q,0),10,1.1,.89,white);
+        star(ctx,...fibre(0,0),1.18,'#c59aff',.82);
       }
-      for(let j=0;j<730;j++) {
-        const u=rand()*tau, inner=27+rand()*11, outer=62+rand()*31, tilt=jitter()*.18;
-        thread(t=>{
-          const a=u+t*tilt+.031*sin(t*8+u*5);
-          const r=inner+t*(outer-inner);
-          return [r*cos(a),r*sin(a)*.94];
-        },40,rand()*.85+.19,rand()*.18+.055,j%4 ? tint:'#8b5dff',.11);
-      }
-      for(let j=0;j<33;j++){
-        const r=30+rand()**2*15;
-        orbit(r,r*.94,0,.1+rand()*.15);
-      }
-      orbit(100,91,-.11,.42,[1,3]);orbit(109,86,-.18,.27);
-      star(ctx,88,-43,2.4,'#c59aff',1);
+      for(const r of [89,92,98])orbit(r,r*.96,0,r===92?.96:.62);
+      orbit(95,95*.96,0,.86,[1.5,2.6]);
+      star(ctx,92,0,2.1,'#c59aff',1);
     }
     function november() {
       // The changing height of the same signal across parallel planes.
@@ -173,36 +171,32 @@ const Art = (() => {
       }
     }
     function prometheus() {
-      // Front view of the two tapered diamond sections. Brighten the
-      // filaments as the nearer tongue passes in front of the taller one.
-      const facets=[[.814,0],[.385,.285],[.068,0],[.47,-.235]];
-      for(const short of [false,true]){
-        function flame(t,r,w){
-          const a=(short?0:PI)-.32+t*(short?3.5:4.99);
-          const k=2.36*t**.42*(1-t);
-          const x=(short?-.388:-.05)*t*t*t+k*(r*cos(a)-w*sin(a));
-          const y=.915-t*(short?1.49:1.885)+k*(.36*w-.26*r);
-          return [106*x,106*y,.72+.65*k*(r*sin(a)+w*cos(a))];
-        }
-        for(let i=0;i<4;i++){
-          const [r,w]=facets[i], [s,v]=facets[(i+1)%4];
-          const face=(t,u)=>flame(t,r+u*(s-r),w+u*(v-w));
-          for(let j=0;j<14;j++){
-            thread(t=>face(t,j/14),112,j?.54:1,j?.14:.74,short?tint:'#39bde8',.29);
-          }
-          for(let j=1;j<=16;j++){
-            thread(t=>face(j/18+.04*t,t),26,.55,.3,tint,.14);
-            thread(t=>face(j/18-.015*t,t),26,.48,.16);
-          }
-        }
-        for(let j=0;j<220;j++){
-          const [x,y]=flame(.1+rand()*.8,...facets[0]);
-          point(x+16*jitter(),y-rand()*19,.68+rand(),.23+.46*rand());
-        }
-        const [x,y]=flame(1,0,0);
-        star(ctx,x,y,short?2.16:2.79,tint,1);
+      // Three square layers with coaxial apertures, viewed in parallel projection.
+      const project=(u,v,h)=>[55*u-45*v,h+17*u+21*v];
+      const corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
+      for(const [u,v] of corners){
+        ctx.setLineDash([1.5,4]);
+        thread(t=>project(u*.88,v*.88,110*t-55),1,.85,.58);
+        ctx.setLineDash([]);
       }
-      star(ctx,0,97,3.1,tint,1);
+      for(const h of [55,0,-55]){
+        for(let j=0;j<4;j++){
+          const [u,v]=corners[j],[a,b]=corners[(j+1)%4];
+          const edge=(t,d)=>project(u+t*(a-u),v+t*(b-v),h+d);
+          thread(t=>edge(t,0),34,1.54,.88,white,.6);
+          if(j===1||j===2)thread(t=>edge(t,4),34,1.22,.81,tint,.6);
+          star(ctx,...project(u*.83,v*.83,h),1.65,tint,.94);
+        }
+        for(let i=-9;i<=9;i++)for(let j=-9;j<=9;j++){
+          if(i*i+j*j>32)point(...project(i/10,j/10,h),1.36,.63);
+        }
+        for(const r of [.36,.49]){
+          thread(t=>project(r*cos(tau*t),r*sin(tau*t),h),64,1.34,.92,r===.36?white:tint);
+        }
+      }
+      const amber='#ff8d38';
+      thread(t=>[0,164*t-82],1,1.86,1,amber);
+      for(const h of [-55,0,55])star(ctx,0,h,3.12,amber,1);
     }
     function terra() {
       ctx.rotate(.27);

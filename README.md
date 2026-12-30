@@ -38,17 +38,19 @@ Eine Pfeilspitze **→** zeigt, woher die Messwerte, die Methode oder die Refere
 
 | Projekt | Thema | Direkte Nachbarn |
 | --- | --- | --- |
-| [Vera](https://github.com/AlexanderR1991/Vera) | Offene KI | IRIS, November, VENUS, GIZA, PROMETHEUS |
+| [Vera](https://github.com/AlexanderR1991/Vera) | Offene KI | IRIS, November, VENUS, GIZA, SINGULARITY |
 | [IRIS](https://github.com/AlexanderR1991/IRIS) | Weltbeobachtung | Vera, GIZA |
 | [November](https://github.com/AlexanderR1991/November) | Zivile Rettung | Vera |
 | [VENUS](https://github.com/AlexanderR1991/VENUS) | Planetenforschung | Vera, GIZA, TERRA |
 | [GIZA](https://github.com/AlexanderR1991/GIZA) | Archäologie | Vera, IRIS, VENUS, TERRA |
 | [TERRA](https://github.com/AlexanderR1991/TERRA) | Geländeanalyse | GIZA, VENUS |
-| [PROMETHEUS](https://github.com/AlexanderR1991/PROMETHEUS) | Linux-Spielplatz | Vera |
+| [SINGULARITY](https://github.com/AlexanderR1991/PROMETHEUS) | Linux-Spielplatz | Vera |
 
 ## Singularität
 
-Im Zentrum der 3D-Ansicht liegt Vera. Ein schwarzer Kreis mit offener Lichtkante und kupferfarbenem Punkt greift ihr Zeichen auf. Rundherum reagieren die Wellen auf den Mauszeiger. Die Teilstriche geben Winkel in Veras Bezugsebene an. Bei einer Drehung des Netzes kippt die Ebene mit. Das ursprüngliche Farbschema bleibt über **2D** erreichbar.
+Vera steht ohne Winkelkreis im Zentrum der 3D-Ansicht. Feine Lichtfäden bilden eine Welle mit drei Bögen um den schwarzen Kern. Sie reagiert auf den Mauszeiger.
+
+Der orange Punkt auf der Welle und die sechs anderen Skulpturen folgen einem **Zwölf-Sekunden-Zyklus**. Das [Instrument](instrument.js) am unteren Rand zeigt, wie sich der Radius des Punkts mit der Phase φ ändert. Bei 30° pro Sekunde durchläuft `r = 180 + 42 cos(φ)` Werte von 138 bis 222 in Modelleinheiten. Drehen und Zoomen ändern nur die Ansicht. Wo Platz ist, läuft die Markierung auf der Kosinuskurve mit.
 
 Die geneigte Lichtscheibe in [horizon.js](horizon.js) besteht aus 94 Bahnen. Die inneren laufen schneller. Für den Abstand r vom Zentrum ändert sich die Winkelgeschwindigkeit proportional zu r⁻³ᐟ². Der Blickwinkel ergibt sich aus der Kameraposition und der festen Scheibenachse. Eine gezeichnete Krümmung am Kern und eine schwächere Spiegelung auf der Gegenseite erzeugen den Linseneindruck. Die Darstellung ist eine künstlerische Annäherung. Aus ihr lassen sich keine astrophysikalischen Messwerte ablesen.
 
@@ -75,19 +77,19 @@ Das Netz öffnet sich in **3D**. Ziehe mit der Maus oder einem Finger, um die si
 | [Vera ↔ November](https://alexanderr1991.github.io/alexander-radke/#vera-november) | Zwei Sichtweisen auf eine Einsatzentscheidung |
 | [VENUS ↔ TERRA](https://alexanderr1991.github.io/alexander-radke/#venus-terra) | Derselbe Ausschnitt eines Höhenmodells in vier Rasterweiten |
 | [GIZA ↔ TERRA](https://alexanderr1991.github.io/alexander-radke/#giza-terra) | Die Cheopspyramide mit veränderter Resthöhe |
-| [Vera ┄ PROMETHEUS](https://alexanderr1991.github.io/alexander-radke/#vera-prometheus) | Fortführung der Desktop-Versuche aus Vera im Linux-Labor |
+| [Vera ┄ SINGULARITY](https://alexanderr1991.github.io/alexander-radke/#vera-prometheus) | Fortführung der Desktop-Versuche aus Vera im Linux-Labor |
 
 Die gestrichelte Verbindung zeigt die Herkunft der Versuche. Für die anderen acht Verbindungen gibt es eine Rechnung.
 
 ## Woher kommt der Stand?
 
-Die erste Vorschau oder Detailansicht eines Projekts ruft den öffentlichen GitHub-Endpunkt `https://api.github.com/repos/AlexanderR1991/{Projekt}/commits/main` auf. Die Abfrage sendet weder Anmeldedaten noch die Seitenadresse. GitHub erhält dabei die üblichen Verbindungsdaten. Verwendet werden nur die Commit-ID und das Datum des Commits in der Zeitzone Europe/Berlin. Ein Klick in der Detailansicht öffnet genau diesen Stand auf GitHub.
+Die erste Vorschau oder Detailansicht eines Projekts ruft den öffentlichen GitHub-Endpunkt `https://api.github.com/repos/AlexanderR1991/{Repo}/commits/main` auf. Für **SINGULARITY** lautet der Repo-Name auf GitHub weiterhin `PROMETHEUS`. Die Abfrage sendet weder Anmeldedaten noch die Seitenadresse. GitHub erhält dabei die üblichen Verbindungsdaten. Verwendet werden nur die Commit-ID und das Datum des Commits in der Zeitzone Europe/Berlin. Ein Klick in der Detailansicht öffnet genau diesen Stand auf GitHub.
 
 Der Browser merkt sich die Antwort bis zum Neuladen, auch wenn sie fehlschlägt. Bei fehlender Verbindung oder ausgeschöpftem GitHub-Kontingent bleibt ein Link zur Historie. Die Geometrie und die Projekttexte bleiben nach dem Laden auch ohne Netzverbindung lesbar.
 
 ## Mathematik auf den Lichtbahnen
 
-Alle acht Sekunden erscheint eine andere Rechnung. Bei Berührung einer Linie öffnet sich die zugehörige Zeichnung. Der Regler ändert die Eingabe, die Formel und das Bild zusammen. Die neue Wahl bleibt beim Schließen für den laufenden Besuch erhalten. Auf dem Desktop lassen sich die Verbindungen auch mit der Maus hervorheben. Über **Mathematik** lässt sich die Anzeige ausblenden. Die Pause hält auch die Wellen an. Reduzierte Bewegung wird berücksichtigt.
+Alle acht Sekunden erscheint eine andere Rechnung. Tippe auf die Rechnung oder die Linie, um die Zeichnung zu öffnen. Der Regler ändert die Eingabe, die Formel und das Bild zusammen. Die neue Wahl bleibt beim Schließen für den laufenden Besuch erhalten. Auf dem Desktop lassen sich die Verbindungen auch mit der Maus hervorheben. Ein Klick auf das Instrument oder **Mathematik** blendet die Anzeige aus. Die Pause hält auch die Wellen an. Reduzierte Bewegung wird berücksichtigt.
 
 | Verbindung | Was sich ausprobieren lässt |
 | --- | --- |
@@ -104,7 +106,11 @@ Die Rechnungen laufen im Browser. Die Links unter den Zeichnungen verweisen auf 
 
 ## Mathematik und Darstellung
 
-Die sieben Formen entstehen beim Laden aus parametrischen Kurven, Punkten und Flächen. Veras offener Kreis ist von drei überlagerten Wellen mit 2, 3 und 5 Wellenbergen umgeben. Auf dem Ring breitet sich ein Impuls über 144 gekoppelte Punkte aus. Das Vorzeichen zeigt, wie der aktuelle Radius vom Grundradius abweicht. Die Integration erfolgt in Schritten von 1/120 Sekunde. IRIS kombiniert radiale Strahlen mit Ringen. November zeigt ein Signal über mehrere Ebenen. VENUS verformt Breitenkreise, GIZA interpoliert zwischen Spitze und Grundkanten, TERRA verformt ein Kugelgitter mit einem synthetischen Relief. PROMETHEUS zeigt eine gedrehte Flamme. Alle Formen sind Symbole. Sie enthalten keine Messdaten der Projekte.
+In [sculptures.js](sculptures.js) öffnet und schließt IRIS eine Blende mit neun Lamellen. Bei November läuft ein Wellenpaket über ein Gitter. Um die gewellten Breitenkreise von VENUS zieht ein Lichtpunkt seine Bahn. Bei SINGULARITY wandert ein Impuls durch drei übereinanderliegende Platten.
+
+Der bewegliche Höhenschnitt bei GIZA verläuft parallel zur Grundfläche. Die Höhe `h` illustriert die Schnittlage im Pyramidenmodell mit 230,35 m Seitenlänge und 146,60 m Höhe. Sie ist kein archäologischer Befund. TERRA zeigt ein synthetisches Relief. Die Messdaten der Geländeversuche findest du in den verlinkten Quellen.
+
+In **2D** bleibt das ursprüngliche Farbschema erhalten. Um Veras offenen Kreis überlagern sich Wellen mit 2, 3 und 5 Wellenbergen. Das Vorzeichen zeigt die Abweichung vom Grundradius. In beiden Ansichten breitet sich ein Impuls über 144 gekoppelte Punkte aus. [wave.js](wave.js) berechnet die Bewegung in Schritten von 1/120 Sekunde.
 
 Im 3D-Modus zeichnet der Browser die Skulpturen aus einzelnen Raumpunkten und Kurven. Der Sternenhimmel bewegt sich in zwei Ebenen mit der Kamera. Die Startansicht ist für Hoch- und Querformat getrennt angeordnet. Größe, Abstand und Tiefe sind gestalterische Entscheidungen. Veras leuchtendes Zeichen bleibt auch dann lesbar, wenn du seitlich auf den Wellenring blickst.
 

@@ -6,21 +6,21 @@ const Network = (() => {
   const projects = [
     {
       id: 'vera', name: 'Vera', category: 'Offene KI', color: '#79bcff',
-      wide: [.49,.49], tall: [.5,.407], size: 1.53, page:'Vera/de/',
+      wide: [.49,.476], tall: [.5,.407], size: 1.72, page:'Vera/de/',
       brief: 'Lässt Thesen, Belege und Gegenargumente nebeneinander prüfen.',
       intro: 'Was würde deine Meinung ändern? Bei Vera kannst du Antworten prüfen, Einwände formulieren und nachvollziehen, wie sich ein Urteil verändert.',
       path: 'Vera/de/open-source-forschung/', action: 'Forschung erkunden'
     },
     {
       id: 'iris', name: 'IRIS', category: 'Weltbeobachtung', color: '#b077ff',
-      wide: [.169,.65], tall: [.823,.221], size: 1.03, page: 'IRIS/',
+      wide: [.16,.693], tall: [.823,.221], size: 1.03, page: 'IRIS/',
       brief: 'Verortet Umweltdaten und Nachrichten auf der Weltkarte.',
       intro: 'Wo lässt sich die Welt beobachten? Von der Erde bis in die Straße kannst du den Kartenausschnitt eingrenzen. Vera Weltnews legt passende Schlagzeilen und ihre Quellen zum Vergleich nebeneinander.',
       path: 'IRIS/#site-giza', action: 'Gizeh anfliegen'
     },
     {
       id: 'november', name: 'November', category: 'Zivile Rettung', color: '#ff5d70',
-      wide: [.178,.197], tall: [.177,.221], size: .98, page:'November/',
+      wide: [.132,.272], tall: [.177,.221], size: .98, page:'November/',
       brief: 'Verknüpft Kameraperspektiven für die zivile Rettung.',
       intro: 'Drei Kameras sehen dieselbe Fensterecke. November zeigt, wie Rettungskräfte aus verschiedenen Blickwinkeln einen Ort bestimmen und eine Sichtung überprüfen können.',
       path: 'November/#brand', action: 'Ins Visier schauen'
@@ -34,28 +34,30 @@ const Network = (() => {
     },
     {
       id: 'giza', name: 'GIZA', category: 'Archäologie', color: '#ffce67',
-      wide: [.684,.76], tall: [.80,.625], size: 1.045, page:'GIZA/',
+      wide: [.726,.787], tall: [.80,.625], size: 1.045, page:'GIZA/',
       brief: 'Rekonstruiert das Plateau von Gizeh aus Messungen.',
       intro: 'Warum wirkt die Chephren-Pyramide höher als die Cheopspyramide? Auf der Karte und im 3D-Modell von Gizeh kannst du Gelände, Höhen und Abstände selbst vergleichen.',
       path:'GIZA/plateau.html', action:'Plateau in 3D öffnen'
     },
     {
-      id: 'prometheus', name: 'PROMETHEUS', category: 'Linux-Spielplatz', color: '#54dcea',
-      wide: [.384,.129], tall: [.50,.087], size: .82, page:'PROMETHEUS/',
-      path:'PROMETHEUS/de/vera-os/', action:'Linux-Labor öffnen',
+      id: 'prometheus', name: 'SINGULARITY', repoName: 'PROMETHEUS', category: 'Linux-Spielplatz', color: '#54dcea',
+      wide: [.31,.138], tall: [.50,.087], size: .82, page:'PROMETHEUS/',
+      path:'PROMETHEUS/de/vera-os/', action:'Linux-Bauplan öffnen',
       brief: 'Ein offener Spielplatz für einen gemeinsam entwickelten Linux-Desktop.',
-      intro: 'Wie soll ein Desktop funktionieren, den jeder mitgestalten kann? Vergleiche Dock, Taskleiste und Kacheln. Im Linux-Labor kannst du frühere Versuche aus Vera weiterführen.'
+      intro: 'Was passiert, wenn der Rechner nach einem Update nicht mehr startet? Im Browser kannst du mit Beispieldaten die Rückkehr zur vorherigen Version testen und prüfen, wann eine App erneut um Zugriff bitten muss.'
     },
     {
       id: 'terra', name: 'TERRA', category: 'Geländeanalyse', color: '#45e5b2',
-      wide: [.86,.478], tall: [.49,.848], size: 1.025,
+      wide: [.877,.455], tall: [.49,.848], size: 1.025,
       brief: 'Prüft, welche Strukturen im Höhenmodell erkennbar bleiben.',
       intro: 'Wie viel von einer Pyramide lässt sich noch erkennen, wenn ihre Spitze fehlt? TERRA testet an Höhenmodellen der Erde, wann ein Bauwerk kaum noch von einem Hügel zu unterscheiden ist.',
       study:'research/gizeh-01.md', action:'Versuch in Gizeh lesen'
     }
   ];
   for (const p of projects) {
-    p.repo = account + '/' + p.name;
+    // Product names can change independently of GitHub repository names.
+    p.repoName ??= p.name;
+    p.repo = account + '/' + p.repoName;
     if (p.page) p.site = pages + p.page;
     if (p.path) p.url = pages + p.path;
     if (p.study) p.url = p.repo + '/blob/main/' + p.study;
@@ -64,7 +66,7 @@ const Network = (() => {
   const connections = [
     ['vera','prometheus', {from:null, relation:'family',kind:'Zugehörigkeit',payload:'Linux-Experimente aus Vera'},
       'Ein Spielplatz für Linux',
-      'PROMETHEUS führt die Desktop-Experimente aus Vera im eigenen Linux-Labor fort. Die gestrichelte Linie zeigt, woher der Versuch stammt. Es werden keine Messwerte übertragen.',
+      'SINGULARITY führt die Desktop-Experimente aus Vera im eigenen Linux-Labor fort. Die gestrichelte Linie zeigt, woher der Versuch stammt. Es werden keine Messwerte übertragen.',
       'PROMETHEUS/blob/main/README.md',[.22,.19],[.24,.23]],
     ['vera','iris', {from:'vera', kind:'Methode', payload:'Quellenprobe für Vera Weltnews'},
       'Was bleibt ohne die erste Quelle?',
@@ -73,7 +75,7 @@ const Network = (() => {
     ['vera','november', {from:null, kind:'Gedankenexperiment', payload:'Argumente zu einer Einsatzentscheidung'},
       'Eine Entscheidung im Einsatz',
       'Im Gedankenexperiment „The Frozen Moment“ diskutieren Vera und November nach jeder Entscheidung die Argumente beider Seiten.',
-      'November/blob/main/README.md#the-frozen-moment', [.087,.098], [-.085,.27]],
+      'November/blob/main/README.md#the-frozen-moment', [-.092,-.088], [-.085,.27]],
     ['vera','venus', {from:'venus', kind:'Auswertung', payload:'Radardaten als Grundlage für neun Abbildungen'},
       'Vom Radar zur Ausstellung',
       'Vera zeigt neun Illustrationen aus den Daten von VENUS. Für die Ausstellung ist festgehalten, aus welchem Stand der Radarauswertung sie stammen.',
@@ -81,15 +83,15 @@ const Network = (() => {
     ['vera','giza', {from:'giza', kind:'Messdaten · JSON', payload:'Dachbalken der Königskammer'},
       'Das Dach der Königskammer',
       'GIZA stellt die Messwerte zu den Dachbalken der Königskammer für Vera bereit. So lässt sich eine Aussage im Forschungsarchiv bis zu den Messungen zurückverfolgen.',
-      'GIZA/blob/main/exchange/roof.v1.json', [.02,.24], [-.25,-.04]],
+      'GIZA/blob/main/exchange/roof.v1.json', [-.06,.08], [-.25,-.04]],
     ['iris','giza', {from:'iris',relation:'observations',kind:'Ortsdaten',payload:'Sonnenstand, Wetter, Erdbeben und Weltnews für Gizeh'},
       'Heute über Gizeh',
       'IRIS liefert den Sonnenstand und prüft Wetter, Erdbeben und Meldungen. GIZA liefert den Bezugspunkt Cheops. Wenn beide Aufnahmen vorliegen, lässt sich das Niltal auf zwei NASA-Bildern vergleichen.',
-      'IRIS/blob/main/docs/js/space.js', [.245,.24], [-.312,-.157]],
+      'IRIS/blob/main/docs/js/space.js', [.182,.16], [-.312,-.157]],
     ['venus','giza', {from:'giza', kind:'Referenz', payload:'Anordnung der drei Pyramiden für den Radarvergleich'},
       'Drei Pyramiden als Vergleich',
       'GIZA rekonstruiert die Lage der drei großen Pyramiden. VENUS prüft, wie gut sich ihre Anordnung in einem groben Radarbild wiedererkennen ließe.',
-      'VENUS/blob/main/README.md', [-.35,-.11], [-.01,-.05]],
+      'VENUS/blob/main/README.md', [-.35,-.11], [.135,.125]],
     ['venus','terra', {from:null, kind:'Vergleich', payload:'Dasselbe Höhenmodell in vier Rasterweiten'},
       'Form oder Zufall?',
       'VENUS nutzt denselben Ausschnitt eines Höhenmodells der Erde wie TERRA. Was geht beim Vergröbern des Bildes verloren?',

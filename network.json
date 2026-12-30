@@ -81,6 +81,7 @@
     },
     {
       "name": "PROMETHEUS",
+      "displayName": "SINGULARITY",
       "head": "7d84e673ea5e8ebd155890116546cfd068e6f937",
       "date": "2026-12-30T10:43:15.000Z",
       "subject": "Merge pull request #1 from AlexanderR1991/codex/prometheus-playground",
@@ -177,7 +178,7 @@
       "mode": "origin",
       "kind": "Zugehörigkeit",
       "payload": "Linux-Experimente aus Vera",
-      "description": "PROMETHEUS führt die Desktop-Experimente aus Vera im eigenen Linux-Labor fort. Die gestrichelte Linie zeigt, woher der Versuch stammt. Es werden keine Messwerte übertragen.",
+      "description": "SINGULARITY führt die Desktop-Experimente aus Vera im eigenen Linux-Labor fort. Die gestrichelte Linie zeigt, woher der Versuch stammt. Es werden keine Messwerte übertragen.",
       "evidence": "https://github.com/AlexanderR1991/PROMETHEUS/blob/7d84e673ea5e8ebd155890116546cfd068e6f937/README.md",
       "url": "https://alexanderr1991.github.io/alexander-radke/#vera-prometheus"
     },
@@ -479,7 +480,7 @@
       "kind": "idea",
       "generated": true,
       "title": "Desktop-Entscheidungen mit Quellenprobe",
-      "observation": "Vera liefert eine Methode für die Frage aus PROMETHEUS.",
+      "observation": "Vera liefert eine Methode für die Frage aus SINGULARITY.",
       "question": "Würden wir eine Bedienidee noch wählen, wenn alle voneinander abgeschriebenen Empfehlungen wegfallen?",
       "test": "Entferne die stärkste Quellenfamilie samt aller Kopien. Zähle für jede Aussage die verbliebenen unabhängigen Ursprünge.",
       "limit": "Gegenprobe · Zwei Texte aus derselben Vorlage und ein unabhängig beobachteter Nutzertest. Die zwei Texte dürfen den Test nicht überstimmen.",
@@ -489,7 +490,7 @@
           "url": "https://github.com/AlexanderR1991/Vera/blob/2b0609465968398b3d13414da7a067dc35ab3df8/docs/quellenprobe.md"
         },
         {
-          "label": "PROMETHEUS · README.md",
+          "label": "SINGULARITY · README.md",
           "url": "https://github.com/AlexanderR1991/PROMETHEUS/blob/7d84e673ea5e8ebd155890116546cfd068e6f937/README.md"
         }
       ]

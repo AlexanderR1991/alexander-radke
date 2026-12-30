@@ -5,12 +5,12 @@ const { account, projects, byId, connections, neighbors, layout, curve, onCurve 
 
 test('All seven project repositories are distinct and have an entry point',()=>{
   assert.equal(Object.keys(byId).length,projects.length);
-  assert.deepEqual(projects.map(p=>p.name).sort(),['GIZA','IRIS','November','PROMETHEUS','TERRA','VENUS','Vera']);
+  assert.deepEqual(projects.map(p=>p.name).sort(),['GIZA','IRIS','November','SINGULARITY','TERRA','VENUS','Vera']);
   for (const p of projects) {
-    assert.equal(p.repo,account+'/'+p.name);
+    assert.equal(p.repo,account+'/'+p.repoName);
     for(const url of [p.site,p.url].filter(Boolean)){
       assert.equal(new URL(url).protocol,'https:');
-      assert.ok(url.startsWith(p.repo+'/') || url.startsWith('https://alexanderr1991.github.io/'+p.name+'/'));
+      assert.ok(url.startsWith(p.repo+'/') || url.startsWith('https://alexanderr1991.github.io/'+p.repoName+'/'));
     }
     assert.ok(p.intro && p.category && neighbors(p.id).length>0);
   }
@@ -230,7 +230,7 @@ const {createReader,placement} = require('./status.js');
 
 test('Stable detail links, source direction and specific payload for each relation',()=>{
   const flows = {
-    'vera-prometheus':'Vera ┄ PROMETHEUS',
+    'vera-prometheus':'Vera ┄ SINGULARITY',
     'vera-iris':'Vera → IRIS', 'vera-november':'Vera ↔ November', 'vera-venus':'VENUS → Vera',
     'vera-giza':'GIZA → Vera', 'iris-giza':'IRIS → GIZA', 'venus-giza':'GIZA → VENUS',
     'venus-terra':'VENUS ↔ TERRA', 'giza-terra':'GIZA ↔ TERRA'
@@ -369,4 +369,97 @@ test('The opening GIZA–VENUS curve stays clear of TERRA across wide viewports'
     const v=layout(w,1000),p=onCurve(curve(edge,v),.5),q=v.points.terra;
     assert.ok(Math.hypot(p.x-q.x,p.y-q.y)>q.r+4);
   }
+});
+
+test('All six animated models move, keep their bounds and return to the same phase after 12 seconds',()=>{
+  for(const {id} of projects.filter(p=>p.id!=='vera')){
+    const model=Sculptures.build(id);
+    const start=structuredClone(model);
+    for(const seconds of [.25,3,6,9,11.75]){
+      model.update(seconds);
+      for(const path of [model.points,...model.lines.map(([vertices])=>vertices)]){
+        for(const [x,y,z,alpha=1] of path){
+          assert.ok(Math.hypot(x,y,z)<=1.22 && alpha>0 && alpha<=1,id);
+        }
+      }
+      if(seconds===3)assert.notDeepEqual(model,start,id+' should animate');
+    }
+    model.update(12);
+    assert.deepEqual(model,start,id+' should close the loop');
+    model.update(.25);
+    const quarterSecond=structuredClone(model);
+    model.update(12.25);
+    assert.deepEqual(model,quarterSecond,id+' should support seeking');
+  }
+});
+
+test('The wave probe follows the middle strand and closes every twelve seconds even when disturbed',()=>{
+  const tau=Math.PI*2;
+  for(let i=0;i<360;i++){
+    const t=i/30;
+    const {degrees,phase,radius}=wave.probe(t);
+    assert.equal(degrees,(120+i)%360);
+    assert.ok(Math.abs(phase-degrees*tau/360)<1e-10);
+    assert.ok(Math.abs(radius-(180+42*Math.cos(phase)))<1e-10);
+    assert.ok(Math.abs(radius-wave.probe(t+12).radius)<1e-10);
+    for(const offset of [-30,0,45]){
+      const marker=wave.strand(0,0,phase,offset);
+      assert.equal(marker.r,radius);
+      assert.equal(Math.abs(marker.z),0);
+    }
+  }
+  for(const u of [-1,-.5,0,.5,1])for(const phase of [0,.9,Math.PI,4.2]){
+    for(let i=0;i<wave.count;i++){
+      const angle=i*tau/wave.count;
+      const p=wave.strand(angle,u,phase,17);
+      assert.ok(p.r>0 && Number.isFinite(p.r) && Number.isFinite(p.z));
+      for(const q of [wave.strand(angle+tau,u,phase,17),wave.strand(angle,u,phase+tau,17)]){
+        assert.ok(Math.abs(p.r-q.r)<1e-9 && Math.abs(p.z-q.z)<1e-9);
+      }
+    }
+  }
+  assert.notDeepEqual(wave.strand(Math.PI,0,0),wave.strand(Math.PI,0,0,17));
+});
+
+const Instrument=require('./instrument.js');
+test('Footer and moving marker stay synchronized across rounding boundaries and the phase wrap',()=>{
+  const svg=()=>({setAttribute(key,value){this[key]=value}});
+  const fields={'.phase':{},'.radius':{},'.needle':svg(),'.cosine':svg()};
+  const draw=Instrument.gauge({querySelector:name=>fields[name]});
+  const curve=fields['.cosine'].d.slice(1).split(' L').map(pair=>pair.split(',').map(Number));
+  // At 60 fps, two successive frames can share a rounded angle but have
+  // different rounded radii (e.g. 120.5° and 121°).
+  for(const t of [0,1/60,2/60,2,7.99,8,12]){
+    const p=wave.probe(t);
+    draw(p);
+    assert.equal(fields['.phase'].textContent,'φ = '+(Math.round(p.degrees)%360)+'°');
+    assert.equal(fields['.radius'].textContent,'r = '+Math.round(p.radius));
+    if(Number.isInteger(p.degrees)){
+      const sample=curve[(curve.length-1)*p.degrees/360];
+      if(sample){
+        const [x,y]=fields['.needle'].transform.slice(10,-1).split(/[ ,]+/).map(Number);
+        assert.ok(Math.hypot(x-sample[0],y-sample[1])<1e-8);
+      }
+    }
+  }
+});
+
+test('Formula placement avoids the active path, visible labels and the expanded Vera envelope',()=>{
+  const near={x:280,y:190}, view={points:{},labels:{}};
+  const place=(paths={})=>Instrument.placement(view,560,380,near,62,20,paths);
+  assert.deepEqual(place(),{...near,rx:62,ry:20});
+  const shifted=place({path:[near]});
+  assert.ok(Math.abs(shifted.x-near.x)>62 || Math.abs(shifted.y-near.y)>20);
+  view.labels.name={...near,rx:50,ry:18};
+  const outside=place();
+  assert.ok(Math.abs(outside.x-near.x)>=112 || Math.abs(outside.y-near.y)>=38);
+  view.labels.name.hidden=true;
+  assert.deepEqual(place(),{...near,rx:62,ry:20});
+  view.points.vera={...near,r:55};
+  const {x,y,rx,ry}=place();
+  const gap=Math.hypot(Math.max(0,Math.abs(x-near.x)-rx),Math.max(0,Math.abs(y-near.y)-ry));
+  assert.ok(gap>=1.31*view.points.vera.r);
+  assert.ok(x>=rx && x<=560-rx && y>=ry && y<=380-ry);
+  // A fully occupied viewport must defer to the fallback readout.
+  assert.equal(Instrument.placement(view,95,80,near,62,20,{}),undefined);
 });

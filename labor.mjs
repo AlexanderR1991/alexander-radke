@@ -3,7 +3,8 @@ const $=id=>document.getElementById(id);
 const buttons=Array.from(document.querySelectorAll('nav button'));
 const select=$('filter'),cards=$('cards'),summary=$('summary'),refresh=$('refresh');
 let mode='result', selection='', index, items, live=null;
-const projects=new Map(Network.projects.map(p=>[p.name,p]));
+const projects=new Map(Network.projects.map(p=>[p.repoName,p]));
+const displayName=name=>projects.get(name)?.name||name;
 const fromRepo=name=>projects.get(name)?.color||'#b9d1ff';
 const repo=name=>'https://github.com/AlexanderR1991/'+encodeURIComponent(name);
 const date=d=>new Date(d).toLocaleDateString('de-DE',{dateStyle:'medium',timeZone:'Europe/Berlin'});
@@ -27,9 +28,9 @@ function loadLocation(){
   const key=raw==='ideen'?'idea':raw==='befunde'?'result':raw;
   const p=Object.hasOwn(Network.byId,key)?Network.byId[key]:null;
   if(p){
-    selection=p.name;
-    mode=items.some(i=>i.kind==='result'&&i.projects.includes(p.name))?'result':'idea';
-    if(!items.some(i=>i.projects.includes(p.name)))mode='repos';
+    selection=p.repoName;
+    mode=items.some(i=>i.kind==='result'&&i.projects.includes(selection))?'result':'idea';
+    if(!items.some(i=>i.projects.includes(selection)))mode='repos';
   }else{
     mode=buttons.some(b=>b.dataset.mode===key)?key:'result';
     selection=index.repositories.some(p=>p.name===name)?name:'';
@@ -93,7 +94,7 @@ function card(item,k){
   const column=add(summary,'span');
   add(column,'span',item.title,'title');
   const tags=add(column,'span',undefined,'projects');
-  for(const name of item.projects)add(tags,'span',name).style.setProperty('--dot',fromRepo(name));
+  for(const name of item.projects)add(tags,'span',displayName(name)).style.setProperty('--dot',fromRepo(name));
   if(item.generated)add(column,'span','Aus passenden Methoden und Fragen kombiniert','flag');
   const inner=add(panel,'div',undefined,'inner');
   add(inner,'p',item.observation);
@@ -110,7 +111,7 @@ function card(item,k){
 function row(repoInfo){
   const {name,head,subject,description}=repoInfo,p=projects.get(name),hub=name==='alexander-radke';
   const el=add(cards,'div',undefined,'repo');el.style.setProperty('--dot',fromRepo(name));
-  link(add(el,'strong'),name+' ↗',repo(name));
+  link(add(el,'strong'),displayName(name)+' ↗',repo(name));
   const col=add(el,'div');
   add(col,'p',hub?'Verknüpft die Projekte, vergleicht Ergebnisse und sammelt neue Versuche.':repoInfo.purpose||p?.brief||description||'Noch ohne Beschreibung.');
   const sources=add(col,'div',undefined,'sources');
@@ -198,7 +199,7 @@ try{
   source.search=new URL(import.meta.url).search;
   index=await json(source);
   items=index.items;
-  for(const p of index.repositories)if(p.name!=='alexander-radke')select.add(new Option(p.name,p.name));
+  for(const p of index.repositories)if(p.name!=='alexander-radke')select.add(new Option(displayName(p.name),p.name));
   select.onchange=()=>change(mode,select.value);
   for(const b of buttons)b.onclick=()=>change(b.dataset.mode,selection);
   refresh.onclick=compare;

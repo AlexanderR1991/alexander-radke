@@ -8,9 +8,23 @@ const json=async name=>JSON.parse(await readFile(new URL('../'+name+'.json',impo
 const [index,methods,results]=await Promise.all(['inventory','methods','insights'].map(json));
 test('Every indexed public repository is a project or the index itself',()=>{
   const listing=index.repositories.map(p=>p.name);
-  for(const name of [...Network.projects.map(p=>p.name),'alexander-radke'])assert.ok(listing.includes(name),name);
+  for(const name of [...Network.projects.map(p=>p.repoName),'alexander-radke'])assert.ok(listing.includes(name),name);
   assert.equal(Network.connections.filter(e=>e.relation==='family').length,1);
   assert.equal(Network.connections.find(e=>e.relation==='observations').id,'iris-giza');
+});
+test('Singularity uses its project name but keeps the public repository, evidence and existing links',async()=>{
+  const project=Network.byId.prometheus;
+  assert.equal(project.name,'SINGULARITY');
+  assert.equal(project.repoName,'PROMETHEUS');
+  assert.equal(project.repo,'https://github.com/AlexanderR1991/PROMETHEUS');
+  assert.equal(project.site,'https://alexanderr1991.github.io/PROMETHEUS/');
+  const data=await json('network');
+  const entry=data.repositories.find(p=>p.name===project.repoName);
+  assert.equal(entry.displayName,project.name);
+  assert.ok(entry.detail.endsWith('#prometheus'));
+  const idea=data.items.find(i=>i.projects.includes(entry.name));
+  assert.ok(idea.observation.includes(project.name));
+  assert.ok(idea.sources.some(s=>s.label.startsWith(project.name+' · ')&&s.url.startsWith(project.repo+'/blob/'+entry.head+'/')));
 });
 test('Proposals link only compatible inputs and still-public projects and do not manufacture graph edges',()=>{
   const edges=JSON.stringify(Network.connections);
